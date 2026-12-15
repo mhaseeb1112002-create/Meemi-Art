@@ -59,7 +59,7 @@ export function PlumProductCard({
             fill
             sizes={sizes}
             priority={priority}
-            className="object-contain p-[8%] transition-transform duration-300 ease-out group-hover/card:scale-[1.03]"
+            className="object-cover object-center transition-transform duration-300 ease-out group-hover/card:scale-[1.03]"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-[13px] font-medium text-pl-muted">

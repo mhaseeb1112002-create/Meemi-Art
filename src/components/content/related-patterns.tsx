@@ -54,7 +54,7 @@ export function RelatedPatterns({
                     alt={product.name}
                     fill
                     sizes="(min-width: 1024px) 20rem, (min-width: 640px) 45vw, 90vw"
-                    className="object-contain p-[8%] transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 ) : null}
               </span>
