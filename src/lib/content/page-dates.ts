@@ -45,6 +45,16 @@ export const PAGE_DATES = {
 
 export type PageDateKey = keyof typeof PAGE_DATES;
 
+/**
+ * `2026-12-03` -> `2026-12-03T00:00:00+05:00`, for structured data.
+ *
+ * Google's Article guidance wants a full ISO 8601 value with a time zone. The
+ * pages are dated to the day only, so the time is midnight in the studio's own
+ * zone (Lahore, UTC+5) rather than an invented hour. The visible "Last updated"
+ * line keeps showing the plain date.
+ */
+export const isoDateTime = (iso: string) => `${iso}T00:00:00+05:00`;
+
 /** `2026-12-03` -> a Date at midnight UTC, for the sitemap. */
 export const isoToDate = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
 

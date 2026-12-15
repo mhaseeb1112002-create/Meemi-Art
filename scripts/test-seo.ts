@@ -155,7 +155,8 @@ check(
 check("a draft page approves no placeholders", CROCHET_TOP_PAGES.every((p) => p.status === "live" || !p.approvedPlaceholders?.length));
 check("the live page is in the sitemap list, drafts are not", livePages().length === 1 && !draftPaths().has(livePages()[0].path) && draftPaths().size === 7);
 const tankLd = guideJsonLd(CROCHET_TOP_GUIDES.find((g) => g.slug === "crochet-tank-vs-crop-vs-halter-top")!);
-check("the live page carries its date in Article data", tankLd.article.dateModified === "2026-12-03");
+check("the live page carries its date in Article data, with a time zone", tankLd.article.dateModified === "2026-12-03T00:00:00+05:00" && tankLd.article.datePublished === "2026-12-03T00:00:00+05:00");
+check("the live page's Article image is a full absolute URL", Array.isArray(tankLd.article.image) && tankLd.article.image.every((u: string) => /^https?:[/][/]/.test(u) && u.includes("/learn/crochet-tops/") && u.endsWith(".png")));
 const tankAuthor = (tankLd.article as { author?: { "@type": string; name: string; worksFor: { name: string } } }).author;
 check(
   "the live page's Article author is a Person, Mina Hart, working for Meemi Art",
@@ -170,7 +171,7 @@ check("FAQ schema holds back answers with a placeholder", plusLd.faq?.mainEntity
 check("every guide names Mina Hart as author", CROCHET_TOP_GUIDES.every((g) => g.authorName === "Mina Hart" && g.byline.startsWith("By Mina Hart, Meemi Art designer.")));
 check("Article has no dateModified until the page has a date", !("dateModified" in plusLd.article));
 const dated = guideJsonLd({ ...plus, updated: "2026-12-03" });
-check("with a date and author they appear", dated.article.dateModified === "2026-12-03" && "author" in dated.article);
+check("with a date and author they appear", dated.article.dateModified === "2026-12-03T00:00:00+05:00" && "author" in dated.article);
 const fit = CROCHET_TOP_GUIDES.find((g) => g.slug === "fix-crochet-top-fit")!;
 check("a page with no complete FAQ emits no FAQ schema", guideJsonLd({ ...fit, faq: [{ q: "Q?", a: "[PLACEHOLDER]" }] }).faq === null);
 

@@ -39,6 +39,7 @@ export default async function HookSizesPage() {
         description: String(metadata.description),
         published: PAGE_DATES["hook-sizes"].published,
         updated: PAGE_DATES["hook-sizes"].updated,
+        image: "/learn/crochet-tops/hook-size-chart.png",
       }}
       eyebrow="Reference"
       title="Crochet hook sizes, converted and explained"

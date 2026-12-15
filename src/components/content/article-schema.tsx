@@ -1,4 +1,5 @@
 import { entityIds, siteConfig } from "@/lib/config";
+import { isoDateTime } from "@/lib/content/page-dates";
 import { safeJsonLd } from "@/lib/json-ld";
 
 /**
@@ -18,7 +19,10 @@ export function ArticleSchema({
   description,
   published,
   updated,
+  image,
 }: {
+  /** Site path of an image at least 1200px wide; defaults to the site share image. */
+  image?: string;
   path: string;
   headline: string;
   description: string;
@@ -33,8 +37,10 @@ export function ArticleSchema({
     url,
     headline,
     description,
-    datePublished: published,
-    dateModified: updated,
+    // A full URL, 1200px wide or more, as Google asks.
+    image: [`${siteConfig.url}${image ?? siteConfig.ogImage}`],
+    datePublished: isoDateTime(published),
+    dateModified: isoDateTime(updated),
     inLanguage: "en",
     isAccessibleForFree: true,
     author: { "@id": entityIds.organization },

@@ -40,6 +40,7 @@ export default async function YarnWeightsPage() {
         description: String(metadata.description),
         published: PAGE_DATES["yarn-weights"].published,
         updated: PAGE_DATES["yarn-weights"].updated,
+        image: "/learn/crochet-tops/yarn-weight-chart.png",
       }}
       eyebrow="Reference"
       title="Yarn weights, from lace to jumbo"

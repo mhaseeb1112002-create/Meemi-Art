@@ -1,5 +1,7 @@
 import { entityIds, siteConfig } from "@/lib/config";
 import type { CrochetTopGuide } from "@/lib/content/crochet-top-guides";
+import { IMAGE_DIR } from "@/lib/content/crochet-top-guides";
+import { isoDateTime } from "@/lib/content/page-dates";
 import { hasPlaceholder, plainInline } from "@/lib/seo/inline";
 
 /**
@@ -31,6 +33,8 @@ export function guideJsonLd(guide: CrochetTopGuide) {
     description: guide.metaDescription,
     inLanguage: "en",
     isAccessibleForFree: true,
+    // The cover, 1200 x 630, as a full URL.
+    image: [`${siteConfig.url}${IMAGE_DIR}/${guide.cover.file}`],
     publisher: { "@id": entityIds.organization },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     ...(guide.authorName
@@ -42,8 +46,8 @@ export function guideJsonLd(guide: CrochetTopGuide) {
           },
         }
       : {}),
-    ...(guide.published ? { datePublished: guide.published } : {}),
-    ...(guide.updated ? { dateModified: guide.updated } : {}),
+    ...(guide.published ? { datePublished: isoDateTime(guide.published) } : {}),
+    ...(guide.updated ? { dateModified: isoDateTime(guide.updated) } : {}),
   };
 
   const complete = (guide.faq ?? []).filter((item) => !hasPlaceholder(item.q) && !hasPlaceholder(item.a));

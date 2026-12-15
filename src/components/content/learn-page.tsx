@@ -38,7 +38,7 @@ export function LearnPage({
    * "Last updated" beneath the heading. The date shown and `dateModified` are
    * the same value by construction. See `lib/content/page-dates.ts`.
    */
-  article?: { path: string; description: string; published: string; updated: string };
+  article?: { path: string; description: string; published: string; updated: string; image?: string };
   children: ReactNode;
 }) {
   return (
@@ -50,6 +50,7 @@ export function LearnPage({
           description={article.description}
           published={article.published}
           updated={article.updated}
+          image={article.image}
         />
       )}
       <PlumHero crumbs={crumbs} eyebrow={eyebrow} title={title} lead={intro} />
