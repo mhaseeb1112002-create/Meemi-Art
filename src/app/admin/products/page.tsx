@@ -113,20 +113,24 @@ export default async function AdminProductsPage({
       ) : (
         <>
           <AdminTableCard>
-            <table className="admin-table admin-table-stack min-w-[860px]">
+            <table className="admin-table admin-table-stack min-w-[640px]">
               <caption className="sr-only">Product catalogue</caption>
               <thead>
                 <tr>
                   <th scope="col">
                     Product
                   </th>
-                  <th scope="col">
+                  {/* Category and File drop out below xl so the Actions column stays
+                      on screen: with the sidebar open, a 1024px window leaves the table
+                      card about 700px wide, and the row actions were scrolling off the
+                      right edge. Both are still on the product page. */}
+                  <th scope="col" className="max-xl:hidden">
                     Category
                   </th>
                   <th scope="col">
                     Price
                   </th>
-                  <th scope="col">
+                  <th scope="col" className="max-xl:hidden">
                     File
                   </th>
                   <th scope="col">
@@ -154,7 +158,9 @@ export default async function AdminProductsPage({
                             />
                           )}
                         </span>
-                        <span className="min-w-0">
+                        {/* Capped so a long product name truncates instead of widening the
+                            whole table (the paw scarf's name is 123 characters). */}
+                        <span className="min-w-0 max-w-[9rem] xl:max-w-[18rem]">
                           <Link
                             href={`/admin/products/${product.id}/edit`}
                             className="admin-cell-primary transition-colors duration-150 hover:text-brand-600"
@@ -167,7 +173,7 @@ export default async function AdminProductsPage({
                       </div>
                     </td>
 
-                    <td data-label="Category" className="text-muted-foreground">
+                    <td data-label="Category" className="text-muted-foreground max-xl:hidden">
                       {product.category.name}
                     </td>
 
@@ -186,7 +192,7 @@ export default async function AdminProductsPage({
                         but it can be missing — and a published product with no
                         file is the one state that costs a customer money for
                         nothing. */}
-                    <td data-label="File">
+                    <td data-label="File" className="max-xl:hidden">
                       {product.hasFile ? (
                         <span className="text-xs text-muted-foreground">
                           {product.asset ? formatBytes(product.asset.bytes) : "—"}

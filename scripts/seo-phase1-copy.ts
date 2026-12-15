@@ -17,6 +17,7 @@
  *   npm run seo:copy -- --apply      backs up the current values, then writes
  *   npm run seo:copy -- --only <slug>[,<slug>] [--apply]   limit either to those rows
  *   npm run seo:copy -- --include-held   also consider rows the owner has not approved
+ *   npm run seo:copy -- --fields name,seoTitle   limit changes to those columns
  *
  * A dry run is the default and `--apply` is the only way to write. Each run
  * with `--apply` first saves the values it is about to replace to
@@ -119,6 +120,10 @@ function withImage(body: Block[], afterHeading: string, image: Block) {
 
 const apply = process.argv.includes("--apply");
 const includeHeld = process.argv.includes("--include-held");
+// `--fields name,seoTitle` limits every change to those columns, so one approved
+// field can go out without the others in the same row.
+const fieldsIndex = process.argv.indexOf("--fields");
+const onlyFields = fieldsIndex === -1 ? null : (process.argv[fieldsIndex + 1] ?? "").split(",").filter(Boolean);
 const restoreIndex = process.argv.indexOf("--restore");
 // `--only slug[,slug]` limits a run to those rows, so approved changes can go
 // out without the ones still under review.
@@ -217,7 +222,17 @@ async function main() {
   }
 
   const planned = await plan();
-  const changes = only ? planned.changes.filter((change) => only.includes(change.slug)) : planned.changes;
+  let changes = only ? planned.changes.filter((change) => only.includes(change.slug)) : planned.changes;
+  if (onlyFields) {
+    console.log(`Fields: ${onlyFields.join(", ")}`);
+    changes = changes
+      .map((change) => ({
+        ...change,
+        before: Object.fromEntries(Object.entries(change.before).filter(([key]) => onlyFields.includes(key))),
+        after: Object.fromEntries(Object.entries(change.after).filter(([key]) => onlyFields.includes(key))),
+      }))
+      .filter((change) => Object.keys(change.after).length > 0);
+  }
   const missing = planned.missing;
   if (only) console.log(`Limited to: ${only.join(", ")}`);
 

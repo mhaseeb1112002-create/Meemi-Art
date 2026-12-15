@@ -264,7 +264,10 @@ export function PdpGallery({
                      cannot escape the stage. Both are dropped under reduced
                      motion, where the image simply appears. */
                   className={cn(
-                    "object-contain transition-[opacity,transform] duration-300 ease-out",
+                    // `object-cover`: the photo fills the square frame, centred, instead
+                    // of floating in a tinted band. The full-screen viewer still shows
+                    // the whole picture. Square artwork is unaffected.
+                    "object-cover transition-[opacity,transform] duration-300 ease-out",
                     "group-hover/stage:scale-[1.02]",
                     "motion-reduce:transition-none motion-reduce:group-hover/stage:scale-100 motion-reduce:opacity-100",
                     loaded ? "opacity-100" : "opacity-0",
@@ -423,17 +426,17 @@ export function PdpGallery({
                     : "opacity-70 hover:opacity-100",
                 )}
               >
-                {/* Contained too, so a thumbnail is a true index of the frame
-                    it selects rather than a differently-cropped picture. */}
+                {/* Cropped to the square exactly as the stage crops it, so a
+                    thumbnail previews the frame it selects. */}
                 {item.kind === "image" ? (
-                  <Image src={item.url} alt="" fill sizes="76px" className="object-contain" />
+                  <Image src={item.url} alt="" fill sizes="76px" className="object-cover" />
                 ) : (
                   <>
                     {/* A frame Cloudinary renders from the video itself, in the
                         identical 64/76px square — then a small play mark so the
                         tile reads as motion without growing past its siblings. */}
                     {item.poster && (
-                      <Image src={item.poster} alt="" fill sizes="76px" className="object-contain" />
+                      <Image src={item.poster} alt="" fill sizes="76px" className="object-cover" />
                     )}
                     <span aria-hidden className="absolute inset-0 flex items-center justify-center">
                       <span className="flex size-7 items-center justify-center rounded-full bg-ink/50 backdrop-blur-sm">
