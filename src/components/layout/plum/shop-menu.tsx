@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
 import { formatMoney } from "@/lib/money";
-import { SHOP_CATEGORIES } from "@/lib/shop-categories";
+import { SHOP_CATEGORIES, isCategoryHidden } from "@/lib/shop-categories";
 import { cn } from "@/lib/utils";
 
 /** Where an illustration's artwork sits inside its 40px box, as CSS `inset`. */
@@ -47,7 +47,7 @@ const ART: Record<string, { art: string; placement: Placement }> = {
  * are listed; the menu is not built from whatever categories happen to exist
  * in the CMS.
  */
-const CATEGORIES: readonly MenuCategory[] = SHOP_CATEGORIES.map((spec) => ({
+const CATEGORIES: readonly MenuCategory[] = SHOP_CATEGORIES.filter((spec) => !isCategoryHidden(spec.slug)).map((spec) => ({
   name: spec.name,
   slug: spec.slug,
   tint: spec.tint,
@@ -299,25 +299,14 @@ export function ShopMenu({ liveSlugs, newCount, feature }: ShopMenuProps) {
                   "group/row flex w-full items-center gap-3.5 rounded-[12px] py-1.5 pr-2 pl-1.5 text-base font-medium";
                 return (
                   <li key={category.slug}>
-                    {isLive ? (
-                      <Link
-                        href={categoryHref(category.slug)}
-                        onClick={close}
-                        className={cn(rowClass, "pl-focus text-pl-text transition-colors hover:bg-pl-subtle")}
-                      >
-                        <Thumb category={category} />
-                        {category.name}
-                      </Link>
-                    ) : (
-                      // No products yet (or the category is not set up): the
-                      // row is shown but is not a link — the same rule as the
-                      // homepage tiles — and says so.
-                      <div className={cn(rowClass, "text-pl-muted")}>
-                        <Thumb category={category} />
-                        <span>{category.name}</span>
-                        <span className={BADGE}>Soon</span>
-                      </div>
-                    )}
+                    <Link
+                      href={isLive ? categoryHref(category.slug) : "/shop"}
+                      onClick={close}
+                      className={cn(rowClass, "pl-focus text-pl-text transition-colors hover:bg-pl-subtle")}
+                    >
+                      <Thumb category={category} />
+                      {category.name}
+                    </Link>
                   </li>
                 );
               })}

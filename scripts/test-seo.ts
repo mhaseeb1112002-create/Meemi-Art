@@ -241,6 +241,15 @@ for (const route of ["hook-sizes", "abbreviations", "yarn-weights", "beginner-gu
 const sitemapSrc = readFileSync("src/app/sitemap.ts", "utf8");
 check("the sitemap takes its page dates from the shared record", sitemapSrc.includes("PAGE_DATES") && !sitemapSrc.includes("day(\"2026"));
 
+console.log("hidden categories");
+const cats = readFileSync("src/lib/shop-categories.ts", "utf8");
+check("the four unlaunched categories are hidden, Crochet patterns is not", ["templates", "printables", "creator-assets", "ebooks-guides"].every((slug) => cats.includes(`"${slug}",
+`)) && !/HIDDEN_CATEGORY_SLUGS[^;]*crochet-patterns/.test(cats));
+for (const file of ["src/components/home/plum/category-tiles.tsx", "src/components/layout/plum/shop-menu.tsx", "src/components/layout/plum/plum-mobile-menu.tsx"]) {
+  const src = readFileSync(file, "utf8");
+  check(`${file.split("/").pop()} filters hidden categories and has no Soon label`, src.includes("isCategoryHidden") && !/>s*Soons*</.test(src) && !src.includes("Coming soon</span>"));
+}
+
 console.log("source checks");
 const hero = readFileSync("src/components/home/plum/plum-hero.tsx", "utf8");
 const guidePage = readFileSync("src/components/content/crochet-top-guide.tsx", "utf8");

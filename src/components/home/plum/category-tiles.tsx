@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { isCategoryHidden } from "@/lib/shop-categories";
 import { cn } from "@/lib/utils";
 
 /** What the homepage needs to know about a shop category. */
@@ -116,16 +117,15 @@ function Illustration({ src, placement }: { src: string; placement: Placement })
 }
 
 /**
- * Five tiles, always. A tile links to its category and shows the real number of
- * products in it. Where the category does not exist yet, or has nothing in it,
- * the tile is drawn but is not a link and says "Coming soon": `/shop/<slug>` is
- * a 404 for a missing category and an empty page for an empty one, and neither
- * is a promise worth making. No count is ever invented.
+ * One tile per category that is not hidden (`HIDDEN_CATEGORY_SLUGS` in
+ * `lib/shop-categories.ts` — Templates, Printables, Creator assets and eBooks &
+ * guides are hidden until they have products). A tile links to its category and
+ * shows the real number of products in it; while the category has nothing listed
+ * it links to the whole shop and says "Shop all", never a "Coming soon" label.
+ * No count is ever invented.
  *
- * From 820px the five share the content width in equal columns with a 24px gap;
- * below that the row scrolls sideways with scroll-snap and a 12px gap. Both
- * switches are the design's own ("5 equal columns, 24px gap. Under 820px becomes
- * a horizontal scroller with scroll-snap and 12px gap.").
+ * From 820px the tiles share the content width in equal columns with a 24px gap;
+ * below that the row scrolls sideways with scroll-snap and a 12px gap.
  */
 export function CategoryTiles({ categories }: { categories: ShopCategory[] }) {
   return (
@@ -141,10 +141,14 @@ export function CategoryTiles({ categories }: { categories: ShopCategory[] }) {
           first snap point is the tile's own edge, which scrolls the row past its
           padding on load and leaves the first tile flush against the screen. */}
       <ul className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:-mx-8 sm:scroll-px-8 sm:px-8 min-[820px]:mx-0 min-[820px]:grid min-[820px]:grid-cols-5 min-[820px]:gap-6 min-[820px]:overflow-visible min-[820px]:px-0 min-[820px]:pb-0">
-        {TILES.map((spec) => {
+        {TILES.filter((spec) => !isCategoryHidden(spec.slug)).map((spec) => {
           const category = categories.find((candidate) => candidate.slug === spec.slug);
           const count = category?.productCount ?? 0;
           const live = count > 0;
+          // A visible tile is always a way into the shop. While its own category
+          // page has nothing listed it goes to the whole shop, and says so, rather
+          // than being a dead tile with a "Coming soon" label.
+          const href = live ? `/shop/${spec.slug}` : "/shop";
 
           const body = (
             <>
@@ -169,8 +173,8 @@ export function CategoryTiles({ categories }: { categories: ShopCategory[] }) {
                     </span>
                   </span>
                 ) : (
-                  <span className="block h-[18px] text-[13px] leading-[18px] font-medium text-pl-muted">
-                    Coming soon
+                  <span className="block h-[18px] text-[13px] leading-[18px] font-bold text-pl-text">
+                    Shop all →
                   </span>
                 )}
               </span>
@@ -182,27 +186,16 @@ export function CategoryTiles({ categories }: { categories: ShopCategory[] }) {
               key={spec.slug}
               className="w-[184px] shrink-0 snap-start min-[820px]:w-auto"
             >
-              {live ? (
-                <Link
-                  href={`/shop/${spec.slug}`}
-                  className={cn(
-                    "pl-focus group flex h-full flex-col gap-2 rounded-[20px] px-2 pt-2 pb-4 transition-[background-color,box-shadow] duration-200 hover:shadow-[0_14px_28px_-12px_rgba(36,18,64,0.32)] active:shadow-[0_6px_14px_-12px_rgba(36,18,64,0.18)] motion-reduce:transition-none",
-                    spec.tint,
-                    spec.tintDeep,
-                  )}
-                >
-                  {body}
-                </Link>
-              ) : (
-                <div
-                  className={cn(
-                    "flex h-full flex-col gap-2 rounded-[20px] px-2 pt-2 pb-4",
-                    spec.tint,
-                  )}
-                >
-                  {body}
-                </div>
-              )}
+              <Link
+                href={href}
+                className={cn(
+                  "pl-focus group flex h-full flex-col gap-2 rounded-[20px] px-2 pt-2 pb-4 transition-[background-color,box-shadow] duration-200 hover:shadow-[0_14px_28px_-12px_rgba(36,18,64,0.32)] active:shadow-[0_6px_14px_-12px_rgba(36,18,64,0.18)] motion-reduce:transition-none",
+                  spec.tint,
+                  spec.tintDeep,
+                )}
+              >
+                {body}
+              </Link>
             </li>
           );
         })}

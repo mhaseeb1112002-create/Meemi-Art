@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/sheet";
 import { Logo } from "@/components/brand/logo";
 import { signOutAction } from "@/lib/actions/auth";
-import { SHOP_CATEGORIES, type ShopMenuCategory } from "@/lib/shop-categories";
+import { SHOP_CATEGORIES, isCategoryHidden, type ShopMenuCategory } from "@/lib/shop-categories";
 import { ProfileIcon } from "@/components/layout/plum/plum-profile-links";
 import type { MarketplaceProfile } from "@/lib/social";
 import { cn } from "@/lib/utils";
@@ -161,7 +161,7 @@ export function PlumMobileMenu({ categories, user, profiles = [] }: PlumMobileMe
                   Shop all
                 </Link>
 
-                {SHOP_CATEGORIES.map((spec) => {
+                {SHOP_CATEGORIES.filter((spec) => !isCategoryHidden(spec.slug)).map((spec) => {
                   const data = byCategory.get(spec.slug);
                   const count = data?.count ?? 0;
                   const subs = data?.subs ?? [];
@@ -172,16 +172,14 @@ export function PlumMobileMenu({ categories, user, profiles = [] }: PlumMobileMe
                     />
                   );
 
-                  // Nothing listed yet: shown, not linked, and says so.
+                  // Nothing listed under it yet: it goes to the whole shop rather
+                  // than to an empty category page.
                   if (count === 0 && subs.length === 0) {
                     return (
-                      <div key={spec.slug} className={cn(CATEGORY_ROW, "font-medium text-pl-muted")}>
+                      <Link key={spec.slug} href="/shop" onClick={close} className={CATEGORY_ROW}>
                         {swatch}
                         <span className="flex-1">{spec.name}</span>
-                        <span className="rounded-full bg-pl-tint-templates px-2 py-0.5 text-[11px] font-bold text-pl-text">
-                          Soon
-                        </span>
-                      </div>
+                      </Link>
                     );
                   }
 

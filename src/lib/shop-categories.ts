@@ -26,6 +26,22 @@ export type ShopCategorySpec = {
   placement: { group: string; bleed: string };
 };
 
+/**
+ * Categories that exist in the design and in the code but have no products
+ * yet, so they are not shown anywhere: not as homepage tiles, not in the Shop
+ * menu, not in the mobile drawer. They are hidden, not deleted — every entry
+ * below stays in `SHOP_CATEGORIES` with its artwork and copy. When one launches,
+ * delete its slug from this list and it reappears everywhere at once.
+ */
+export const HIDDEN_CATEGORY_SLUGS: readonly string[] = [
+  "templates",
+  "printables",
+  "creator-assets",
+  "ebooks-guides",
+];
+
+export const isCategoryHidden = (slug: string) => HIDDEN_CATEGORY_SLUGS.includes(slug);
+
 export const SHOP_CATEGORIES: readonly ShopCategorySpec[] = [
   {
     name: "Crochet patterns",
