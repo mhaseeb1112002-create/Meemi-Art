@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { LearnPage, LearnSection, LearnProse } from "@/components/content/learn-page";
+import { PAGE_DATES } from "@/lib/content/page-dates";
 import { ReferenceTable } from "@/components/content/reference-table";
 import { RelatedPatterns } from "@/components/content/related-patterns";
 import {
@@ -39,6 +40,12 @@ export default async function AbbreviationsPage() {
 
   return (
     <LearnPage
+      article={{
+        path: "/resources/abbreviations",
+        description: String(metadata.description),
+        published: PAGE_DATES["abbreviations"].published,
+        updated: PAGE_DATES["abbreviations"].updated,
+      }}
       eyebrow="Reference"
       title="Crochet abbreviations, and what they actually ask you to do"
       intro="Patterns are written in shorthand because writing every stitch out in full would make a round of amigurumi three paragraphs long. Here is what each abbreviation means, what the instruction is asking for, and where the same letters mean different stitches in US and UK patterns."

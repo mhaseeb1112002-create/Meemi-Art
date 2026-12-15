@@ -12,6 +12,8 @@
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 
+import { PAGE_DATES, formatPageDate } from "../src/lib/content/page-dates";
+
 import { firstText, plainText, productMetaDescription, stripBrandSuffix, truncate } from "../src/lib/seo/text";
 import { MERGED_PAGES, REMOVED_PATHS, isMergedAway, removedPageDestination } from "../src/lib/seo/redirects";
 import { marketplaceProfiles } from "../src/lib/social";
@@ -224,6 +226,20 @@ check("covers are decorative on the page and described for sharing", CROCHET_TOP
 check("the corrected yarn weight chart is published", existsSync(dir + "yarn-weight-chart.png") && statSync(dir + "yarn-weight-chart.png").size < 200 * 1024);
 const yarnPage = readFileSync("src/app/(storefront)/resources/yarn-weights/page.tsx", "utf8");
 check("the yarn page carries the chart and its gauge column", yarnPage.includes("yarn-weight-chart.png") && yarnPage.includes("crochetGauge"));
+
+console.log("page dates");
+const isoDate = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+const today = new Date().toISOString().slice(0, 10);
+check("every page date is a real ISO date", Object.values(PAGE_DATES).every((d) => isoDate.test(d.published) && isoDate.test(d.updated)));
+check("published is never after updated, and updated is never in the future", Object.values(PAGE_DATES).every((d) => d.published <= d.updated && d.updated <= today));
+check("every dated page file exists", Object.values(PAGE_DATES).every((d) => existsSync(d.file)), Object.values(PAGE_DATES).filter((d) => !existsSync(d.file)).map((d) => d.file).join());
+check("dates read as written, not shifted by time zone", formatPageDate("2026-12-03") === "December 3, 2026" && formatPageDate("2026-01-01") === "January 1, 2026");
+for (const route of ["hook-sizes", "abbreviations", "yarn-weights", "beginner-guide"]) {
+  const src = readFileSync(`src/app/(storefront)/resources/${route}/page.tsx`, "utf8");
+  check(`${route} is a dated Article from the shared page dates`, src.includes("article={{") && src.includes(`PAGE_DATES["${route}"].updated`) && src.includes(`PAGE_DATES["${route}"].published`));
+}
+const sitemapSrc = readFileSync("src/app/sitemap.ts", "utf8");
+check("the sitemap takes its page dates from the shared record", sitemapSrc.includes("PAGE_DATES") && !sitemapSrc.includes("day(\"2026"));
 
 console.log("source checks");
 const hero = readFileSync("src/components/home/plum/plum-hero.tsx", "utf8");

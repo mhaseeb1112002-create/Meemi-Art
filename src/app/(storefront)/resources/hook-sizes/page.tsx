@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { LearnPage, LearnSection, LearnProse } from "@/components/content/learn-page";
+import { PAGE_DATES } from "@/lib/content/page-dates";
 import { ReferenceTable } from "@/components/content/reference-table";
 import { RelatedPatterns } from "@/components/content/related-patterns";
 import { HOOK_ANATOMY, HOOK_SIZES, HOOK_TABLE_NOTES, formatHookMm } from "@/lib/crochet/hooks";
@@ -33,6 +34,12 @@ export default async function HookSizesPage() {
 
   return (
     <LearnPage
+      article={{
+        path: "/resources/hook-sizes",
+        description: String(metadata.description),
+        published: PAGE_DATES["hook-sizes"].published,
+        updated: PAGE_DATES["hook-sizes"].updated,
+      }}
       eyebrow="Reference"
       title="Crochet hook sizes, converted and explained"
       intro="A pattern might call for a 4.0 mm hook, a G-6, or an old UK 8 — and all three can mean the same tool. This is the conversion, the yarn each size usually suits, and why the hook a pattern names is a starting point rather than an instruction."

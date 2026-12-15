@@ -3,7 +3,9 @@ import Link from "next/link";
 
 import type { Crumb } from "@/components/brand/breadcrumbs";
 import { PlumColumn, PlumGround, PlumHero } from "@/components/content/plum";
+import { ArticleSchema } from "@/components/content/article-schema";
 import { headingId } from "@/lib/content/blocks";
+import { formatPageDate } from "@/lib/content/page-dates";
 import { cn } from "@/lib/utils";
 
 /**
@@ -22,6 +24,7 @@ export function LearnPage({
   intro,
   crumbs,
   contents,
+  article,
   children,
 }: {
   eyebrow: string;
@@ -30,13 +33,33 @@ export function LearnPage({
   crumbs: Crumb[];
   /** Section headings, rendered as an "on this page" list. */
   contents?: string[];
+  /**
+   * Makes the page a dated article: emits Article structured data and shows
+   * "Last updated" beneath the heading. The date shown and `dateModified` are
+   * the same value by construction. See `lib/content/page-dates.ts`.
+   */
+  article?: { path: string; description: string; published: string; updated: string };
   children: ReactNode;
 }) {
   return (
     <PlumGround>
+      {article && (
+        <ArticleSchema
+          path={article.path}
+          headline={title}
+          description={article.description}
+          published={article.published}
+          updated={article.updated}
+        />
+      )}
       <PlumHero crumbs={crumbs} eyebrow={eyebrow} title={title} lead={intro} />
 
       <PlumColumn width="max-w-[1000px]" className="py-10 lg:py-14">
+        {article && (
+          <p className="mb-6 text-sm leading-[22px] text-pl-muted">
+            Last updated: <time dateTime={article.updated}>{formatPageDate(article.updated)}</time>
+          </p>
+        )}
         {contents && contents.length > 1 && (
           <nav
             aria-label="On this page"

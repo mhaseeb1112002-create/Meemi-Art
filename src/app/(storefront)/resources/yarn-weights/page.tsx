@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { LearnPage, LearnSection, LearnProse } from "@/components/content/learn-page";
+import { PAGE_DATES } from "@/lib/content/page-dates";
 import { ReferenceTable } from "@/components/content/reference-table";
 import { RelatedPatterns } from "@/components/content/related-patterns";
 import { SUBSTITUTION_CHECKS, YARN_WEIGHTS, hookRangeLabel } from "@/lib/crochet/yarn-weights";
@@ -34,6 +35,12 @@ export default async function YarnWeightsPage() {
 
   return (
     <LearnPage
+      article={{
+        path: "/resources/yarn-weights",
+        description: String(metadata.description),
+        published: PAGE_DATES["yarn-weights"].published,
+        updated: PAGE_DATES["yarn-weights"].updated,
+      }}
       eyebrow="Reference"
       title="Yarn weights, from lace to jumbo"
       intro="Yarn weight means thickness, not how much the ball weighs — which is the first thing worth clearing up on a yarn aisle. These are the eight standard categories, the names each one goes by, the hooks they suit, and how to swap one yarn for another without ruining a project."

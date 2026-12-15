@@ -15,6 +15,7 @@ import {
   type GuideBlock,
   type GuideImage,
 } from "@/lib/content/crochet-top-guides";
+import { formatPageDate } from "@/lib/content/page-dates";
 import { safeJsonLd } from "@/lib/json-ld";
 import { guideJsonLd } from "@/lib/seo/guide-schema";
 import { parseInline } from "@/lib/seo/inline";
@@ -181,16 +182,6 @@ function Block({ block }: { block: GuideBlock }) {
 const Blocks = ({ blocks }: { blocks: GuideBlock[] }): ReactNode =>
   blocks.map((block, index) => <Block key={index} block={block} />);
 
-/** "2026-12-03" as "December 3, 2026". Read as UTC so the day never shifts. */
-function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00.000Z`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-}
-
 export function CrochetTopGuidePage({ guide }: { guide: CrochetTopGuide }) {
   const { article, faq } = guideJsonLd(guide);
   // Related links to pages that are still drafts are left out until they are live.
@@ -221,7 +212,7 @@ export function CrochetTopGuidePage({ guide }: { guide: CrochetTopGuide }) {
           <p className="mt-1">
             Last updated:{" "}
             {guide.updated ? (
-              <time dateTime={guide.updated}>{formatDate(guide.updated)}</time>
+              <time dateTime={guide.updated}>{formatPageDate(guide.updated)}</time>
             ) : (
               <mark className="rounded-sm bg-amber-100 px-1 font-medium text-amber-950 dark:bg-amber-900/40 dark:text-amber-100">
                 [DATE]

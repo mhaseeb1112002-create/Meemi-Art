@@ -57,6 +57,8 @@ type PageBase = {
   seoTitle: string;
   metaDescription: string;
   status: PageStatus;
+  /** ISO date (YYYY-MM-DD) the page first went live. Becomes `datePublished`. */
+  published?: string;
   /** ISO date (YYYY-MM-DD) the page was last changed. Required once live. */
   updated?: string;
   /**
@@ -341,6 +343,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
     metaDescription: `Tank, crop or halter? Compare the three crochet tops by difficulty, fit and yarn, and pick the best first summer project.`,
     // Approved by the owner on 3 December 2026.
     status: "live",
+    published: "2026-12-03",
     updated: "2026-12-03",
     h1: `Crochet tank top vs crop top vs halter top`,
     eyebrow: `Comparison`,

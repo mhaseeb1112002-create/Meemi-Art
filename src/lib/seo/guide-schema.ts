@@ -42,6 +42,7 @@ export function guideJsonLd(guide: CrochetTopGuide) {
           },
         }
       : {}),
+    ...(guide.published ? { datePublished: guide.published } : {}),
     ...(guide.updated ? { dateModified: guide.updated } : {}),
   };
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { LearnPage, LearnSection, LearnProse } from "@/components/content/learn-page";
+import { PAGE_DATES } from "@/lib/content/page-dates";
 import { RelatedPatterns } from "@/components/content/related-patterns";
 import { resourceBySlug } from "@/lib/content/resources";
 import { learnMetadata } from "@/lib/content/seo";
@@ -27,6 +28,12 @@ export default async function BeginnerGuidePage() {
 
   return (
     <LearnPage
+      article={{
+        path: "/resources/beginner-guide",
+        description: String(metadata.description),
+        published: PAGE_DATES["beginner-guide"].published,
+        updated: PAGE_DATES["beginner-guide"].updated,
+      }}
       eyebrow="Guide"
       title="Starting crochet: what to buy, what to learn first"
       intro="Crochet needs less equipment than almost any other craft — a hook, a ball of yarn and a blunt needle will take you a long way. This is what is worth buying at the start, the order the first skills are easiest to learn in, and the handful of problems that stop most beginners in the first week."

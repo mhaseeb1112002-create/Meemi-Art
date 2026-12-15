@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/config";
 import { LAST_UPDATED as LEGAL_UPDATED, PRIVACY_LAST_UPDATED } from "@/lib/legal";
 import { RESOURCES, resourcePath } from "@/lib/content/resources";
 import { livePages } from "@/lib/content/crochet-top-guides";
+import { PAGE_DATES, isoToDate } from "@/lib/content/page-dates";
 import { isMergedAway } from "@/lib/seo/redirects";
 import { getPublishedArticleSlugs, getTopicSlugs } from "@/lib/queries/articles";
 import { getPublishedTutorialSlugs } from "@/lib/queries/tutorials";
@@ -38,8 +39,7 @@ import { getPublishedTutorialSlugs } from "@/lib/queries/tutorials";
  */
 export const dynamic = "force-dynamic";
 
-/** `2026-12-03` -> a Date at midnight UTC. */
-const day = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
+const day = isoToDate;
 
 /** The latest of several dates, ignoring any that are missing. */
 function latest(...dates: (Date | undefined | null)[]): Date | undefined {
@@ -48,36 +48,23 @@ function latest(...dates: (Date | undefined | null)[]): Date | undefined {
 }
 
 /**
- * When each hand-written page last changed.
+ * When each hand-written page last changed: `lib/content/page-dates.ts`.
  *
  * `lastmod` is only worth sending if it is true — Google discards the value
- * for any site where it has proved to be unreliable, and "now" on every
- * request is the standard way to get there. So these are real dates: the day
- * the page's copy or markup last changed.
+ * for any site where it has proved to be unreliable, and the deploy date on
+ * every page is the standard way to get there. So these are the dates the
+ * pages were last edited, shared with the visible "Last updated" line and the
+ * Article `dateModified` on the guides, and a test checks them against git.
  *
  * Pages whose content lives in the database (the shop, the blog, the tutorial
- * list) take the newest `updatedAt` of the records they list instead, below.
+ * list) take the newest `updatedAt` of the records they list instead, below;
+ * for the blog and tutorial listings the page-dates entry is only the floor.
  * The legal pages take the date the page itself prints, so the sitemap and the
  * text can never disagree.
- *
- * Update an entry when you change that page. The ones dated 2026-12-03 are the
- * SEO pass: new title, description or heading.
  */
-const PAGE_UPDATED = {
-  home: day("2026-12-03"),
-  learn: day("2026-12-03"),
-  // Floors for the two listings, so they always carry a date even while the
-  // database has nothing published. Once it does, the newest record wins.
-  blog: day("2026-12-03"),
-  tutorials: day("2026-12-03"),
-  about: day("2026-10-21"),
-  contact: day("2026-12-03"),
-  faq: day("2026-09-28"),
-  "beginner-guide": day("2026-09-27"),
-  "hook-sizes": day("2026-12-03"),
-  abbreviations: day("2026-12-03"),
-  "yarn-weights": day("2026-12-03"),
-} as const;
+const PAGE_UPDATED = Object.fromEntries(
+  Object.entries(PAGE_DATES).map(([key, value]) => [key, isoToDate(value.updated)]),
+) as Record<keyof typeof PAGE_DATES, Date>;
 
 /** The printed "Last updated" text of a legal page, as a date. */
 const legalDate = (printed: string) => new Date(`${printed} UTC`);
