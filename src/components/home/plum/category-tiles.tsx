@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { isCategoryHidden } from "@/lib/shop-categories";
+import { isCategoryShown } from "@/lib/shop-categories";
 import { cn } from "@/lib/utils";
 
 /** What the homepage needs to know about a shop category. */
@@ -50,6 +50,16 @@ const TILES: readonly TileSpec[] = [
     tintDeep: "hover:bg-pl-tint-crochet-deep active:bg-pl-tint-crochet-deep",
     art: "/home/plum/cat-loop.svg",
     placement: { group: "13.5% 13.73% 13.5% 13.75%", bleed: "-1.37% -1.38%" },
+  },
+  {
+    name: "Wedding templates",
+    slug: "wedding-templates",
+    singular: "template",
+    plural: "templates",
+    tint: "bg-pl-tint-templates",
+    tintDeep: "hover:bg-pl-tint-templates-deep active:bg-pl-tint-templates-deep",
+    art: "/home/plum/cat-templates.svg",
+    placement: { group: "15% 18.35% 15% 18.65%", bleed: "-1.43% -1.59% -1.43% -1.98%" },
   },
   {
     name: "Templates",
@@ -141,14 +151,16 @@ export function CategoryTiles({ categories }: { categories: ShopCategory[] }) {
           first snap point is the tile's own edge, which scrolls the row past its
           padding on load and leaves the first tile flush against the screen. */}
       <ul className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:-mx-8 sm:scroll-px-8 sm:px-8 min-[820px]:mx-0 min-[820px]:grid min-[820px]:grid-cols-5 min-[820px]:gap-6 min-[820px]:overflow-visible min-[820px]:px-0 min-[820px]:pb-0">
-        {TILES.filter((spec) => !isCategoryHidden(spec.slug)).map((spec) => {
+        {TILES.filter((spec) =>
+          isCategoryShown(spec.slug, categories.find((candidate) => candidate.slug === spec.slug)?.productCount ?? 0),
+        ).map((spec) => {
           const category = categories.find((candidate) => candidate.slug === spec.slug);
           const count = category?.productCount ?? 0;
           const live = count > 0;
           // A visible tile is always a way into the shop. While its own category
           // page has nothing listed it goes to the whole shop, and says so, rather
           // than being a dead tile with a "Coming soon" label.
-          const href = live ? `/shop/${spec.slug}` : "/shop";
+          const href = live ? `/c/${spec.slug}` : "/shop";
 
           const body = (
             <>

@@ -171,6 +171,7 @@ export async function createProduct(input: ProductInput): Promise<AdminResult<{ 
         // product can never own a stored object it does not display.
         videoUrl: data.videoUrl || null,
         videoStorageKey: data.videoUrl ? (data.videoKey ?? null) : null,
+        demoUrl: data.demoUrl || null,
         // Inputs only; the score is derived on read and never stored.
         difficulty: data.difficulty ? { create: difficultyRecordData(data.difficulty) } : undefined,
         images: {
@@ -296,6 +297,7 @@ export async function updateProduct(
           isActive: data.isActive,
           videoUrl: nextVideoUrl,
           videoStorageKey: nextVideoKey,
+          demoUrl: data.demoUrl || null,
         },
       });
 
@@ -498,6 +500,8 @@ export async function duplicateProduct(
         // its own upload.
         videoUrl: null,
         videoStorageKey: null,
+        // A link, not a stored object, so it is safe to share with the copy.
+        demoUrl: source.demoUrl,
         // Copied as a new row of the copy's own — same inputs, its own id.
         difficulty: duplicateDifficultyCreate(source.difficulty),
         images: {

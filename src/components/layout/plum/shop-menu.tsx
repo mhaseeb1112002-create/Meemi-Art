@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
 import { formatMoney } from "@/lib/money";
-import { SHOP_CATEGORIES, isCategoryHidden } from "@/lib/shop-categories";
+import { SHOP_CATEGORIES, isCategoryHidden, isCategoryShown } from "@/lib/shop-categories";
 import { cn } from "@/lib/utils";
 
 /** Where an illustration's artwork sits inside its 40px box, as CSS `inset`. */
@@ -27,6 +27,7 @@ const ART: Record<string, { art: string; placement: Placement }> = {
     placement: { group: "11.67% 12.91% 11.67% 12.83%", bleed: "-1.63% -1.68%" },
   },
   templates: { art: "/menu/templates.svg", placement: { group: "13.33%", bleed: "-1.7%" } },
+  "wedding-templates": { art: "/menu/templates.svg", placement: { group: "13.33%", bleed: "-1.7%" } },
   printables: {
     art: "/menu/printables.svg",
     placement: { group: "10.83% 15.58% 10.83% 16.08%", bleed: "-1.6% -1.83% -1.6% -2.44%" },
@@ -293,7 +294,7 @@ export function ShopMenu({ liveSlugs, newCount, feature }: ShopMenuProps) {
               aria-labelledby="shop-menu-categories"
               className="grid w-full max-w-[528px] grid-cols-2 gap-x-3 gap-y-2"
             >
-              {CATEGORIES.map((category) => {
+              {CATEGORIES.filter((category) => isCategoryShown(category.slug, live.has(category.slug) ? 1 : 0)).map((category) => {
                 const isLive = live.has(category.slug);
                 const rowClass =
                   "group/row flex w-full items-center gap-3.5 rounded-[12px] py-1.5 pr-2 pl-1.5 text-base font-medium";

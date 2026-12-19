@@ -120,6 +120,32 @@ export const productSchema = z
     videoKey: z.string().trim().max(300).nullable().optional(),
 
     /**
+     * Optional "View live demo" link. It becomes the `href` of a button that
+     * opens in a new tab, so it must be a plain https URL: no `javascript:`, no
+     * `http:`, and no `user:password@` prefix, which is how a link is made to
+     * look like it goes somewhere it does not. Any host is allowed, because a
+     * template's demo site is not ours.
+     */
+    demoUrl: z
+      .string()
+      .trim()
+      .max(500)
+      .refine(
+        (value) => {
+          if (value === "") return true;
+          try {
+            const url = new URL(value);
+            return url.protocol === "https:" && !url.username && !url.password && url.hostname.includes(".");
+          } catch {
+            return false;
+          }
+        },
+        "Enter a full https:// address, for example https://demo.example.com",
+      )
+      .nullable()
+      .optional(),
+
+    /**
      * Optional difficulty inputs. Null or absent leaves any saved rating as it
      * is — hiding one is `enabled: false`, never a delete.
      */

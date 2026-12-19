@@ -70,6 +70,7 @@ export default async function EditProductPage({
           videoUrl: product.videoUrl,
           // Carried for the same reason as each image's key below.
           videoKey: product.videoStorageKey,
+          demoUrl: product.demoUrl ?? "",
           // The saved inputs, if any. Null leaves the section at "not rated".
           difficulty: product.difficulty
             ? {

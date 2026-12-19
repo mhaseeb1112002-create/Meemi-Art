@@ -200,6 +200,10 @@ model Product {
   /// destroy a video another product still shows.
   videoUrl         String?
   videoStorageKey  String?
+  /// Optional "View live demo" link, set per product in admin. An https URL on
+  /// any host (a template's demo site is not ours); the product page opens it in
+  /// a new tab. Null means no button.
+  demoUrl          String?
   cartItems        CartItem[]
   customerProjects CustomerProject[]
   difficulty       ProductDifficulty?

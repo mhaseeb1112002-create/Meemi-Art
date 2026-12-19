@@ -12,6 +12,9 @@
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 
+import { productSchema } from "../src/lib/validations/admin";
+import { isCategoryHidden, isCategoryShown } from "../src/lib/shop-categories";
+
 import { PAGE_DATES, formatPageDate } from "../src/lib/content/page-dates";
 
 import { firstText, plainText, productMetaDescription, stripBrandSuffix, truncate } from "../src/lib/seo/text";
@@ -248,8 +251,25 @@ check("the four unlaunched categories are hidden, Crochet patterns is not", ["te
 `)) && !/HIDDEN_CATEGORY_SLUGS[^;]*crochet-patterns/.test(cats));
 for (const file of ["src/components/home/plum/category-tiles.tsx", "src/components/layout/plum/shop-menu.tsx", "src/components/layout/plum/plum-mobile-menu.tsx"]) {
   const src = readFileSync(file, "utf8");
-  check(`${file.split("/").pop()} filters hidden categories and has no Soon label`, src.includes("isCategoryHidden") && !/>s*Soons*</.test(src) && !src.includes("Coming soon</span>"));
+  check(`${file.split("/").pop()} filters hidden categories and has no Soon label`, (src.includes("isCategoryHidden") || src.includes("isCategoryShown")) && !/>s*Soons*</.test(src) && !src.includes("Coming soon</span>"));
 }
+
+console.log("demo link and launch category");
+const demo = (value: unknown) => productSchema.shape.demoUrl.safeParse(value).success;
+check("an https demo address is accepted", demo("https://demo.example.com/villa-oliva"));
+check("blank, null and missing mean no button", demo("") && demo(null) && demo(undefined));
+check("http, javascript: and relative addresses are refused", !demo("http://demo.example.com") && !demo("javascript:alert(1)") && !demo("/demo") && !demo("demo.example.com"));
+check("an address with credentials is refused", !demo("https://shop.meemiart.com@evil.example/"));
+check("a host with no dot is refused", !demo("https://localhost/demo"));
+check("Wedding templates is shown only once it has a listed product", !isCategoryShown("wedding-templates", 0) && isCategoryShown("wedding-templates", 1));
+check("the other three unlaunched categories stay hidden whatever they hold", ["printables", "creator-assets", "ebooks-guides"].every((slug) => isCategoryHidden(slug) && !isCategoryShown(slug, 5)));
+check("Crochet patterns is always shown", isCategoryShown("crochet-patterns", 0));
+const buyActions = readFileSync("src/components/product/pdp/pdp-buy-actions.tsx", "utf8");
+check("the website buy buttons send pattern_get_click with button website", buyActions.includes("pattern_get_click") && buyActions.includes("button: \"website\""));
+const etsyLink = readFileSync("src/components/content/etsy-pdf-link.tsx", "utf8");
+check("the Etsy button sends pattern_get_click with button etsy", etsyLink.includes("pattern_get_click") && etsyLink.includes("button: \"etsy\"") && !etsyLink.includes("etsy_pdf_click"));
+const demoLink = readFileSync("src/components/product/pdp/pdp-demo-link.tsx", "utf8");
+check("the demo button opens a new tab safely and sends demo_click", demoLink.includes("target=\"_blank\"") && demoLink.includes("noopener noreferrer") && demoLink.includes("demo_click"));
 
 console.log("source checks");
 const hero = readFileSync("src/components/home/plum/plum-hero.tsx", "utf8");

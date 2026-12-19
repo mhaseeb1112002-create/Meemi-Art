@@ -70,6 +70,7 @@ const EMPTY: ProductFormValues = {
   isActive: true,
   videoUrl: null,
   videoKey: null,
+  demoUrl: "",
   images: [],
   difficulty: null,
 };
@@ -421,6 +422,29 @@ export function ProductForm({
             priceCents={Number(watch("priceCents")) || 0}
             connection={paddle}
           />
+        </FormSection>
+
+        <FormSection
+          title="Live demo"
+          description="Optional. Adds a “View live demo” button to the product page, which opens this address in a new tab. Leave blank for no button."
+        >
+          <Field
+            id="p-demo-url"
+            label="Demo address"
+            hint="A full https:// address"
+            error={errors.demoUrl?.message}
+            className="max-w-xl"
+          >
+            <Input
+              id="p-demo-url"
+              type="url"
+              inputMode="url"
+              {...register("demoUrl")}
+              placeholder="https://demo.example.com"
+              className={controlInput}
+              aria-invalid={Boolean(errors.demoUrl)}
+            />
+          </Field>
         </FormSection>
 
         <FormSection

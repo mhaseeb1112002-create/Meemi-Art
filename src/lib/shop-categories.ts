@@ -24,6 +24,13 @@ export type ShopCategorySpec = {
    */
   art: string;
   placement: { group: string; bleed: string };
+  /**
+   * Shown only once something is listed in it. A category the shop is launching
+   * — Wedding templates — appears in the menus and on the homepage by itself the
+   * moment its first product is published, and not before: there is no empty
+   * tile and no "Soon" label to take down afterwards.
+   */
+  onlyWhenListed?: boolean;
 };
 
 /**
@@ -42,6 +49,13 @@ export const HIDDEN_CATEGORY_SLUGS: readonly string[] = [
 
 export const isCategoryHidden = (slug: string) => HIDDEN_CATEGORY_SLUGS.includes(slug);
 
+/** Should this category be drawn, given how many products are listed in it? */
+export function isCategoryShown(slug: string, listedCount: number): boolean {
+  if (isCategoryHidden(slug)) return false;
+  const spec = SHOP_CATEGORIES.find((category) => category.slug === slug);
+  return !(spec?.onlyWhenListed && listedCount === 0);
+}
+
 export const SHOP_CATEGORIES: readonly ShopCategorySpec[] = [
   {
     name: "Crochet patterns",
@@ -52,6 +66,19 @@ export const SHOP_CATEGORIES: readonly ShopCategorySpec[] = [
     tint: "bg-pl-tint-crochet",
     art: "/home/plum/cat-loop.svg",
     placement: { group: "13.5% 13.73% 13.5% 13.75%", bleed: "-1.37% -1.38%" },
+  },
+  {
+    // The first non-crochet launch (the Villa Oliva wedding website template).
+    // Needs an active category with this slug in the admin; see `onlyWhenListed`.
+    name: "Wedding templates",
+    slug: "wedding-templates",
+    allLabel: "All wedding templates",
+    singular: "template",
+    plural: "templates",
+    tint: "bg-pl-tint-templates",
+    art: "/home/plum/cat-templates.svg",
+    placement: { group: "15% 18.35% 15% 18.65%", bleed: "-1.43% -1.59% -1.43% -1.98%" },
+    onlyWhenListed: true,
   },
   {
     name: "Templates",

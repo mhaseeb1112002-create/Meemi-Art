@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/sheet";
 import { Logo } from "@/components/brand/logo";
 import { signOutAction } from "@/lib/actions/auth";
-import { SHOP_CATEGORIES, isCategoryHidden, type ShopMenuCategory } from "@/lib/shop-categories";
+import { SHOP_CATEGORIES, isCategoryHidden, isCategoryShown, type ShopMenuCategory } from "@/lib/shop-categories";
 import { ProfileIcon } from "@/components/layout/plum/plum-profile-links";
 import type { MarketplaceProfile } from "@/lib/social";
 import { cn } from "@/lib/utils";
@@ -165,6 +165,7 @@ export function PlumMobileMenu({ categories, user, profiles = [] }: PlumMobileMe
                   const data = byCategory.get(spec.slug);
                   const count = data?.count ?? 0;
                   const subs = data?.subs ?? [];
+                  if (!isCategoryShown(spec.slug, count)) return null;
                   const swatch = (
                     <span
                       aria-hidden

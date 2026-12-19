@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 
 import { PdpBuyActions } from "@/components/product/pdp/pdp-buy-actions";
+import { PdpDemoLink } from "@/components/product/pdp/pdp-demo-link";
 import { WishlistButton } from "@/components/product/wishlist-button";
 
 /**
@@ -24,15 +25,20 @@ export function PdpBuyBlock({
   productName,
   isAvailable,
   isWishlisted,
+  demoUrl = null,
 }: {
   productId: string;
   productName: string;
   isAvailable: boolean;
   isWishlisted: boolean;
+  /** Optional live-demo address; no button when absent. */
+  demoUrl?: string | null;
 }) {
   return (
     <div className="flex flex-col gap-4">
       <PdpBuyActions productId={productId} isAvailable={isAvailable} />
+
+      {demoUrl && <PdpDemoLink href={demoUrl} />}
 
       {/* Compact by design — a row of two quiet controls, not a card. */}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

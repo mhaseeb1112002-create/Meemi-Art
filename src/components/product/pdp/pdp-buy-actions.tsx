@@ -6,6 +6,7 @@ import { Loader2, Check, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 
 import { addToCart } from "@/lib/actions/cart";
+import { trackEvent } from "@/lib/gtag";
 import { emitProductEvent } from "@/lib/product-events";
 import { useCartUI } from "@/lib/stores/cart-ui";
 import { plumButtonClass } from "@/components/ui/plum-button";
@@ -37,6 +38,17 @@ export function PdpBuyActions({
 
   function add(then: "drawer" | "checkout") {
     setBusy(then === "drawer" ? "cart" : "checkout");
+    // The website's "get it" buttons. The Etsy button sends the same event with
+    // `button: "etsy"`, so the two can be compared in GA4.
+    trackEvent({
+      name: "pattern_get_click",
+      params: {
+        button: "website",
+        page_path: window.location.pathname,
+        action: then === "drawer" ? "add_to_cart" : "buy_now",
+        product_id: productId,
+      },
+    });
 
     startTransition(async () => {
       const result = await addToCart({ productId, quantity: 1 });

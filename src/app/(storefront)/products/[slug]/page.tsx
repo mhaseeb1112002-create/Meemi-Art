@@ -242,6 +242,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               productName={displayName}
               isAvailable={product.isAvailable}
               isWishlisted={product.isWishlisted}
+              demoUrl={product.demoUrl}
             />
           </div>
 

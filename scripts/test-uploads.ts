@@ -310,6 +310,17 @@ async function main() {
     cloud.putRaw("meemiart/digital-files/multi", multiPage, { bytes: 6_000_000 });
     check("multi-page, 6 MB PDF verifies", (await storage.verifyDigitalFile("meemiart/digital-files/multi", "application/pdf")).ok);
 
+    // A template ships as a ZIP. 8 MB is well under the 10 MB cap; the first bytes
+    // are the ZIP signature, which is what the content check looks for.
+    const zipHead = bytes(0x50, 0x4b, 0x03, 0x04, 0x14, 0x00, 0x00, 0x00, 0x08, 0x00);
+    cloud.putRaw("meemiart/digital-files/template-zip", zipHead, { bytes: 8 * 1024 * 1024 });
+    const zip8 = await storage.verifyDigitalFile("meemiart/digital-files/template-zip", "application/zip");
+    check("an 8 MB ZIP verifies and keeps its size", zip8.ok && zip8.bytes === 8 * 1024 * 1024, JSON.stringify(zip8));
+    cloud.putRaw("meemiart/digital-files/template-zip-win", zipHead, { bytes: 8 * 1024 * 1024 });
+    check("the Windows ZIP type (x-zip-compressed) is accepted too", (await storage.verifyDigitalFile("meemiart/digital-files/template-zip-win", "application/x-zip-compressed")).ok);
+    cloud.putRaw("meemiart/digital-files/template-zip-big", zipHead, { bytes: types.MAX_DIGITAL_BYTES + 1 });
+    check("a ZIP over the 10 MB cap is rejected", ((await storage.verifyDigitalFile("meemiart/digital-files/template-zip-big", "application/zip")) as { reason?: string }).reason === "too_large");
+
     cloud.putRaw("meemiart/digital-files/renamed-exe", bytes(0x4d, 0x5a, 0x90, 0x00, 0x03, 0x00, 0x00, 0x00));
     const exe = await storage.verifyDigitalFile("meemiart/digital-files/renamed-exe", "application/pdf");
     check("executable renamed .pdf is rejected and destroyed", !exe.ok && exe.reason === "wrong_content" && cloud.destroyed.includes("raw/private/meemiart/digital-files/renamed-exe"));
