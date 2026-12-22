@@ -99,6 +99,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   // The name a visitor and a search engine should see: the product's own name,
   // without a brand suffix the title template would otherwise double.
   const displayName = stripBrandSuffix(product.name);
+  const meemiFacts = meemiFactsFor(product);
 
   const [related, popular] = await Promise.all([
     getRelatedProducts(product.id, product.categoryId, 5),
@@ -311,10 +312,15 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           its enabled difficulty assessment, never in the browser. "Ask Meemi"
           is offered only where Ask Meemi itself is mounted — the same
           condition the storefront layout uses. */}
-      <MeemiGuideLoader
-        facts={meemiFactsFor(product)}
-        assistantAvailable={isAssistantConfigured() || process.env.NODE_ENV === "development"}
-      />
+      {/* Only for products with an enabled difficulty assessment, i.e. crochet
+          patterns. Its greeting offers "a quick guide to this pattern", which
+          would be wrong on a wedding template or any other non-crochet product. */}
+      {meemiFacts.difficulty && (
+        <MeemiGuideLoader
+          facts={meemiFacts}
+          assistantAvailable={isAssistantConfigured() || process.env.NODE_ENV === "development"}
+        />
+      )}
 
       {/* Counts the view once the page is really seen. Renders nothing, sets no
           cookie; see `lib/analytics/product-views.ts`. */}

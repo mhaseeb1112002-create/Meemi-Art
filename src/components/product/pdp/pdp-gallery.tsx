@@ -264,10 +264,11 @@ export function PdpGallery({
                      cannot escape the stage. Both are dropped under reduced
                      motion, where the image simply appears. */
                   className={cn(
-                    // `object-cover`: the photo fills the square frame, centred, instead
-                    // of floating in a tinted band. The full-screen viewer still shows
-                    // the whole picture. Square artwork is unaffected.
-                    "object-cover transition-[opacity,transform] duration-300 ease-out",
+                    // `object-contain`: the whole picture is always visible. A
+                    // landscape upload (Villa Oliva) was cropped to the square
+                    // and lost its title; it now letterboxes on the tinted
+                    // frame. Square artwork fills the frame as before.
+                    "object-contain transition-[opacity,transform] duration-300 ease-out",
                     "group-hover/stage:scale-[1.02]",
                     "motion-reduce:transition-none motion-reduce:group-hover/stage:scale-100 motion-reduce:opacity-100",
                     loaded ? "opacity-100" : "opacity-0",
@@ -429,7 +430,7 @@ export function PdpGallery({
                 {/* Cropped to the square exactly as the stage crops it, so a
                     thumbnail previews the frame it selects. */}
                 {item.kind === "image" ? (
-                  <Image src={item.url} alt="" fill sizes="76px" className="object-cover" />
+                  <Image src={item.url} alt="" fill sizes="76px" className="object-contain" />
                 ) : (
                   <>
                     {/* A frame Cloudinary renders from the video itself, in the
