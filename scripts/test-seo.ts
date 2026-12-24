@@ -98,8 +98,10 @@ check(
   "no merge points at a merged page",
   MERGED_PAGES.every((page) => !isMergedAway(page.to)),
 );
-check("four removed pages", REMOVED_PATHS.length === 4);
-check("every removed page has a destination", REMOVED_PATHS.every((p) => removedPageDestination(p) === "/shop"));
+check("four removed pages and three renamed categories", REMOVED_PATHS.length === 7);
+check("every one has a destination", REMOVED_PATHS.every((p) => { const to = removedPageDestination(p); return to === "/shop" || Boolean(to?.startsWith("/c/")); }));
+check("the old crochet address goes to the new one", removedPageDestination("/c/crochetpatterns") === "/c/crochet-patterns");
+check("a reveal group is keyed by its items, so filtered products are never left hidden", readFileSync("src/components/motion/reveal.tsx", "utf8").includes("key={itemsKey}"));
 check("unknown path has none", removedPageDestination("/products/anything-else") === null);
 
 console.log("marketplace profiles");
