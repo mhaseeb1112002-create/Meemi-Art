@@ -77,6 +77,12 @@ export const metadata: Metadata = {
     images: [siteConfig.ogImage],
   },
   robots: { index: true, follow: true },
+  /**
+   * Pinterest website claim. Public by design: Pinterest reads this tag from the
+   * home page to confirm the site belongs to the @MeemiArt account. Keep it in
+   * place, because removing it can undo the claim.
+   */
+  other: { "p:domain_verify": "5371f4990331bb7bcbab6e8b5198fb2f" },
 };
 
 export const viewport: Viewport = {
