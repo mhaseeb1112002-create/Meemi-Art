@@ -87,7 +87,7 @@ export function PlumFooter() {
           <div className="flex flex-col items-start gap-3 sm:col-span-2 lg:col-span-1">
             <Logo focus="plum" tone="light" size="md" />
             <p className="font-figtree max-w-[260px] text-sm leading-[22px] text-plum-200">
-              {siteConfig.tagline}. Made by hand, delivered as a download.
+              {siteConfig.brandLine} Patterns, templates and guides to download and start today.
             </p>
           </div>
 

@@ -31,11 +31,11 @@ export function WeddingBand({ products }: { products: ProductCardData[] }) {
             id="home-wedding"
             className="pl-display mt-3 text-[34px] leading-[37px] tracking-[-0.03em] sm:text-[46px] sm:leading-[49px]"
           >
-            Wedding websites that open like a story
+            A wedding website your guests will remember
           </h2>
           <p className="mt-4 max-w-[430px] text-base leading-[26px] text-pl-muted sm:text-lg sm:leading-7">
-            Edit your names, photos and RSVP in Canva, then send your guests one link. A free
-            Canva account works.
+            Painted doors and shutters open to your invitation, schedule and RSVP. Add your own
+            words and photos in Canva, then send one link. A free Canva account works.
           </p>
           <PlumButtonLink href="/c/wedding-templates" size="lg" className="mt-7">
             See the templates

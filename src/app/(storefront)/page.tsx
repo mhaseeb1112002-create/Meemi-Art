@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PlumHero, type HeroProduct } from "@/components/home/plum/plum-hero";
 import { CategoryTiles } from "@/components/home/plum/category-tiles";
 import { LatestPatterns } from "@/components/home/plum/latest-patterns";
+import { WhyBand } from "@/components/home/plum/why-band";
 import { WeddingBand } from "@/components/home/plum/wedding-band";
 import { HowItWorks } from "@/components/home/plum/how-it-works";
 import { GuidesBand } from "@/components/home/plum/guides-band";
@@ -70,6 +71,7 @@ export default async function HomePage() {
         }))}
       />
       <LatestPatterns products={latest} />
+      <WhyBand />
       <WeddingBand products={wedding} />
       <HowItWorks />
       <GuidesBand />

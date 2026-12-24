@@ -172,21 +172,22 @@ export function PlumHero({
         {/* ── Copy ─────────────────────────────────────────────────────────── */}
         <div className="font-figtree flex flex-col items-start gap-6">
           {/*
-            "Make something cute today." is the visual headline, so it keeps
+            The brand line ("Make something you’re proud of.") is the visual headline, so it keeps
             the display type and the drawn underline — but it is a styled
             paragraph, not a heading. The page's one H1 is the line beneath it,
             which says what the shop is about in the words people search for.
           */}
-          <p className="pl-display text-[56px] leading-[54px] tracking-[-0.035em] sm:text-[68px] sm:leading-[64px] lg:text-[80px] lg:leading-[76px]">
+          <p className="pl-display text-[46px] leading-[48px] tracking-[-0.035em] min-[400px]:text-[50px] min-[400px]:leading-[52px] sm:text-[66px] sm:leading-[66px] lg:text-[72px] lg:leading-[74px]">
             Make something
-            <span className="mt-0 flex items-start gap-3 sm:gap-5">
-              <span className="relative inline-block pb-1">
-                cute
+            <span className="block whitespace-nowrap">
+              you’re{" "}
+              <span className="relative inline-block">
+                proud
                 {/* Decorative: draws in on load (stroke-dashoffset 300 → 0). */}
                 <svg
                   aria-hidden
                   viewBox="0 0 240 24"
-                  className="pointer-events-none absolute -bottom-3 left-0 h-[17px] w-[113px] overflow-visible sm:h-[22px] sm:w-[158px]"
+                  className="pointer-events-none absolute -bottom-3 left-0 h-[15px] w-full overflow-visible sm:h-[20px]"
                   preserveAspectRatio="none"
                   fill="none"
                 >
@@ -198,8 +199,8 @@ export function PlumHero({
                     strokeLinecap="round"
                   />
                 </svg>
-              </span>
-              <span>today.</span>
+              </span>{" "}
+              of.
             </span>
           </p>
 
@@ -215,6 +216,9 @@ export function PlumHero({
           >
             Easy crochet patterns for beginners
           </h1>
+          <p className="-mt-6 max-w-[480px] text-[17px] leading-[26px] text-pl-muted sm:text-[19px] sm:leading-[28px]">
+            and Canva templates for your wedding website
+          </p>
 
           <div className="flex flex-wrap gap-3">
             <Link

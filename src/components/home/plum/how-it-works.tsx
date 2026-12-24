@@ -14,8 +14,8 @@ import { YarnDivider } from "@/components/home/plum/yarn-divider";
  */
 const STEPS = [
   {
-    title: "Pick a pattern",
-    body: "Browse the crochet patterns and add what you like to your cart.",
+    title: "Pick a project",
+    body: "Choose a pattern or a template and add it to your cart.",
     art: { src: "/home/plum/step-bag.svg", w: 40, h: 47, inset: "inset-[15.25%_20%_14.33%_20%]" },
   },
   {

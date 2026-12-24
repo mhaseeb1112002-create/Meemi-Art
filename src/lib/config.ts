@@ -27,6 +27,11 @@ export const siteConfig = {
    * digital file, so nothing here may suggest physical goods are shipped.
    */
   tagline: "Crochet Patterns & Digital Downloads",
+  /**
+   * The one brand message, for people rather than search engines. It stays the
+   * same whatever the shop sells; `tagline` above says what that is today.
+   */
+  brandLine: "Make something you’re proud of.",
   shortDescription: "Crochet patterns and digital downloads.",
   description:
     "Meemi Art publishes crochet patterns and digital downloads. Every product is a digital file, ready to download the moment your payment clears.",

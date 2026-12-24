@@ -8,12 +8,12 @@ import { shopCategoryFor } from "@/lib/shop-categories";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${siteConfig.name} is a small studio making crochet patterns and the digital tools behind a creative business — Notion systems, Canva templates, presets and printables.`,
+  description: `${siteConfig.name} helps people scroll less and make more, with crochet patterns, templates and guides that are easy to start.`,
   alternates: { canonical: "/about" },
   openGraph: {
     siteName: siteConfig.name,
     title: `About | ${siteConfig.name}`,
-    description: `A tiny studio for people who make things.`,
+    description: `Scroll less. Make more.`,
     url: `${siteConfig.url}/about`,
     images: [siteConfig.ogImage],
   },
@@ -51,7 +51,7 @@ function CrewAvatar({ cast }: { cast: (typeof CREW)[number]["cast"] }) {
 
 const VALUES = [
   {
-    title: "Clear, tested files",
+    title: "Clear before you pay",
     body: "Product pages spell out the format and file size — and the skill level for patterns — so you know what you’re getting.",
   },
   {
@@ -60,7 +60,7 @@ const VALUES = [
   },
   {
     title: "A real human",
-    body: "Stuck on a round? Email us and the maker replies, usually within a day.",
+    body: "Stuck on a round? Email us and a real person replies.",
   },
 ] as const;
 
@@ -102,11 +102,11 @@ export default function AboutPage() {
               id="about-title"
               className="pl-display max-w-[720px] text-[34px] leading-[38px] text-pl-on-dark lg:text-[56px] lg:leading-[60px]"
             >
-              A tiny studio for people who make things
+              Scroll less. Make more.
             </h1>
             <p className="max-w-[640px] text-base leading-[25px] text-plum-200 lg:text-[19px] lg:leading-[29px]">
-              We started with crochet and grew into templates, presets and printables. Every
-              file is something we use ourselves.
+              We help people turn scrolling into making, so everyone has something of their own
+              to be proud of.
             </p>
           </div>
         </PlumColumn>
@@ -118,44 +118,41 @@ export default function AboutPage() {
       <PlumColumn className="grid gap-y-3.5 pt-8 pb-4 lg:grid-cols-[minmax(0,620px)_minmax(0,548px)] lg:items-start lg:justify-between lg:gap-x-12 lg:pt-[72px] lg:pb-10">
         <div className="contents lg:col-start-1 lg:row-start-1 lg:flex lg:flex-col lg:gap-4">
           <p className={`${PROSE} order-1`}>
-            Meemi Art began at a kitchen table in Lahore with a hook, a ball of yarn and a fox
-            that wouldn’t sit straight. Writing that pattern clearly enough for a total beginner
-            turned into a habit, and then into a shop.
+            Many of us are a little lost in technology. We take in more than ever, and still have
+            no skill we do with our own hands, or one we love. Meemi Art began to change that.
+          </p>
+          <h2 className={`${PROSE_HEADING} order-3`}>What we believe</h2>
+          <p className={`${PROSE} order-3`}>
+            Everyone can make something. You don’t need talent to begin. You need one clear first
+            step, and someone to ask when you get stuck.
           </p>
           <h2 className={`${PROSE_HEADING} order-3`}>What we make</h2>
           <p className={`${PROSE} order-3`}>
-            Beginner-friendly crochet patterns with photos for every round, and the digital tools
-            we use to run a small creative business: Notion systems, Canva templates, presets and
-            printables.
+            Crochet patterns to work with your hands, wedding websites to make your own in Canva,
+            and free guides to help you begin. Whatever we add next has to pass one test: will you
+            make something with it?
           </p>
           <h2 className={`${PROSE_HEADING} order-3`}>How we work</h2>
           <p className={`${PROSE} order-3`}>
-            Every pattern is test-crocheted before it goes live. If you find a mistake, tell us
-            and we’ll fix it for everyone. The update lands in your library for free.
+            We keep steps clear and designs cute. If you find a mistake, tell us and we’ll fix it
+            for everyone. The update lands in your library for free.
           </p>
           <p className={`${PROSE} order-3`}>
-            Patterns designed and test-crocheted by Mina Hart.
+            Guides written by Mina Hart.
           </p>
         </div>
 
-        {/* Meemi stands in for the Sleepy Fox photo: the only copy of that photo
-            in the design is a 200px thumbnail, too small to show at this size. */}
+        {/* The why, drawn: the feed on a phone unwinds into yarn and becomes
+            something made. Meemi is already in the band above and the crew below. */}
         <figure className="order-2 lg:col-start-2 lg:row-start-1">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-pl-tint-crochet lg:rounded-[28px]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-pl-inverse lg:rounded-[28px]">
             <Image
-              src="/home/plum/blob.svg"
-              alt=""
-              fill
-              unoptimized
-              className="object-contain p-[6%]"
-            />
-            <Image
-              src="/home/plum/meemi-hook.svg"
-              alt="Meemi, the yarn bunny, holding a crochet hook"
+              src="/home/plum/scroll-to-make.svg"
+              alt="Yarn runs out of a phone and becomes a crocheted heart"
               fill
               unoptimized
               loading="eager"
-              className="object-contain p-[5%]"
+              className="object-cover object-right"
             />
           </div>
         </figure>
@@ -239,7 +236,7 @@ export default function AboutPage() {
               id="cta-title"
               className="pl-display text-2xl leading-[normal] font-bold lg:text-[30px]"
             >
-              Make your first cute thing
+              Make something you’re proud of
             </h2>
             <p className="text-[15px] leading-[normal] text-pl-muted lg:text-base">
               Start with a free guide, or pick a pattern from the shop.
