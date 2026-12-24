@@ -52,7 +52,8 @@ function AlertRow({ alert }: { alert: OperationalAlert }) {
         {/* The count carries the weight and the wording repeats what the icon
             says, so the row survives being read in greyscale. */}
         <span className="block text-[0.9375rem] leading-[22px] font-bold text-foreground">
-          <span className="tabular-nums">{alert.count}</span> {alert.label}
+          {alert.count > 0 && <span className="tabular-nums">{alert.count} </span>}
+          {alert.label}
         </span>
         <span className="mt-0.5 block text-sm leading-[21px] text-muted-foreground">
           {alert.detail}

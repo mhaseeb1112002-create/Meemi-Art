@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Children, isValidElement, type ReactNode } from "react";
 
 import {
+  groupViewport,
   revealVariants,
   staggerContainer,
   staggerStep,
@@ -118,7 +119,7 @@ export function RevealGroup({
       initial="hidden"
       {...(onMount
         ? { animate: "visible" }
-        : { whileInView: "visible", viewport })}
+        : { whileInView: "visible", viewport: groupViewport })}
     >
       {children}
     </Component>

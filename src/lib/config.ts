@@ -149,7 +149,7 @@ export const SORT_OPTIONS = [
   { value: "newest", label: "Newest" },
   { value: "price-asc", label: "Price: Low to High" },
   { value: "price-desc", label: "Price: High to Low" },
-  { value: "rating", label: "Top Rated" },
+  { value: "rating", label: "Top rated" },
   { value: "name-asc", label: "Name: A–Z" },
 ] as const;
 

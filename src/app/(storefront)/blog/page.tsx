@@ -40,12 +40,12 @@ export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
         title="Crochet articles and guides"
         lead={
           <>
-            Longer pieces on the things patterns assume you already know — how to read them, what
-            to make them with, and why a stitch behaves the way it does. For quick lookups, the{" "}
+            Learn to read a pattern, choose a hook and fix common mistakes. Need a quick answer?
+            Try the{" "}
             <Link href="/learn" className="pl-focus rounded-sm text-plum-500 underline underline-offset-4">
-              reference pages
-            </Link>{" "}
-            are faster.
+              free guides
+            </Link>
+            .
           </>
         }
       >

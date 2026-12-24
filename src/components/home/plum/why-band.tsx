@@ -42,7 +42,7 @@ export function WhyBand() {
           src="/home/plum/scroll-to-make.svg"
           alt=""
           width={720}
-          height={495}
+          height={477}
           unoptimized
           className="h-auto w-full"
         />

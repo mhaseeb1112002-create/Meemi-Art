@@ -72,18 +72,6 @@ export function PlumProductCard({
           </div>
         )}
 
-        {off !== null ? (
-          <span className="pointer-events-none absolute top-2.5 left-2.5 rounded-full bg-plum-900 px-2.5 py-1 text-[13px] leading-4 font-bold tracking-[0.01em] text-pl-on-dark">
-            −{off}%
-          </span>
-        ) : (
-          product.badge && (
-            <span className="pointer-events-none absolute top-2.5 left-2.5 rounded-full bg-plum-500 px-2.5 py-1 text-[13px] leading-4 font-bold tracking-[0.01em] text-pl-on-dark">
-              New
-            </span>
-          )
-        )}
-
         <WishlistButton
           productId={product.id}
           productName={product.name}
@@ -94,9 +82,30 @@ export function PlumProductCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-1 px-2 pt-3 pb-1.5">
-        <p className="text-[13px] leading-[18px] font-medium text-pl-muted">
-          {product.categoryName}
-        </p>
+        {/* The badge sits here, not on the photo: listing images carry their own
+            logo in the corner, and the badge covered it. */}
+        <div className="flex min-h-6 items-center justify-between gap-2">
+          {/* Two cards a row on a phone leave no room for both. */}
+          <p
+            className={cn(
+              "min-w-0 truncate text-[13px] leading-[18px] font-medium text-pl-muted",
+              (off !== null || product.badge) && "max-sm:sr-only",
+            )}
+          >
+            {product.categoryName}
+          </p>
+          {off !== null ? (
+            <span className="shrink-0 rounded-full bg-plum-900 px-2.5 py-1 text-[13px] leading-4 font-bold tracking-[0.01em] text-pl-on-dark">
+              −{off}%
+            </span>
+          ) : (
+            product.badge && (
+              <span className="shrink-0 rounded-full bg-plum-500 px-2.5 py-1 text-[13px] leading-4 font-bold tracking-[0.01em] text-pl-on-dark">
+                New
+              </span>
+            )
+          )}
+        </div>
 
         <h3 className="min-h-11 text-base leading-[22px] font-bold tracking-[-0.005em] text-pl-text">
           <Link

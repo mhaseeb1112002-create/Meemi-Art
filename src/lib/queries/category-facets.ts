@@ -1,5 +1,6 @@
 import "server-only";
 
+import { PRICE_CHIPS } from "@/components/category/price-chips";
 import { prisma } from "@/lib/prisma";
 import {
   DIFFICULTY_LEVELS,
@@ -86,4 +87,24 @@ export function parseSkill(raw: string | string[] | undefined): string[] {
   if (!text) return [];
   const wanted = new Set(text.toLowerCase().split(",").map((part) => part.trim()));
   return SKILL_VALUES.filter((value) => wanted.has(value));
+}
+
+/**
+ * The price chips worth offering: only ranges that hold a product, and none at
+ * all when every product falls in the same one, since the filter would then
+ * change nothing.
+ */
+export async function getPriceChipKeys(categorySlugs: string[]): Promise<string[]> {
+  const rows = await prisma.product.findMany({
+    where: { isActive: true, asset: { isNot: null }, category: { slug: { in: categorySlugs } } },
+    select: { priceCents: true },
+    distinct: ["priceCents"],
+  });
+  const keys = PRICE_CHIPS.filter((chip) =>
+    rows.some(
+      ({ priceCents }) =>
+        (chip.min === null || priceCents >= chip.min) && (chip.max === null || priceCents <= chip.max),
+    ),
+  ).map((chip) => chip.key as string);
+  return keys.length > 1 ? keys : [];
 }

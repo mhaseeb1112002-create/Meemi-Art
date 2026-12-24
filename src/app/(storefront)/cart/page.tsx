@@ -21,7 +21,7 @@ export default async function CartPage() {
     // so it takes the Plum Studio treatment.
     return (
       <div data-fill data-quiet-footer className="font-figtree flex-1 bg-pl-page px-4 py-10 text-pl-text sm:px-8 lg:py-14">
-        <div className="mx-auto w-full max-w-[1120px]">
+        <div className="mx-auto w-full max-w-[1216px]">
           <h1 className="pl-display pl-h1">Your cart</h1>
           <EmptyState
             tone="plum"
@@ -48,7 +48,7 @@ export default async function CartPage() {
 
   return (
     <div data-fill data-quiet-footer className="font-figtree w-full flex-1 bg-pl-page text-pl-text">
-      <div className="mx-auto w-full max-w-[1120px] px-4 pt-8 pb-16 sm:px-8 lg:pt-12 lg:pb-20">
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-8 pb-16 sm:px-8 lg:pt-12 lg:pb-20">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="pl-display pl-h1">Your cart</h1>

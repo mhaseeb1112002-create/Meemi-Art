@@ -55,7 +55,7 @@ export default async function TutorialsPage({ searchParams }: PageProps<"/tutori
         lead={
           active
             ? active.description
-            : "One skill at a time, written as steps you can follow with the hook in your hand. Each tutorial says what it teaches, what you need, and what usually goes wrong — and links to the reference pages for anything it does not repeat."
+            : "Learn one skill at a time, step by step. Each tutorial shows what you need and the mistakes to watch for."
         }
       >
         {topics.length > 1 && (

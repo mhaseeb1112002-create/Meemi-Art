@@ -21,7 +21,7 @@ import {
   getCategoryPage,
   type CategoryPageData,
 } from "@/lib/queries/categories";
-import { getSkillIndex, parseSkill } from "@/lib/queries/category-facets";
+import { getPriceChipKeys, getSkillIndex, parseSkill } from "@/lib/queries/category-facets";
 import { listProducts } from "@/lib/queries/products";
 import {
   buildBaseQuery,
@@ -331,7 +331,10 @@ export async function CategoryView({
     { categorySlugs: data.listingSlugs, productIds },
   );
 
-  const skillOptions = index.facets;
+  // One level is not a choice, so it is not offered as a filter.
+  const skillOptions =
+    index.facets.length > 1 || selectedSkill.length > 0 ? index.facets : [];
+  const priceOptions = await getPriceChipKeys(data.listingSlugs);
   const sortLabel =
     SORT_OPTIONS.find((option) => option.value === filters.sort)?.label ??
     "Newest";
@@ -396,8 +399,11 @@ export async function CategoryView({
 
   // Filters earn their place only when there is something to narrow. With a
   // handful of products they push the products aside and lead to empty results.
-  const showFilters = data.currentCount > FILTERS_FROM || active.length > 0;
-  const filterProps = { skill: skillOptions, params: raw };
+  const showFilters =
+    active.length > 0 ||
+    (data.currentCount > FILTERS_FROM &&
+      (skillOptions.length > 0 || priceOptions.length > 0));
+  const filterProps = { skill: skillOptions, prices: priceOptions, params: raw };
   const noun = (n: number) => countLabel(n, root.slug);
   const countText =
     result.total === 0
@@ -430,6 +436,7 @@ export async function CategoryView({
               countText={countText}
               total={result.total}
               skill={skillOptions}
+              prices={priceOptions}
               params={raw}
               showFilters={showFilters}
             />

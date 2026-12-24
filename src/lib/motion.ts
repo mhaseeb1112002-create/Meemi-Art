@@ -63,6 +63,13 @@ export const transition = {
  */
 export const viewport = { once: true, amount: 0.15, margin: "0px 0px -80px 0px" };
 
+/**
+ * For a group. A share of the element is the wrong test here: 15% of a tall
+ * product grid can be more than the screen has room for, so the grid stayed
+ * blank until the shopper scrolled. Any part of it on screen is enough.
+ */
+export const groupViewport = { once: true, amount: "some" as const };
+
 // ---------------------------------------------------------------- variants
 
 export const fadeIn: Variants = {

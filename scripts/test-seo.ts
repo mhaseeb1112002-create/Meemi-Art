@@ -101,6 +101,7 @@ check(
 check("four removed pages and three renamed categories", REMOVED_PATHS.length === 7);
 check("every one has a destination", REMOVED_PATHS.every((p) => { const to = removedPageDestination(p); return to === "/shop" || Boolean(to?.startsWith("/c/")); }));
 check("the old crochet address goes to the new one", removedPageDestination("/c/crochetpatterns") === "/c/crochet-patterns");
+check("a group reveals as soon as any of it is on screen, however tall it is", readFileSync("src/lib/motion.ts", "utf8").includes('amount: "some"') && readFileSync("src/components/motion/reveal.tsx", "utf8").includes("viewport: groupViewport"));
 check("a reveal group is keyed by its items, so filtered products are never left hidden", readFileSync("src/components/motion/reveal.tsx", "utf8").includes("key={itemsKey}"));
 check("unknown path has none", removedPageDestination("/products/anything-else") === null);
 
