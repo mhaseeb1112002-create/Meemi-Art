@@ -46,6 +46,10 @@ export const MERGED_PAGES: readonly { from: string; to: string }[] = [
 const REMOVED_PAGES: Readonly<Record<string, string>> = {
   "/c/crochet-accessories": "/shop",
   "/c/crochet-plushies": "/shop",
+  // The CMS first used addresses without a dash; the shop links to these.
+  "/c/crochetpatterns": "/c/crochet-patterns",
+  "/c/ebooksguides": "/c/ebooks-guides",
+  "/c/creatorassets": "/c/creator-assets",
   "/products/spider-web-crochet-top-pattern-pdf": "/shop",
   "/products/no-sew-succulent-crochet-pattern": "/shop",
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 
 import {
   Sheet,
@@ -12,6 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { SortSelect } from "@/components/shop/sort-select";
 import { plumButtonClass } from "@/components/ui/plum-button";
 import {
   CategoryFilters,
@@ -21,7 +22,6 @@ import {
   useFilterParams,
   type CurrentParams,
 } from "@/components/shop/use-filter-params";
-import { SORT_OPTIONS } from "@/lib/config";
 
 /**
  * Result count, sort, and — below `lg` — the Filters button that opens the
@@ -109,28 +109,7 @@ export function CategoryToolbar({
           </Sheet>
         )}
 
-        <label htmlFor="category-sort" className="sr-only">
-          Sort products
-        </label>
-        {/* A drawn arrow with room on the right, in place of the native one. */}
-        <div className="relative">
-          <select
-            id="category-sort"
-            value={sort}
-            onChange={(event) => setFilters({ sort: event.target.value })}
-            className="pl-focus font-figtree h-11 appearance-none rounded-full border-[1.5px] border-pl-line-strong bg-pl-surface pr-11 pl-4 text-[14px] leading-[18px] font-bold text-pl-text transition-colors hover:bg-plum-100"
-          >
-            {SORT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                Sort: {option.label}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-pl-text"
-            aria-hidden
-          />
-        </div>
+        <SortSelect value={sort} onChange={(next) => setFilters({ sort: next })} />
       </div>
     </div>
   );

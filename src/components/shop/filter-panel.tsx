@@ -156,7 +156,10 @@ export function FilterPanel({
                 }}
               />
             </li>
-            {categories.map((category) => {
+            {categories
+              // An empty category only leads to an empty page.
+              .filter((c) => c._count.products > 0 || c.slug === activeCategory)
+              .map((category) => {
               const active = activeCategory === category.slug;
               return (
                 <li key={category.id}>

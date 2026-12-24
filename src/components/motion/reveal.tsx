@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 
 import {
   revealVariants,
@@ -91,6 +91,11 @@ type RevealGroupProps = {
  *
  * The observer lives here, on the container, rather than on every child — one
  * `IntersectionObserver` for a 24-card grid instead of twenty-four.
+ *
+ * The group is keyed by its children. The entrance plays once, so items that
+ * arrive later (a filter, a sort, page 2) would mount in their hidden state and
+ * never be told to appear: an empty grid until the page is refreshed. A new set
+ * of children is a new group, and plays its own entrance.
  */
 export function RevealGroup({
   children,
@@ -101,9 +106,13 @@ export function RevealGroup({
   onMount = false,
 }: RevealGroupProps) {
   const Component = tag[as];
+  const itemsKey = Children.toArray(children)
+    .map((child) => (isValidElement(child) ? child.key : ""))
+    .join("|");
 
   return (
     <Component
+      key={itemsKey}
       className={className}
       variants={staggerContainer(step, delayChildren)}
       initial="hidden"

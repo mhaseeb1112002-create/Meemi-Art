@@ -299,3 +299,55 @@ body:has([data-quiet-footer]) .pl-footer-line {
     bottom: calc(6rem + env(safe-area-inset-bottom));
   }
 }
+
+/*
+ * Every remaining native select (project form, admin forms and filters) opens a
+ * Plum list where the browser can style it. Browsers that cannot, and phones,
+ * keep their own picker, so nothing is lost there.
+ */
+@supports (appearance: base-select) {
+  @media (hover: hover) and (pointer: fine) {
+    select:not([multiple]):not([size]),
+    select:not([multiple]):not([size])::picker(select) {
+      appearance: base-select;
+    }
+
+    select:not([multiple]):not([size]) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    select:not([multiple]):not([size])::picker(select) {
+      margin-block: 6px;
+      padding: 8px;
+      border: 1px solid #e3daf5;
+      border-radius: 16px;
+      background: #fff;
+      color: #24113f;
+      box-shadow: 0 20px 40px -16px rgb(36 18 64 / 0.35);
+    }
+
+    select:not([multiple]):not([size]) option {
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    select:not([multiple]):not([size]) option:is(:hover, :focus-visible) {
+      background: #efe7fb;
+      outline: none;
+    }
+
+    select:not([multiple]):not([size]) option:checked {
+      font-weight: 700;
+    }
+
+    select:not([multiple]):not([size]) option::checkmark {
+      color: #6d43c9;
+      order: 1;
+      margin-left: auto;
+    }
+  }
+}
