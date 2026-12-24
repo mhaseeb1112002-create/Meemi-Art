@@ -75,15 +75,16 @@ export default async function LearnPage() {
       >
         {/* The three kinds of thing in this section, always reachable. The
             recent-article and recent-tutorial strips further down appear only
-            once something is published, which left the indexes with no entry
-            point at all while they were empty. These do not depend on content
-            existing: each index states its own empty case. */}
+            once something is published. */}
         <PlumTabTrack
           label="Browse the learning section"
           items={[
             { key: "all", label: "All guides", href: "/learn", current: true },
             { key: "articles", label: "Articles", href: "/blog" },
-            { key: "tutorials", label: "Tutorials", href: "/tutorials" },
+            // Offered once there is a tutorial to read.
+            ...(tutorials.length > 0
+              ? [{ key: "tutorials", label: "Tutorials", href: "/tutorials" }]
+              : []),
             { key: "references", label: "References", href: "#references" },
           ]}
         />

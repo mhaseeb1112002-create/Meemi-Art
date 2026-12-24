@@ -18,7 +18,7 @@ import { isCategoryHidden, isCategoryShown } from "../src/lib/shop-categories";
 import { PAGE_DATES, formatPageDate } from "../src/lib/content/page-dates";
 
 import { firstText, plainText, productMetaDescription, stripBrandSuffix, truncate } from "../src/lib/seo/text";
-import { MERGED_PAGES, REMOVED_PATHS, isMergedAway, removedPageDestination } from "../src/lib/seo/redirects";
+import { MERGED_PAGES, REMOVED_PATHS, isMergedAway, MERGED_TUTORIAL_SLUGS, withCurrentLinks, removedPageDestination } from "../src/lib/seo/redirects";
 import { marketplaceProfiles } from "../src/lib/social";
 import { parseInline, placeholdersIn } from "../src/lib/seo/inline";
 import { guideJsonLd } from "../src/lib/seo/guide-schema";
@@ -92,6 +92,12 @@ check("never returns empty", stripBrandSuffix("| Meemi Art") !== "");
 
 console.log("redirects");
 check("two merges declared", MERGED_PAGES.length === 2);
+check("a merged tutorial is offered by no list", MERGED_TUTORIAL_SLUGS.includes("how-to-crochet-a-magic-ring"));
+{
+  const old = [{ type: "paragraph", content: ["a", { text: "b", href: "/resources/reading-patterns" }, { text: "c", href: "/shop" }] }];
+  check("an old link is updated", JSON.stringify(withCurrentLinks(old, "/blog/x")).includes('"/blog/how-to-read-a-crochet-pattern"'));
+  check("a link back to its own page becomes text", JSON.stringify(withCurrentLinks(old, "/blog/how-to-read-a-crochet-pattern")) === JSON.stringify([{ type: "paragraph", content: ["a", { text: "b" }, { text: "c", href: "/shop" }] }]));
+}
 check("magic ring tutorial is merged away", isMergedAway("/tutorials/how-to-crochet-a-magic-ring"));
 check("a live page is not merged away", !isMergedAway("/blog/how-to-crochet-magic-ring"));
 check(

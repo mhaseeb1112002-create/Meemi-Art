@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { parseBlocks, type Block } from "@/lib/content/blocks";
 import { resourcesForTechniques } from "@/lib/content/resources";
 import { productsForTechniques, type LinkedProduct } from "@/lib/queries/content-links";
+import { MERGED_TUTORIAL_SLUGS, withCurrentLinks } from "@/lib/seo/redirects";
 
 /**
  * Reading the blog.
@@ -164,7 +165,7 @@ export async function getPublishedArticle(slug: string, now: Date = new Date()):
     ...row,
     publishedAt: row.publishedAt as Date,
     // Validated again on the way out: stored content is still input.
-    body: parseBlocks(row.body),
+    body: withCurrentLinks(parseBlocks(row.body), `/blog/${row.slug}`),
   };
 }
 
@@ -209,6 +210,7 @@ export async function getArticleRelations(article: PublishedArticle, now: Date =
             status: "PUBLISHED",
             publishedAt: { not: null, lte: now },
             teaches: { hasSome: article.teaches },
+            NOT: { slug: { in: MERGED_TUTORIAL_SLUGS } },
           },
           select: { slug: true, title: true, excerpt: true },
           orderBy: [{ publishedAt: "desc" }],

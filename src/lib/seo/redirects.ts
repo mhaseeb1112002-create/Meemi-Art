@@ -64,5 +64,26 @@ export function isMergedAway(path: string): boolean {
   return MERGED_PAGES.some((page) => page.from === path);
 }
 
+/** Slugs of tutorials that now live on as an article, so no list offers them. */
+export const MERGED_TUTORIAL_SLUGS: string[] = MERGED_PAGES.flatMap(({ from }) =>
+  from.startsWith("/tutorials/") ? [from.slice("/tutorials/".length)] : [],
+);
+
+/**
+ * Stored content with its links brought up to date: an old address becomes the
+ * page it now leads to, and a link that would lead back to the page it is on
+ * becomes plain text. `here` is the path of the page showing the content.
+ */
+export function withCurrentLinks<T>(content: T, here: string): T {
+  return JSON.parse(JSON.stringify(content), (_key, value) => {
+    if (!value || typeof value !== "object" || typeof value.href !== "string") return value;
+    const href = MERGED_PAGES.find((page) => page.from === value.href)?.to ?? value.href;
+    if (href !== here) return { ...value, href };
+    const { href: _dropped, ...rest } = value;
+    void _dropped;
+    return rest;
+  }) as T;
+}
+
 /** Every removed address, for tests. */
 export const REMOVED_PATHS = Object.keys(REMOVED_PAGES);

@@ -213,6 +213,13 @@ export default async function BeginnerGuidePage() {
             . Between them they cover nearly everything that makes a pattern look
             impenetrable the first time you open one.
           </p>
+          <p>
+            Thinking of clothes next? See how{" "}
+            <Link href="/resources/crochet-tank-vs-crop-vs-halter-top" className="text-brand-700 underline underline-offset-4">
+              tank, crop and halter tops
+            </Link>{" "}
+            differ before you choose one.
+          </p>
         </LearnProse>
       </LearnSection>
 

@@ -11,14 +11,15 @@ import { learnMetadata } from "@/lib/content/seo";
 import { featuredProducts } from "@/lib/queries/content-links";
 
 export const metadata = learnMetadata({
-  // Title and description are the SEO copy as supplied, used verbatim. The title
+  // Title and description: the SEO plan of 25 December 2026, worded for the
+  // search this page is already shown for, "yarn weight chart crochet". The title
   // is `absolute` because it already ends in the brand — a plain string would
   // have the root template append it a second time. The registry's own
   // description is left alone: the Learn hub uses it as card copy, and a meta
   // description and a card blurb are different jobs.
-  title: { absolute: "Crochet Yarn Weights Chart: Lace to Jumbo | Meemi Art" },
+  title: { absolute: "Yarn Weight Chart for Crochet, With Hook Sizes | Meemi Art" },
   description:
-    "Crochet yarn weight chart from lace to jumbo, with the hook sizes each weight suits and how to swap one yarn for another.",
+    "Free crochet yarn weight chart from lace (0) to jumbo (7). See the hook size for each weight and how to swap one yarn for another.",
   path: "/resources/yarn-weights",
 });
 
@@ -132,7 +133,12 @@ export default async function YarnWeightsPage() {
             <Link href="/resources/hook-sizes" className="text-brand-700 underline underline-offset-4">
               hook size guide
             </Link>
-            , including why the same hook carries three different names.
+            , including why the same hook carries three different names. Choosing
+            yarn for a top? See{" "}
+            <Link href="/resources/crochet-tank-vs-crop-vs-halter-top" className="text-brand-700 underline underline-offset-4">
+              tank, crop and halter tops compared
+            </Link>
+            .
           </p>
         </LearnProse>
       </LearnSection>

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { EmptyState } from "@/components/brand/empty-state";
@@ -5,10 +6,10 @@ import { PlumColumn, PlumGround, PlumHero, PlumTabTrack } from "@/components/con
 import { PaginationNav } from "@/components/shop/pagination-nav";
 import { TutorialCardLink } from "@/components/content/tutorial-card";
 import { learnMetadata } from "@/lib/content/seo";
-import { listPublishedTutorials, listTopicsWithTutorials } from "@/lib/queries/tutorials";
+import { listPublishedTutorials, listTopicsWithTutorials, recentTutorials } from "@/lib/queries/tutorials";
 import { GraduationCap } from "lucide-react";
 
-export const metadata = learnMetadata({
+const base = learnMetadata({
   title: "Crochet tutorials — step by step",
   // Deliberately describes the section rather than naming individual tutorials:
   // this page is indexable from the moment it exists, and a description that
@@ -17,6 +18,12 @@ export const metadata = learnMetadata({
     "Step-by-step crochet tutorials from Meemi Art. One skill at a time, with what you need, the steps in order, and what usually goes wrong.",
   path: "/tutorials",
 });
+
+/** Kept out of search while there is no tutorial to read. It opens by itself. */
+export async function generateMetadata(): Promise<Metadata> {
+  const [first] = await recentTutorials(1);
+  return first ? base : { ...base, robots: { index: false, follow: true } };
+}
 
 /**
  * The tutorial index.

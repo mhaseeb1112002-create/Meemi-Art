@@ -23,6 +23,7 @@ import { FooterProfileLinks } from "@/components/layout/plum/plum-profile-links"
 
 const SHOP = [
   { label: "Everything", href: "/shop" }, { label: "Crochet patterns", href: "/c/crochet-patterns" },
+  { label: "Wedding templates", href: "/c/wedding-templates" },
   { label: "New in", href: "/shop?sort=newest" },
 ] as const;
 
