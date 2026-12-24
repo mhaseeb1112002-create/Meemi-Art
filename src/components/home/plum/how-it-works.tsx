@@ -15,7 +15,7 @@ import { YarnDivider } from "@/components/home/plum/yarn-divider";
 const STEPS = [
   {
     title: "Pick a project",
-    body: "Choose a pattern or a template and add it to your cart.",
+    body: "Choose a pattern or template you like.",
     art: {
       src: "/home/plum/step-bag.svg",
       w: 40,
@@ -24,8 +24,8 @@ const STEPS = [
     },
   },
   {
-    title: "Pay securely",
-    body: "Paddle handles payment, tax and receipts, so card details never touch this site.",
+    title: "Pay safely",
+    body: "Pay by card through Paddle. We never see your card number.",
     art: {
       src: "/home/plum/step-laptop.svg",
       w: 55,
@@ -35,7 +35,7 @@ const STEPS = [
   },
   {
     title: "Download and make",
-    body: "Your files appear in My Downloads the moment payment clears, and stay there to download again.",
+    body: "Your file is ready right away. Download it again any time.",
     art: {
       src: "/home/plum/step-gift.svg",
       w: 51,

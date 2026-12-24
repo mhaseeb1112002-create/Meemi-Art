@@ -79,7 +79,7 @@ export function RegisterForm() {
         placeholder="Choose a password"
         autoComplete="new-password"
         required
-        hint="At least 8 characters, with an uppercase letter, a lowercase letter and a number."
+        hint="Use 8 or more characters, with a capital letter, a small letter and a number."
         error={state && !state.ok ? state.fieldErrors?.password : undefined}
       />
 

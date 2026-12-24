@@ -29,7 +29,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
           tone="plum"
           icon={Search}
           title="What are you looking for?"
-          description="Search by product name, brand or category — or browse the full collection."
+          description="Try a word like fox, flowers or wedding."
           action={
             <PlumButtonLink href="/shop" style="primary">
               Browse the shop

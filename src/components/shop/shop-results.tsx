@@ -73,7 +73,7 @@ export function ShopResults({
             tone="plum"
             icon={PackageOpen}
             title="No products yet"
-            description="Nothing has been published to the shop yet. New pieces will appear here as soon as they're listed."
+            description="New projects are on their way. Please check back soon."
             action={
               <PlumButtonLink href="/" style="primary">
                 Back to home

@@ -21,7 +21,7 @@ import { TutorialCardLink } from "@/components/content/tutorial-card";
 export const metadata = learnMetadata({
   title: "Learn crochet — guides and references",
   description:
-    "Free crochet references from Meemi Art: a beginner's guide, pattern notation explained, an abbreviation dictionary, hook size conversions and a yarn weight guide.",
+    "Free crochet guides for beginners: abbreviations, hook sizes, yarn weights and your first stitches. No account needed.",
   path: "/learn",
 });
 
@@ -70,8 +70,8 @@ export default async function LearnPage() {
       <PlumHero
         crumbs={[{ label: "Learn" }]}
         eyebrow="Learn"
-        title="Crochet guides and references"
-        lead="Reference material we keep because we need it ourselves: what the abbreviations mean, which hook matches which yarn, and how to read the line of a pattern that has stopped making sense. Free to use, no account needed, and written to be checked mid-project rather than read end to end."
+        title="Free crochet guides"
+        lead="Stuck halfway through a pattern? Look up a stitch, a hook size or a yarn weight. Every guide is free, with no account needed."
       >
         {/* The three kinds of thing in this section, always reachable. The
             recent-article and recent-tutorial strips further down appear only
@@ -110,7 +110,7 @@ export default async function LearnPage() {
                       {resource.description}
                     </span>
                     <span className="mt-2 block text-[13px] leading-[18px] font-medium text-pl-muted">
-                      <span className="font-bold text-pl-text">Useful if:</span>{" "}
+                      <span className="font-bold text-pl-text">Good for:</span>{" "}
                       {resource.audience}
                     </span>
                   </span>
@@ -178,11 +178,10 @@ export default async function LearnPage() {
 
         <section className="flex flex-col items-start gap-3 rounded-[20px] bg-plum-900 p-6 text-pl-on-dark sm:p-8">
           <h2 className="pl-h3 !text-pl-on-dark">
-            Looking for something to make?
+            Ready to make something?
           </h2>
           <p className="max-w-2xl text-base leading-[26px] text-plum-200">
-            Our patterns are written PDFs with stitch counts for every round, so
-            the references above are the same language the patterns use.
+            Put it into practice. Pick an easy pattern and start today.
           </p>
           <Link
             href="/shop"

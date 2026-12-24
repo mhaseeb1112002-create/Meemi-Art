@@ -6,14 +6,14 @@ import { z } from "zod";
  */
 export const passwordSchema = z
   .string()
-  .min(8, "Password must be at least 8 characters")
-  .max(72, "Password must be 72 characters or fewer")
-  .regex(/[a-z]/, "Password must contain a lowercase letter")
-  .regex(/[A-Z]/, "Password must contain an uppercase letter")
-  .regex(/[0-9]/, "Password must contain a number");
+  .min(8, "Use at least 8 characters")
+  .max(72, "Use 72 characters or fewer")
+  .regex(/[a-z]/, "Add a lowercase letter")
+  .regex(/[A-Z]/, "Add a capital letter")
+  .regex(/[0-9]/, "Add a number");
 
 export const emailSchema = z
-  .email("Enter a valid email address")
+  .email("Enter your email, like name@mail.com")
   .max(254)
   .transform((value) => value.trim().toLowerCase());
 

@@ -77,10 +77,10 @@ export default async function AccountPage() {
               variant="inline"
               icon={Package}
               title="No orders yet"
-              description="When you place your first order it'll appear here, with tracking."
+              description="When you buy something, you'll see it here."
               action={
                 <ButtonLink href="/shop" variant="brand" size="pill">
-                  Start shopping
+                  Find a project
                 </ButtonLink>
               }
             />

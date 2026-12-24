@@ -68,7 +68,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Content you write</strong> — reviews, wishlist items and the contents
-              of your basket.
+              of your cart.
             </li>
             <li>
               <strong>Email records</strong> — a log of the transactional emails we sent
@@ -76,18 +76,18 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Cookies</strong> — our own cookies are a sign-in session cookie, a
-              basket cookie so your cart survives a refresh, and a cookie holding an applied
+              cart cookie so your cart survives a refresh, and a cookie holding an applied
               discount code. All three are strictly necessary for the shop to function.
               Google Analytics and Google AdSense may also set their own cookies or use
               similar identifiers, as described under &ldquo;Analytics and
               advertising&rdquo; below.
             </li>
             <li>
-              <strong>Shop activity</strong> — we count product page views, basket
+              <strong>Shop activity</strong> — we count product page views, cart
               additions, wishlist saves and downloads to understand which designs people
               like. A view is counted anonymously: we store a code that changes every day
               and can&apos;t be traced back to your address or device, with no cookie. When
-              you&apos;re signed in, a basket addition, wishlist save or download is recorded
+              you&apos;re signed in, a cart addition, wishlist save or download is recorded
               against your account, like your orders are.
             </li>
           </ul>
@@ -184,11 +184,7 @@ export default function PrivacyPage() {
               described above.
             </li>
           </ul>
-          <p className="text-warning">
-            The specific hosting and database providers, and the countries your data is
-            stored in, need to be named here by the business owner before this policy is
-            complete.
-          </p>
+          <p>Vercel hosts this website, and Neon hosts its database.</p>
         </ContentSection>
 
         <ContentSection title="How long we keep it">
@@ -199,7 +195,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             Account data is kept until you ask us to close your account. Verification and
-            password-reset tokens are short-lived and expire on their own. Basket and
+            password-reset tokens are short-lived and expire on their own. Cart and
             discount cookies expire within thirty days.
           </p>
         </ContentSection>
@@ -221,10 +217,9 @@ export default function PrivacyPage() {
             anything you want to keep first. Where we are required to retain a sales
             record, that record is kept even after an account is closed.
           </p>
-          <p className="text-warning">
-            Depending on where you live you may have further rights, and a right to
-            complain to a supervisory authority. Which authority applies depends on where
-            the business is established — see the notice at the top of this page.
+          <p>
+            Depending on where you live, you may have more rights, including the right to complain
+            to your data protection authority.
           </p>
         </ContentSection>
 

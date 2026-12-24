@@ -81,15 +81,18 @@ const pathFor = ({ slug, sub }: CategoryRoute) =>
 
 function leadFor(data: CategoryPageData) {
   const description = (
-    data.sub?.description ?? data.category.description
+    data.sub
+      ? data.sub.description
+      : data.category.description || shopCategoryFor(data.category.slug)?.intro
   )?.trim();
   const sentence =
     description && !/[.!?]$/.test(description)
       ? `${description}.`
       : description;
-  if (data.currentCount === 0) return sentence ?? "Nothing is listed here yet.";
-  const count = `${countLabel(data.currentCount, data.category.slug)} · instant download`;
-  return sentence ? `${sentence} ${count}` : count;
+  if (data.currentCount === 0) return sentence ?? "There is nothing here yet.";
+  const count = `${countLabel(data.currentCount, data.category.slug)} · download right away`;
+  // The toolbar below already gives the count, so a real description stands alone.
+  return sentence ?? count;
 }
 
 /**
@@ -122,7 +125,7 @@ export async function categoryMetadata(
   const description =
     (data.sub?.description ?? data.category.description)?.trim() ||
     (data.currentCount > 0
-      ? `${countLabel(data.currentCount, data.category.slug)} from ${siteConfig.name}. Instant download.`
+      ? `${countLabel(data.currentCount, data.category.slug)} from ${siteConfig.name}. Download right away.`
       : `${title} from ${siteConfig.name} — coming soon.`);
   const indexable = !isFacetedView(raw) && data.currentCount > 0;
 
@@ -275,15 +278,15 @@ export async function CategoryView({
               title={`New ${data.sub ? inSentence(title) : plural} are on the way`}
               body={
                 ready.products.length > 0
-                  ? `Nothing in ${inSentence(title)} is listed yet. In the meantime, these are ready to download.`
-                  : `Nothing in ${inSentence(title)} is listed yet. Check back soon.`
+                  ? `We are still working on these. Here is what you can download today.`
+                  : `We are still working on these. Please check back soon.`
               }
             >
               <PlumButtonLink href="/shop" style="primary" size="lg">
                 Browse the shop
               </PlumButtonLink>
               <PlumButtonLink href="/learn" style="secondary" size="lg">
-                Explore free guides
+                See the free guides
               </PlumButtonLink>
             </EmptyPanel>
 

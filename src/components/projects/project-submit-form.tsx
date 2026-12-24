@@ -189,7 +189,7 @@ export function ProjectSubmitForm({
     setSubmitted(false);
 
     if (!productId) {
-      setError("Choose the pattern you made this from.");
+      setError("Choose what you made this from.");
       return;
     }
     if (!file) {
@@ -276,7 +276,7 @@ export function ProjectSubmitForm({
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <div className="space-y-1.5">
         <Label htmlFor={`${id}-product`}>
-          Pattern <span className="text-destructive">*</span>
+          Made from <span className="text-destructive">*</span>
         </Label>
         <select
           id={`${id}-product`}
@@ -289,7 +289,7 @@ export function ProjectSubmitForm({
           }}
           className="h-11 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50 md:text-sm"
         >
-          <option value="">Choose a pattern you bought</option>
+          <option value="">Choose something you bought</option>
           {products.map((product) => (
             <option key={product.id} value={product.id} disabled={product.remaining === 0}>
               {product.remaining === 0 ? `${product.name} (3 of 3 shared)` : product.name}
@@ -297,7 +297,7 @@ export function ProjectSubmitForm({
           ))}
         </select>
         <p className="text-xs text-muted-foreground">
-          You can share up to 3 projects per pattern. Projects that aren&apos;t approved don&apos;t count.
+          You can share up to 3 projects for each one. Projects that aren&apos;t approved don&apos;t count.
         </p>
       </div>
 

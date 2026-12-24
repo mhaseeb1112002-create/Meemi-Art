@@ -29,8 +29,8 @@ export const metadata: Metadata = {
 const CREW = [
   { name: "Meemi", note: "A yarn bunny with a hook. Patient, curious and here for the big moments.", cast: null },
   { name: "Loop", note: "The yarn ball who looks after crochet patterns.", cast: "crochet-patterns" },
-  { name: "Pip", note: "A tidy planner who keeps the templates and printables in order.", cast: "templates" },
-  { name: "Snap", note: "A camera with an eye for presets and creator assets.", cast: "creator-assets" },
+  { name: "Pip", note: "A tidy planner who looks after templates and printables.", cast: "templates" },
+  { name: "Snap", note: "A camera who loves a good photo preset.", cast: "creator-assets" },
 ] as const;
 
 function CrewAvatar({ cast }: { cast: (typeof CREW)[number]["cast"] }) {
@@ -53,15 +53,15 @@ function CrewAvatar({ cast }: { cast: (typeof CREW)[number]["cast"] }) {
 const VALUES = [
   {
     title: "Clear before you pay",
-    body: "Product pages spell out the format and file size — and the skill level for patterns — so you know what you’re getting.",
+    body: "Every product page tells you what you get and what type of file it is.",
   },
   {
     title: "Free updates",
-    body: "Buy once and any fix we make to a file is yours to download again from your library.",
+    body: "If we fix or improve a file you bought, you get the new version for free.",
   },
   {
-    title: "A real human",
-    body: "Stuck on a round? Email us and a real person replies.",
+    title: "A real person to ask",
+    body: "Stuck? Email us. We read every message and reply within 2 working days.",
   },
 ] as const;
 
@@ -137,7 +137,7 @@ export default function AboutPage() {
           <h2 className={`${PROSE_HEADING} order-3`}>How we work</h2>
           <p className={`${PROSE} order-3`}>
             Every pattern is test-crocheted before it goes live. If you find a mistake, tell us and we’ll fix it
-            for everyone. The update lands in your library for free.
+            for everyone. You get the new version for free.
           </p>
           <p className={`${PROSE} order-3`}>
             Guides written by Mina Hart.
@@ -248,7 +248,7 @@ export default function AboutPage() {
             Shop patterns
           </PlumButtonLink>
           <PlumButtonLink href="/learn" style="secondary" size="lg" className="w-full lg:w-auto">
-            Explore free guides
+            See the free guides
           </PlumButtonLink>
         </section>
       </PlumColumn>

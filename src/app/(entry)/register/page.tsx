@@ -15,7 +15,7 @@ export default function RegisterPage() {
   return (
     <PlumAuthShell
       title="Create your free account"
-      subtitle="Takes about a minute. Choose a password and you're in."
+      subtitle="It takes about a minute."
       sideHeading="What you get with an account"
     >
       <Suspense fallback={<Skeleton className="h-96 w-full rounded-[12px]" />}>

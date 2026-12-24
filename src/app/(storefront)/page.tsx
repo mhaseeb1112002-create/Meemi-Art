@@ -11,6 +11,7 @@ import { GuidesBand } from "@/components/home/plum/guides-band";
 import { getCategoriesWithListedCounts } from "@/lib/queries/categories";
 import { getLatestReviews } from "@/lib/queries/reviews";
 import { getNewArrivals, getNewestInCategory } from "@/lib/queries/products";
+import { productNoun } from "@/lib/product-noun";
 import { isAssistantConfigured } from "@/lib/ai/client";
 
 export const metadata: Metadata = {
@@ -42,20 +43,24 @@ export default async function HomePage() {
   // The five category tiles are fixed by the design. CategoryTiles pairs each
   // with its category by slug and counts only products the category page will
   // actually list.
-  const [categories, latest, wedding, crochet, reviews] = await Promise.all([
+  const [categories, newest, wedding, reviews] = await Promise.all([
     getCategoriesWithListedCounts(),
-    getNewArrivals(4),
+    getNewArrivals(24),
     getNewestInCategory("wedding-templates"),
-    getNewestInCategory("crochet-patterns"),
     getLatestReviews(3),
   ]);
 
-  // The hero's "what should Meemi make?" chips: the newest products, three at
-  // most, as the design draws three.
-  const heroProducts: HeroProduct[] = latest.slice(0, 3).map((product) => ({
+  const latest = newest.slice(0, 4);
+  const crochet = newest.filter((product) => productNoun(product) === "pattern").slice(0, 3);
+
+  // The hero's "what should Meemi make?" chips: the newest crochet patterns,
+  // three at most. Meemi crochets, so a book or a wedding template is not
+  // offered as something she makes; those have their own sections below.
+  const heroProducts: HeroProduct[] = (crochet.length > 0 ? crochet : latest).slice(0, 3).map((product) => ({
     id: product.id,
     name: product.name,
     slug: product.slug,
+    categorySlug: product.categorySlug,
     priceCents: product.priceCents,
     imageUrl: product.imageUrl,
     imageAlt: product.imageAlt,
@@ -77,7 +82,9 @@ export default async function HomePage() {
             ? wedding
             : category.slug === "crochet-patterns"
               ? crochet
-              : []
+              : category.slug === "ebooks-guides"
+                ? newest.filter((product) => productNoun(product) === "book")
+                : []
           ).flatMap((product) =>
             product.imageUrl ? [{ src: product.imageUrl, alt: product.imageAlt }] : [],
           ),

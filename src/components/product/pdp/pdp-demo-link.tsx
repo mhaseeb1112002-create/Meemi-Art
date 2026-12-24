@@ -31,7 +31,7 @@ export function PdpDemoLink({ href }: { href: string }) {
         className: "w-full justify-center",
       })}
     >
-      View live demo
+      Try the live demo
       <ExternalLink className="size-5" aria-hidden />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>

@@ -176,12 +176,6 @@ export default function TermsPage() {
             Digital products are supplied as they are. We do not promise that a product
             will meet a particular purpose beyond what its own page describes.
           </p>
-          <p className="text-warning">
-            A limitation-of-liability clause and a governing-law and jurisdiction clause
-            belong here. Both depend on where the business is legally established, which
-            is not recorded anywhere in this project — see the notice at the top of this
-            page.
-          </p>
         </ContentSection>
 
         <ContentSection title="10. Contact">

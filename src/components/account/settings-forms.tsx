@@ -82,8 +82,7 @@ export function ProfileForm({
             {email}
           </p>
           <p className="text-xs text-muted-foreground">
-            Your email is your sign-in and cannot be changed here. Contact support to
-            update it.
+            You log in with this email. To change it, email us.
           </p>
         </div>
 
@@ -125,7 +124,7 @@ export function PasswordForm() {
           type="password"
           autoComplete="new-password"
           required
-          hint="At least 8 characters, with an uppercase letter, a lowercase letter and a number."
+          hint="Use 8 or more characters, with a capital letter, a small letter and a number."
           error={errors?.password}
         />
 

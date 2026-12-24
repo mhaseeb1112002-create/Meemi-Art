@@ -30,7 +30,7 @@ export async function PdpLearn({
     <section aria-labelledby="pdp-learn">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 id="pdp-learn" className="heading-sub">
-          Learn with this pattern
+          Guides that help with this pattern
         </h2>
         <Link
           href="/learn"

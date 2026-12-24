@@ -62,7 +62,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
       const key = issue.path.join(".");
       if (key && !fieldErrors[key]) fieldErrors[key] = issue.message;
     }
-    return { ok: false, error: "Check the highlighted fields.", fieldErrors };
+    return { ok: false, error: "Please check the fields marked in red.", fieldErrors };
   }
 
   const data = parsed.data;
@@ -81,7 +81,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
     );
     return {
       ok: false,
-      error: "Payments are not available right now. Please try again shortly.",
+      error: "We can't take payments right now. You have not been charged. Please try again in a few minutes.",
     };
   }
 
@@ -137,7 +137,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
       console.error("[checkout] product not synced to Paddle:", product.id, product.sku);
       return {
         ok: false,
-        error: `${product.name} isn't ready to buy yet. Please try again shortly.`,
+        error: `${product.name} can't be bought right now. Please try again later.`,
       };
     }
 
@@ -152,7 +152,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
       );
       return {
         ok: false,
-        error: `${product.name} isn't ready to buy yet. Please try again shortly.`,
+        error: `${product.name} can't be bought right now. Please try again later.`,
       };
     }
 
@@ -189,7 +189,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
   if (totals.totalCents <= 0) {
     return {
       ok: false,
-      error: "That order totals nothing to pay. Please contact us instead.",
+      error: "There is nothing to pay for this order. Please email us and we'll help.",
     };
   }
 
@@ -280,7 +280,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
     console.error("[checkout] placeOrder failed", error);
     return {
       ok: false,
-      error: "We couldn't start your payment. Nothing has been charged — please try again.",
+      error: "The payment didn't start. You have not been charged. Please try again.",
     };
   }
 }

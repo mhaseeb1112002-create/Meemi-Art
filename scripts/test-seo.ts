@@ -249,7 +249,7 @@ check("the sitemap takes its page dates from the shared record", sitemapSrc.incl
 
 console.log("hidden categories");
 const cats = readFileSync("src/lib/shop-categories.ts", "utf8");
-check("the four unlaunched categories are hidden, Crochet patterns is not", ["templates", "printables", "creator-assets", "ebooks-guides"].every((slug) => cats.includes(`"${slug}",
+check("the three unlaunched categories are hidden, Crochet patterns is not", ["templates", "printables", "creator-assets"].every((slug) => cats.includes(`"${slug}",
 `)) && !/HIDDEN_CATEGORY_SLUGS[^;]*crochet-patterns/.test(cats));
 for (const file of ["src/components/home/plum/category-tiles.tsx", "src/components/layout/plum/shop-menu.tsx", "src/components/layout/plum/plum-mobile-menu.tsx"]) {
   const src = readFileSync(file, "utf8");
@@ -264,7 +264,8 @@ check("http, javascript: and relative addresses are refused", !demo("http://demo
 check("an address with credentials is refused", !demo("https://shop.meemiart.com@evil.example/"));
 check("a host with no dot is refused", !demo("https://localhost/demo"));
 check("Wedding templates is shown only once it has a listed product", !isCategoryShown("wedding-templates", 0) && isCategoryShown("wedding-templates", 1));
-check("the other three unlaunched categories stay hidden whatever they hold", ["printables", "creator-assets", "ebooks-guides"].every((slug) => isCategoryHidden(slug) && !isCategoryShown(slug, 5)));
+check("eBooks & guides is shown only once it has a listed product", !isCategoryShown("ebooks-guides", 0) && isCategoryShown("ebooks-guides", 1));
+check("the other unlaunched categories stay hidden whatever they hold", ["templates", "printables", "creator-assets"].every((slug) => isCategoryHidden(slug) && !isCategoryShown(slug, 5)));
 check("Crochet patterns is always shown", isCategoryShown("crochet-patterns", 0));
 const buyActions = readFileSync("src/components/product/pdp/pdp-buy-actions.tsx", "utf8");
 check("the website buy buttons send pattern_get_click with button website", buyActions.includes("pattern_get_click") && buyActions.includes("button: \"website\""));

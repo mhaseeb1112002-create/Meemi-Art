@@ -61,7 +61,7 @@ export function WishlistCard({ product }: { product: ProductCardData }) {
         )}
       </Link>
 
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 max-sm:basis-[calc(100%-8rem)]">
         <h3 className="text-[17px] leading-6 font-bold tracking-[-0.005em] text-foreground">
           <Link href={`/products/${product.slug}`} className="hover:text-brand-600">
             {product.name}
@@ -85,7 +85,7 @@ export function WishlistCard({ product }: { product: ProductCardData }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 max-sm:w-full max-sm:justify-between">
         <AddToCartButton
           productId={product.id}
           disabled={!product.isAvailable}

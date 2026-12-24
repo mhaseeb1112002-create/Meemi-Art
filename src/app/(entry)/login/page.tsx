@@ -21,7 +21,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       subtitle={
         paying
           ? "Log in or create a free account to pay. Your cart is saved, and your files stay in your account."
-          : "Welcome back. Log in to find your downloads, orders and saved patterns."
+          : "Welcome back! Your files and saved items are waiting."
       }
     >
       <Suspense fallback={<Skeleton className="h-64 w-full rounded-[12px]" />}>

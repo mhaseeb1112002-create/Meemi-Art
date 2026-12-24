@@ -122,7 +122,7 @@ export function PdpReviews({
     return (
       <section id="reviews" className="w-full scroll-mt-24">
         <h2 className="pl-display pl-h2">
-          Product Reviews
+          What buyers say
         </h2>
         <div className="mt-6 rounded-[20px] border border-pdp-hairline bg-pdp-surface/60 px-6 py-14 text-center">
           <p className="font-clash text-base text-pdp-body">
@@ -130,8 +130,8 @@ export function PdpReviews({
           </p>
           <p className="font-clash mt-1 text-sm text-pdp-subtle">
             {canReview
-              ? "You bought this one — yours would be the first."
-              : "Reviews are written by customers who have bought this file."}
+              ? "You bought this. Be the first to review it."
+              : "Only people who bought this can review it."}
           </p>
         </div>
 
@@ -150,7 +150,7 @@ export function PdpReviews({
     <section id="reviews" className="w-full scroll-mt-24">
       <Reveal>
         <h2 className="pl-display pl-h2">
-          Product Reviews
+          What buyers say
         </h2>
       </Reveal>
 

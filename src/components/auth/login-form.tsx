@@ -103,7 +103,7 @@ export function LoginForm() {
           prompt="New to Meemi Art?"
           linkLabel="Create an account"
           href={registerHref}
-          note="An account keeps every file you buy in your library, ready to download again."
+          note="It's free, and it keeps your files in one place."
         />
       )}
     </form>

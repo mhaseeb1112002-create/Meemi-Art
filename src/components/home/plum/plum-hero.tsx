@@ -14,6 +14,7 @@ import { ArrowRight } from "lucide-react";
 import { plumButtonClass } from "@/components/ui/plum-button";
 import { ScallopTrim } from "@/components/ui/scallop-trim";
 import { formatMoney } from "@/lib/money";
+import { productNoun } from "@/lib/product-noun";
 import { useAskMeemi } from "@/lib/stores/ask-meemi";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +46,8 @@ export type HeroProduct = {
   id: string;
   name: string;
   slug: string;
+  /** Decides what the card and Meemi call it. */
+  categorySlug: string;
   priceCents: number;
   imageUrl: string | null;
   imageAlt: string;
@@ -157,9 +160,11 @@ export function PlumHero({
       : excited
         ? hover === "shop"
           ? "Yay! Let’s go shopping!"
-          : "Free? I love free!"
+          : hasWedding
+            ? "Aww, a wedding! How lovely!"
+            : "Free? I love free!"
         : phase === "done"
-          ? "Ta-da! Here’s your pattern."
+          ? `Ta-da! Here’s your ${product ? productNoun(product) : "pattern"}.`
           : "Hi! What should we make?";
 
   const pose =
@@ -418,7 +423,7 @@ export function PlumHero({
                   <Link
                     key={`card-${run}`}
                     href={`/products/${product.slug}`}
-                    aria-label={`${product.name}, ${formatMoney(product.priceCents)} — see pattern`}
+                    aria-label={`${product.name}, ${formatMoney(product.priceCents)} — see ${productNoun(product)}`}
                     className="pl-focus pl-card-in block w-[215px] rotate-[4deg] rounded-[20px] bg-pl-surface px-[9px] pt-[9px] pb-3 shadow-[0_26px_40px_-24px_rgba(36,18,64,0.35)]"
                   >
                     <span className="relative block size-[196px] overflow-hidden rounded-[16px] bg-pl-tint-crochet">
@@ -446,7 +451,7 @@ export function PlumHero({
                         {formatMoney(product.priceCents)}
                       </span>
                       <span className="rounded-full bg-pl-buy px-3 py-[7px] text-[13px] leading-[18px] font-bold text-pl-text">
-                        See pattern
+                        See {productNoun(product)}
                       </span>
                     </span>
                   </Link>

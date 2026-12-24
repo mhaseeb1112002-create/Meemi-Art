@@ -36,47 +36,47 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What exactly am I buying?",
-    a: "A digital product: a file you download. Nothing physical is made, packed or posted, and no delivery address is ever collected. Each product page states the file format and size before you buy.",
+    a: "A file you download. Nothing comes in the post, so we never ask for your address. Every product page tells you the file type and size before you buy.",
   },
   {
-    q: "How long will my order take?",
-    a: "Delivery is immediate. As soon as your payment is confirmed the file appears under My Downloads in your account, and a confirmation email is sent to the address on the order.",
+    q: "When do I get my file?",
+    a: "Right after you pay. You can download it from the thank-you page or from My Downloads in your account. We also email you a receipt.",
   },
   {
-    q: "Where do I find what I have bought?",
-    a: "Sign in and go to My Downloads. Everything you have ever bought is listed there, and you can download it again whenever you need to — a purchase is not a one-time link.",
+    q: "Where are my files?",
+    a: "Log in and open My Downloads. Everything you have bought is there, and you can download it again any time.",
   },
   {
-    q: "My download link stopped working.",
-    a: "That is expected. Links are generated fresh each time you click and expire after a few minutes, so a link cannot be usefully forwarded or shared. Go back to My Downloads and click again for a new one.",
+    q: "My download link stopped working. What do I do?",
+    a: "Open My Downloads and press Download again. Each link works for a few minutes to keep your files safe, so you just need a new one.",
   },
   {
-    q: "Who takes the payment?",
-    a: "Paddle, which acts as the merchant of record for your purchase. It handles the card details, calculates and remits any sales tax or VAT due in your country, and appears on your statement. We never see or store your card number.",
+    q: "Is it safe to pay here?",
+    a: "Yes. Paddle, a payment company, takes your payment and handles any tax. We never see your card number. You will see Paddle's name on your bank statement.",
   },
   {
-    q: "Why is the total higher than the listed price?",
-    a: "Listed prices exclude sales tax. Paddle adds whatever tax applies where you are at its checkout, so the amount shown there is the amount you pay.",
+    q: "Why is the total higher than the price?",
+    a: "Some countries add sales tax or VAT. Paddle works it out for where you live and shows you the full amount before you pay.",
   },
   {
     q: "Can I get a refund?",
-    a: "Because files are delivered immediately and cannot be returned, digital purchases are not automatically refundable. We will refund a file that is faulty, will not open, or is materially different from its description — see the refund policy for the full position, and get in touch either way.",
+    a: "Yes, if the file is faulty, will not open, or is not what we described. Tell us within 14 days. We usually can't refund a file because you changed your mind, since it can't be sent back. If something is wrong, write to us and we will try to fix it.",
   },
   {
-    q: "What am I allowed to do with a file I have bought?",
-    a: "You are buying a licence to use it, not the work itself. You may download it, keep it on your own devices and print it for your own use. You may not resell, redistribute, share or republish it. A wedding template is for one wedding.",
+    q: "How can I use my file?",
+    a: "Keep it on your devices and print it for yourself. Please don't share, sell or post the file. One wedding template is for one wedding.",
   },
   {
     q: "Can I sell what I make from a pattern?",
     a: PATTERN_LICENCE,
   },
   {
-    q: "How do I use a discount code?",
-    a: "Enter it in the coupon box in your cart or at checkout and press Apply. Codes are checked against their expiry, usage limit and minimum spend, and only one can be applied per order.",
+    q: "How do I use a coupon code?",
+    a: "In your cart or at checkout, open \"Have a coupon code?\", type the code and press Apply. You can use one code per order. If it doesn't work, it may have ended or need a bigger order.",
   },
   {
     q: "Do I need an account?",
-    a: "Yes. A download has to be authorised against someone, so purchases are tied to an account rather than to a link that anyone holding it could use.",
+    a: "Yes. It's free, and it keeps your files in one place so you can download them again.",
   },
 ] as const;
 
@@ -108,7 +108,7 @@ export default function FaqPage() {
         crumbs={[{ label: "FAQ" }]}
         eyebrow="Help"
         title="Questions, answered"
-        lead="Ordering, downloads, payment and refunds."
+        lead="Quick answers about files, payment and refunds."
       />
 
       <PlumColumn className="grid gap-8 py-10 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-12 lg:py-14">

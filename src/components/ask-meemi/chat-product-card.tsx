@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  * A result inside Ask Meemi — Figma "Chat product card" (186:4067).
  *
  * 168px wide: a 140px photo, "Beginner · Amigurumi", the name, the price with a
- * marigold Add (the buy colour, used only for buying), and "See pattern →".
+ * marigold Add (the buy colour, used only for buying), and "View details →".
  * The whole card is the link; Add sits above it so it can be pressed on its own.
  *
  * Everything shown is catalogue data the server attached to the reply. Add goes
@@ -111,7 +111,7 @@ export function ChatProductCard({
           </p>
         ) : (
           <p aria-hidden className="text-xs leading-[normal] font-bold text-plum-500">
-            See pattern →
+            View details →
           </p>
         )}
       </div>

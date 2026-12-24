@@ -42,7 +42,7 @@ export async function NotFoundContent() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <PlumButtonLink href="/shop" size="lg">
-              Shop patterns
+              Go to the shop
             </PlumButtonLink>
             <PlumButtonLink href="/" style="secondary" size="lg">
               Back to home

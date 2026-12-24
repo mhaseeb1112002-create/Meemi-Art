@@ -194,7 +194,7 @@ export function MobileNav({
                       </span>
                       <span className="block text-[13px] leading-[18px] font-medium text-pl-muted">
                         {category.productCount}{" "}
-                        {category.productCount === 1 ? "pattern" : "patterns"}
+                        {category.productCount === 1 ? "product" : "products"}
                       </span>
                     </Link>
                   </li>
@@ -202,7 +202,7 @@ export function MobileNav({
               </ul>
             ) : (
               <p className="mt-3 text-sm leading-[22px] text-pl-muted">
-                New patterns are on the way.
+                New things are on the way.
               </p>
             )}
 
@@ -211,7 +211,7 @@ export function MobileNav({
               onClick={close}
               className="pl-focus mt-4 flex min-h-12 items-center justify-between gap-2 rounded-[12px] px-3 text-sm leading-[22px] font-bold text-plum-500 transition-colors hover:bg-pl-subtle"
             >
-              Shop all patterns
+              Shop everything
               <ArrowRight className="size-4 shrink-0" aria-hidden />
             </Link>
           </nav>

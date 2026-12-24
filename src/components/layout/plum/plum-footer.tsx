@@ -22,7 +22,7 @@ import { FooterProfileLinks } from "@/components/layout/plum/plum-profile-links"
  */
 
 const SHOP = [
-  { label: "Shop all", href: "/shop" },
+  { label: "Everything", href: "/shop" }, { label: "Crochet patterns", href: "/c/crochet-patterns" },
   { label: "New in", href: "/shop?sort=newest" },
 ] as const;
 
@@ -102,10 +102,10 @@ export function PlumFooter() {
 
           <div className="flex min-w-0 flex-col gap-3 sm:col-span-2 lg:col-span-1">
             <p className="font-figtree text-base leading-[22px] font-bold tracking-[-0.005em] text-pl-on-dark">
-              Stay up to date
+              Need a hand?
             </p>
             <p className="font-figtree text-sm leading-[22px] text-plum-200">
-              Questions about a pattern or an order? Write to us.
+              Email us. A real person replies within 2 working days.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}

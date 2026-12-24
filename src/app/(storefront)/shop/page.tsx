@@ -45,8 +45,8 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
     <PlumPage>
       <PlumPageHead
         crumbs={[{ label: "Shop" }]}
-        title="Shop all"
-        lead="Patterns and templates to download today. Pick something and make it yours."
+        title="Everything in the shop"
+        lead="Pick a project, download it and start today."
       />
 
       <ShopResults

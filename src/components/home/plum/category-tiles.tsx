@@ -108,8 +108,8 @@ const TILES: readonly TileSpec[] = [
   {
     name: "eBooks & guides",
     slug: "ebooks-guides",
-    singular: "guide",
-    plural: "guides",
+    singular: "book",
+    plural: "books",
     tint: "bg-pl-tint-ebooks",
     tintDeep: "hover:bg-pl-tint-ebooks-deep active:bg-pl-tint-ebooks-deep",
     art: "/home/plum/cat-ebooks.svg",
@@ -168,16 +168,35 @@ function Illustration({
  * The category's own products, cut to crocheted coasters and spilling off the
  * corner of its tile: one large, one small behind it.
  */
-function TilePhotos({ photos }: { photos: { src: string; alt: string }[] }) {
+function TilePhotos({
+  photos,
+  stacked,
+  book,
+}: {
+  photos: { src: string; alt: string }[];
+  /** Three tiles are too narrow for words beside photos: photos go below. */
+  stacked: boolean;
+  /** A book is shown as its whole cover, never cut to a circle. */
+  book: boolean;
+}) {
   const [front, back] = photos;
   if (!front) return null;
+  if (book) {
+    return (
+      <span aria-hidden className="relative block h-[290px] w-full">
+        <span className="absolute top-6 left-1/2 aspect-[4/5] w-[232px] -translate-x-1/2 rotate-[-4deg] overflow-hidden rounded-[14px] border-[6px] border-pl-surface bg-pl-surface shadow-[0_18px_36px_-16px_rgba(36,18,64,0.5)] transition-transform duration-500 group-hover:rotate-0 motion-reduce:transition-none">
+          <Image src={front.src} alt="" fill sizes="232px" className="object-cover" />
+        </span>
+      </span>
+    );
+  }
   return (
     <span
       aria-hidden
-      className="relative block h-[290px] w-full lg:static lg:h-auto lg:w-0"
+      className={cn("relative block h-[290px] w-full", !stacked && "lg:static lg:h-auto lg:w-0")}
     >
       {back && (
-        <span className="absolute top-2 left-0 size-[180px] rounded-full bg-pl-surface p-2.5 pl-coaster transition-transform duration-500 group-hover:-rotate-6 motion-reduce:transition-none lg:top-6 lg:right-7 lg:left-auto lg:size-[190px]">
+        <span className={cn("absolute top-2 left-0 size-[180px] rounded-full bg-pl-surface p-2.5 pl-coaster transition-transform duration-500 group-hover:-rotate-6 motion-reduce:transition-none", !stacked && "lg:top-6 lg:right-7 lg:left-auto lg:size-[190px]")}>
           <span className="relative block size-full pl-coaster">
             <Image
               src={back.src}
@@ -189,7 +208,7 @@ function TilePhotos({ photos }: { photos: { src: string; alt: string }[] }) {
           </span>
         </span>
       )}
-      <span className="absolute -right-10 -bottom-16 size-[310px] bg-pl-surface p-3.5 pl-coaster transition-transform duration-500 group-hover:rotate-6 motion-reduce:transition-none lg:-right-12 lg:-bottom-20 lg:size-[350px]">
+      <span className={cn("absolute -right-10 -bottom-16 size-[310px] bg-pl-surface p-3.5 pl-coaster transition-transform duration-500 group-hover:rotate-6 motion-reduce:transition-none", !stacked && "lg:-right-12 lg:-bottom-20 lg:size-[350px]")}>
         <span className="relative block size-full pl-coaster">
           <Image
             src={front.src}
@@ -206,8 +225,9 @@ function TilePhotos({ photos }: { photos: { src: string; alt: string }[] }) {
 
 /**
  * One tile per category that is not hidden (`HIDDEN_CATEGORY_SLUGS` in
- * `lib/shop-categories.ts` — Templates, Printables, Creator assets and eBooks &
- * guides are hidden until they have products). A tile links to its category and
+ * `lib/shop-categories.ts` — Templates, Printables and Creator assets are hidden
+ * until they launch; Wedding templates and eBooks & guides appear with their
+ * first product). A tile links to its category and
  * shows the real number of products in it; while the category has nothing listed
  * it links to the whole shop and says "Shop all", never a "Coming soon" label.
  * No count is ever invented.
@@ -227,6 +247,7 @@ export function CategoryTiles({ categories }: { categories: ShopCategory[] }) {
   // Five equal columns look unfinished with two categories live, so a short
   // list is drawn as wide tiles that fill the row.
   if (shown.length <= 3) {
+    const stacked = shown.length === 3;
     return (
       <section
         aria-labelledby="home-categories"
@@ -246,23 +267,38 @@ export function CategoryTiles({ categories }: { categories: ShopCategory[] }) {
                 <Link
                   href={count > 0 ? `/c/${spec.slug}` : "/shop"}
                   className={cn(
-                    "pl-focus group relative flex w-full flex-col justify-between overflow-hidden rounded-[32px] transition-shadow duration-200 hover:shadow-[0_24px_40px_-20px_rgba(36,18,64,0.45)] motion-reduce:transition-none lg:min-h-[420px] lg:flex-row",
+                    "pl-focus group relative flex w-full flex-col justify-between overflow-hidden rounded-[32px] transition-shadow duration-200 hover:shadow-[0_24px_40px_-20px_rgba(36,18,64,0.45)] motion-reduce:transition-none",
+                    !stacked && "lg:min-h-[420px] lg:flex-row",
                     TILE_FILL[spec.slug] ?? spec.tint,
                   )}
                 >
-                  <span className="relative z-10 flex flex-col items-start p-6 pb-0 sm:p-8 sm:pb-0 lg:max-w-[56%] lg:p-10">
-                    <span className="pl-display block text-[34px] leading-[36px] tracking-[-0.03em] sm:text-[44px] sm:leading-[45px]">
+                  <span
+                    className={cn(
+                      "relative z-10 flex flex-col items-start p-6 pb-0 sm:p-8 sm:pb-0",
+                      !stacked && "lg:max-w-[56%] lg:p-10",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "pl-display block text-[34px] leading-[36px] tracking-[-0.03em]",
+                        !stacked && "sm:text-[44px] sm:leading-[45px]",
+                      )}
+                    >
                       {spec.name}
                     </span>
                     <span className="mt-2.5 block text-base leading-6 font-medium text-pl-text">
                       {count} {count === 1 ? spec.singular : spec.plural},
-                      instant download
+                      ready to download
                     </span>
                     <span className="mt-6 inline-flex h-12 items-center rounded-full bg-plum-900 px-6 text-[15px] font-bold text-pl-on-dark transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
-                      Shop now →
+                      {count > 0 ? `See ${count === 1 ? "the" : "all"} ${count === 1 ? spec.singular : spec.plural}` : "See the shop"} →
                     </span>
                   </span>
-                  <TilePhotos photos={photosFor(spec.slug)} />
+                  <TilePhotos
+                    photos={photosFor(spec.slug)}
+                    stacked={stacked}
+                    book={spec.slug === "ebooks-guides"}
+                  />
                 </Link>
               </li>
             );

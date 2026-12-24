@@ -101,17 +101,16 @@ export function purchaseReadyTemplate(data: OrderEmailData): EmailMessage {
 
   return {
     to: data.email,
-    subject: `Your ${emailConfig.brand} purchase is ready`,
+    subject: `Your ${emailConfig.brand} files are ready`,
     html: renderLayout({
-      preheader: `Order ${data.orderNumber} is paid and ready to download.`,
-      heading: "Your purchase is ready",
+      preheader: `Download them now and start making.`,
+      heading: "Your files are ready",
       body: `
         <p style="margin:0 0 16px;">Hi ${escapeHtml(firstName(data.customerName))},</p>
         <p style="margin:0 0 16px;">
-          Payment for order <strong>${escapeHtml(data.orderNumber)}</strong> has been
-          confirmed. Your files are available in your account now.
+          Thank you! Your files are waiting in your account. Download them and start when you like.
         </p>
-        ${renderButton({ label: "Download your purchase", url: downloadsUrl })}
+        ${renderButton({ label: "Download my files", url: downloadsUrl })}
         ${renderPanel(`
           <p style="margin:0 0 10px;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#6f6878;">
             Order ${escapeHtml(data.orderNumber)} · ${escapeHtml(placed)}
@@ -120,14 +119,13 @@ export function purchaseReadyTemplate(data: OrderEmailData): EmailMessage {
           ${renderTotals(data)}
         `)}
         <p style="margin:16px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#6f6878;">
-          Your downloads stay available in your account — you can come back to them
-          any time. <a href="${escapeHtml(orderUrl)}" style="color:#3157c8;">View this order</a>.
+          Your files stay in your account, so you can download them again any time. <a href="${escapeHtml(orderUrl)}" style="color:#3157c8;">View this order</a>.
         </p>`,
     }),
-    text: renderText(`Your ${emailConfig.brand} purchase is ready`, [
+    text: renderText(`Your ${emailConfig.brand} files are ready`, [
       `Hi ${firstName(data.customerName)},`,
       "",
-      `Payment for order ${data.orderNumber} has been confirmed. Your files are ready.`,
+      `Thank you! Your files are waiting in your account.`,
       "",
       `Download: ${downloadsUrl}`,
       "",
@@ -183,17 +181,15 @@ export function orderRefundedTemplate(data: OrderEmailData): EmailMessage {
     to: data.email,
     subject: `Your ${emailConfig.brand} order ${data.orderNumber} was refunded`,
     html: renderLayout({
-      preheader: `Order ${data.orderNumber} has been refunded.`,
+      preheader: `We sent your money back.`,
       heading: "Your order was refunded",
       body: `
         <p style="margin:0 0 16px;">Hi ${escapeHtml(firstName(data.customerName))},</p>
         <p style="margin:0 0 16px;">
-          Order <strong>${escapeHtml(data.orderNumber)}</strong> has been refunded for
-          ${escapeHtml(formatMoney(data.totalCents))}. The refund is issued by our payment
-          provider and may take a few working days to appear.
+          Order <strong>${escapeHtml(data.orderNumber)}</strong> has been refunded: ${escapeHtml(formatMoney(data.totalCents))}. Paddle sends the money back to the way you paid. It can take a few working days to arrive.
         </p>
         <p style="margin:0 0 16px;">
-          Access to the downloads from this order has been withdrawn.
+          The files from this order are no longer in your account.
         </p>
         ${renderButton({ label: "View this order", url: orderUrl })}`,
     }),
@@ -201,7 +197,7 @@ export function orderRefundedTemplate(data: OrderEmailData): EmailMessage {
       `Hi ${firstName(data.customerName)},`,
       "",
       `Order ${data.orderNumber} has been refunded for ${formatMoney(data.totalCents)}.`,
-      "Access to the downloads from this order has been withdrawn.",
+      "The files from this order are no longer in your account.",
       "",
       orderUrl,
     ]),

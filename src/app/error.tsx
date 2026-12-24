@@ -34,12 +34,11 @@ export default function Error({
       </div>
 
       <h1 className="heading-sub">
-        Something went wrong
+        That didn&apos;t work
       </h1>
 
       <p className="text-body mt-3 max-w-md">
-        We hit an unexpected problem loading this page. Nothing you were doing has been
-        lost — try again, and if it keeps happening let us know.
+        This page didn&apos;t load. Please try again. If it keeps happening, email us and we&apos;ll sort it out.
       </p>
 
       {error.digest && (

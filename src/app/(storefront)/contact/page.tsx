@@ -40,28 +40,28 @@ const SHORTCUTS = [
   {
     href: "/account/downloads",
     title: "Find your downloads",
-    description: "Everything you have bought, ready to download again.",
+    description: "Get your files again, any time.",
     Icon: Download,
     tint: "bg-pl-tint-crochet",
   },
   {
     href: "/refunds",
     title: "Refunds & cancellations",
-    description: "How refunds work for digital products.",
+    description: "When we refund, and how to ask.",
     Icon: RotateCcw,
     tint: "bg-pl-tint-templates",
   },
   {
     href: "/terms",
-    title: "Terms & licence",
-    description: "What you may do with a file you have bought.",
+    title: "Using your files",
+    description: "What you can and can't do with them.",
     Icon: FileText,
     tint: "bg-pl-tint-printables",
   },
   {
     href: "/faq",
-    title: "Read the FAQ",
-    description: "Ordering, downloading, formats and payment.",
+    title: "Common questions",
+    description: "Quick answers about files and payment.",
     Icon: HelpCircle,
     tint: "bg-pl-tint-assets",
   },
@@ -74,7 +74,7 @@ export default function ContactPage() {
         crumbs={[{ label: "Contact" }]}
         eyebrow="Help"
         title="Get in touch"
-        lead="Questions about an order, a download that will not open, or a refund. One person reads this mailbox and answers everything personally."
+        lead="Stuck on a pattern, or can't open a file? Tell us. A real person reads every message."
       />
 
       <PlumColumn className="grid gap-6 py-10 [&>*]:min-w-0 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:py-14">
@@ -90,8 +90,7 @@ export default function ContactPage() {
             {siteConfig.email}
           </a>
           <p className="mt-4 max-w-[440px] text-base leading-[26px] text-plum-200">
-            We reply within 2 working days. Include your order number if you have one. It is on
-            your confirmation email, and it makes everything faster.
+            We reply within 2 working days. If it&apos;s about an order, add your order number. You&apos;ll find it in your receipt email.
           </p>
           <a
             href={`mailto:${siteConfig.email}`}
@@ -120,7 +119,7 @@ export default function ContactPage() {
 
         <section aria-labelledby="faster">
           <h2 id="faster" className="pl-display pl-h2">
-            Answers, faster
+            Find an answer now
           </h2>
           <ul className="mt-5 grid gap-4">
             {SHORTCUTS.map(({ href, title, description, Icon, tint }) => (
