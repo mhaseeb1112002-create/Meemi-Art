@@ -4,14 +4,25 @@ import Link from "next/link";
 import type { LinkedProduct } from "@/lib/queries/content-links";
 import { formatMoney } from "@/lib/money";
 
+/** The way from a guide to the shop, in words a search engine can read too. */
+function AllPatternsLink() {
+  return (
+    <Link
+      href="/c/crochet-patterns"
+      className="pl-focus rounded-sm font-bold text-plum-500 underline underline-offset-4 hover:text-plum-800"
+    >
+      See all crochet patterns
+    </Link>
+  );
+}
+
 /**
  * Patterns that use what this page just explained — Plum Studio "Related
  * pattern" (27:2823) adapted to a row of cards.
  *
  * Shown only when there is a real match: the products come from the technique
- * tags a page and a pattern share, so an empty result renders nothing rather
- * than a row of whatever happened to be in stock. A learning page that has
- * nothing relevant to sell is allowed to simply teach.
+ * tags a page and a pattern share, so an empty result shows one plain link
+ * to the category rather than a row of whatever happened to be in stock.
  *
  * The cards are the catalogue card's shape (white, 20px radius, square plum
  * well, Bricolage price) without its Add button: `LinkedProduct` carries no
@@ -27,7 +38,13 @@ export function RelatedPatterns({
   heading?: string;
   blurb?: string;
 }) {
-  if (products.length === 0) return null;
+  if (products.length === 0) {
+    return (
+      <p className="font-figtree text-[15px] leading-6 text-pl-text">
+        Ready to make something? <AllPatternsLink />
+      </p>
+    );
+  }
 
   return (
     <section
@@ -71,6 +88,9 @@ export function RelatedPatterns({
           </li>
         ))}
       </ul>
+      <p className="mt-5 text-[15px] leading-6">
+        <AllPatternsLink />
+      </p>
     </section>
   );
 }

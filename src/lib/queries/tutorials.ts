@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { parseBlocks, parseSteps, type Block, type TutorialStep } from "@/lib/content/blocks";
 import { resourcesForTechniques } from "@/lib/content/resources";
 import { productsForTechniques, type LinkedProduct } from "@/lib/queries/content-links";
+import { MERGED_TUTORIAL_SLUGS, withCurrentLinks } from "@/lib/seo/redirects";
 
 /**
  * Reading the tutorials.
@@ -19,9 +20,14 @@ import { productsForTechniques, type LinkedProduct } from "@/lib/queries/content
  * precedence where a person's judgement beats the inference.
  */
 
-/** Published, and not scheduled for later. */
+/** Published, not scheduled for later, and not merged into an article. */
 export function publishedTutorialWhere(now: Date = new Date()): Prisma.TutorialWhereInput {
-  return { status: "PUBLISHED", publishedAt: { not: null, lte: now } };
+  return {
+    status: "PUBLISHED",
+    publishedAt: { not: null, lte: now },
+    // `NOT`, so a caller's own `slug` condition is never overwritten.
+    NOT: { slug: { in: MERGED_TUTORIAL_SLUGS } },
+  };
 }
 
 export const TUTORIALS_PER_PAGE = 9;
@@ -172,9 +178,9 @@ export async function getPublishedTutorial(slug: string, now: Date = new Date())
     ...row,
     publishedAt: row.publishedAt as Date,
     // Validated again on the way out: stored content is still input.
-    intro: parseBlocks(row.intro),
-    steps: parseSteps(row.steps),
-    outro: parseBlocks(row.outro),
+    intro: withCurrentLinks(parseBlocks(row.intro), `/tutorials/${row.slug}`),
+    steps: withCurrentLinks(parseSteps(row.steps), `/tutorials/${row.slug}`),
+    outro: withCurrentLinks(parseBlocks(row.outro), `/tutorials/${row.slug}`),
   };
 }
 

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/prisma";
+import { MERGED_TUTORIAL_SLUGS } from "@/lib/seo/redirects";
 
 /**
  * The bridge between what a page teaches and what the shop sells.
@@ -89,7 +90,12 @@ export async function contentForTechniques(
   const order = [{ publishedAt: "desc" as const }];
 
   const [tutorials, articles] = await Promise.all([
-    prisma.tutorial.findMany({ where, select, orderBy: order, take }),
+    prisma.tutorial.findMany({
+      where: { ...where, NOT: { slug: { in: MERGED_TUTORIAL_SLUGS } } },
+      select,
+      orderBy: order,
+      take,
+    }),
     prisma.article.findMany({ where, select, orderBy: order, take }),
   ]);
 
@@ -102,14 +108,27 @@ export async function contentForTechniques(
 }
 
 /**
+ * The patterns the general guides offer, in this order.
+ *
+ * Chosen by hand. "Newest" put whatever was added last in front of someone
+ * reading what yarn weight means. Change the list here; a product that is
+ * unpublished or has no file drops out by itself.
+ */
+const GUIDE_PICKS = [
+  "crochet-dog-coat-pattern-pdf",
+  "crochet-paw-scarf-pattern-pdf-knit-plaid-scarf-with-crochet-paw-ends-cat-dog",
+  "winter-woodland-reindeer-crochet-pattern",
+];
+
+/**
  * A few published patterns to show where nothing more specific applies.
  *
  * Used by pages whose subject is general — hook sizes, yarn weights — so the
  * reader still has somewhere to go, without pretending the match is targeted.
  */
 export async function featuredProducts(take = 3): Promise<LinkedProduct[]> {
-  const products = await prisma.product.findMany({
-    where: { isActive: true },
+  const picked = await prisma.product.findMany({
+    where: { isActive: true, asset: { isNot: null }, slug: { in: GUIDE_PICKS } },
     select: {
       id: true,
       name: true,
@@ -118,9 +137,10 @@ export async function featuredProducts(take = 3): Promise<LinkedProduct[]> {
       images: { select: { url: true }, orderBy: { sortOrder: "asc" }, take: 1 },
       difficulty: { select: { techniques: true } },
     },
-    orderBy: [{ featured: "desc" }, { ratingAvg: "desc" }, { createdAt: "desc" }],
-    take,
   });
+  const products = picked
+    .sort((a, b) => GUIDE_PICKS.indexOf(a.slug) - GUIDE_PICKS.indexOf(b.slug))
+    .slice(0, take);
 
   return products.map((product) => ({
     id: product.id,

@@ -40,7 +40,7 @@ export const PAGE_DATES = {
   "beginner-guide": { published: "2026-09-27", updated: "2026-12-03", file: page("resources/beginner-guide/") },
   "hook-sizes": { published: "2026-09-27", updated: "2026-12-03", file: page("resources/hook-sizes/") },
   abbreviations: { published: "2026-09-27", updated: "2026-12-03", file: page("resources/abbreviations/") },
-  "yarn-weights": { published: "2026-09-27", updated: "2026-12-03", file: page("resources/yarn-weights/") },
+  "yarn-weights": { published: "2026-09-27", updated: "2026-12-24", file: page("resources/yarn-weights/") },
 } as const satisfies Record<string, PageDates>;
 
 export type PageDateKey = keyof typeof PAGE_DATES;

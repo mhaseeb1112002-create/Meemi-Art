@@ -137,12 +137,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    {
-      url: `${base}/tutorials`,
-      lastModified: latest(PAGE_UPDATED.tutorials, newest.tutorials),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
+    // Left out, and noindex, until there is a tutorial to read.
+    ...(liveTutorials.length > 0
+      ? [
+          {
+            url: `${base}/tutorials`,
+            lastModified: latest(PAGE_UPDATED.tutorials, newest.tutorials),
+            changeFrequency: "weekly" as const,
+            priority: 0.8,
+          },
+        ]
+      : []),
     ...RESOURCES.map((resource) => ({
       url: `${base}${resourcePath(resource.slug)}`,
       lastModified: resourceUpdated[resource.slug],
