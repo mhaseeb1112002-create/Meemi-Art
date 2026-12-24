@@ -190,7 +190,7 @@ export function PdpGallery({
             without a nested-interactive warning. */}
         {/* Plum Studio media well (19:1264): a flat plum-100 tint with a 24px
             radius. The earlier design's blurred colour glow is gone — the
-            design has none. */}
+            design has none; the blur below shows only behind non-square photos. */}
         <div className="group/stage relative aspect-square w-full overflow-hidden rounded-[24px] bg-pl-tint-crochet lg:rounded-[32px]">
 
           {active.kind === "image" ? (
@@ -228,6 +228,16 @@ export function PdpGallery({
                   reason enough to leave it. Anyone reinstating `AnimatePresence`
                   should verify in a real, focused browser window first. */}
               <span key={active.id} className="absolute inset-0 block">
+                {/* The same photo, blurred, behind a wide or tall one, so the
+                    frame has no empty bars. A square photo covers it. */}
+                <Image
+                  src={active.url}
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="64px"
+                  className="scale-125 object-cover opacity-70 blur-2xl"
+                />
                 <Image
                   src={active.url}
                   alt={active.alt || productName}

@@ -1,5 +1,7 @@
 import "server-only";
 
+import { paymentConfig } from "@/lib/payments/config";
+import { paddleApi } from "@/lib/payments/paddle-api";
 import { prisma } from "@/lib/prisma";
 import { FAILED_EMAIL } from "@/lib/queries/email-health";
 
@@ -33,6 +35,7 @@ export type OperationalAlert = {
   id: string;
   tone: AlertTone;
   /** Rendered as "{count} {label}" — label already agrees with the count. */
+  /** Zero means the label stands alone: a state, not a tally. */
   count: number;
   label: string;
   /** One line on what it means and why it matters. */
@@ -46,8 +49,32 @@ export type OperationalAlert = {
  * round trip, no row bodies fetched. This runs on the dashboard, so it stays
  * cheap by construction rather than by convention.
  */
+/** One call to Paddle at most every five minutes, whoever opens the dashboard. */
+let paddleCheck: { at: number; problem: Promise<string | null> } | null = null;
+
+function paymentsProblem(): Promise<string | null> {
+  if (paymentConfig.driver !== "paddle") return Promise.resolve(null);
+  if (!paddleCheck || Date.now() - paddleCheck.at > 5 * 60_000) {
+    paddleCheck = {
+      at: Date.now(),
+      // Only a refused or missing key counts. A slow or failed reply says
+      // nothing about the key, and must not hold the dashboard up either.
+      problem: Promise.race([
+        paddleApi
+          .check()
+          .then((result) =>
+            !result.ok && /API[ _]key/i.test(result.reason) ? result.reason : null,
+          ),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 4_000)),
+      ]),
+    };
+  }
+  return paddleCheck.problem;
+}
+
 export async function getOperationalAlerts(): Promise<OperationalAlert[]> {
   const [
+    paddleProblem,
     processingPayments,
     failedEmails,
     pendingReviews,
@@ -55,6 +82,9 @@ export async function getOperationalAlerts(): Promise<OperationalAlert[]> {
     undeliveredOrders,
     paidButIncomplete,
   ] = await Promise.all([
+    // Without a working key nobody can pay, and nothing else here would show it.
+    paymentsProblem(),
+
     // Checkout was created and the provider never told us how it ended. These
     // are the ones that can still settle, which is why they are first.
     prisma.payment.count({ where: { status: "PROCESSING" } }),
@@ -90,6 +120,18 @@ export async function getOperationalAlerts(): Promise<OperationalAlert[]> {
   ]);
 
   const alerts: OperationalAlert[] = [];
+
+  if (paddleProblem) {
+    alerts.push({
+      id: "paddle",
+      tone: "critical",
+      count: 0,
+      label: "Customers can't pay right now",
+      detail: `${paddleProblem} Add a working PADDLE_API_KEY in Vercel, then redeploy.`,
+      href: "/admin/settings",
+      action: "Open payment settings",
+    });
+  }
 
   if (undeliveredOrders > 0) {
     alerts.push({

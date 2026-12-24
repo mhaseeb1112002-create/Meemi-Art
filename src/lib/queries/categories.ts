@@ -11,7 +11,7 @@ import {
 export const getFeaturedCategories = cache(async () => {
   return prisma.category.findMany({
     where: { isActive: true, parentId: null },
-    orderBy: { sortOrder: "asc" },
+    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     select: { id: true, name: true, slug: true, icon: true, image: true },
     take: 4,
   });
@@ -36,7 +36,7 @@ export const getCategoryBySlug = cache(async (slug: string) => {
 export const getAllCategories = cache(async () => {
   return prisma.category.findMany({
     where: { isActive: true },
-    orderBy: { sortOrder: "asc" },
+    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     select: {
       id: true,
       name: true,
@@ -64,7 +64,7 @@ export const getAllCategories = cache(async () => {
 export const getCategoriesWithListedCounts = cache(async () => {
   return prisma.category.findMany({
     where: { isActive: true },
-    orderBy: { sortOrder: "asc" },
+    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     select: {
       slug: true,
       _count: {
@@ -92,7 +92,7 @@ export const getShopMenuCategories = cache(async (): Promise<ShopMenuCategory[]>
       _count: { select: { products: { where: listed } } },
       children: {
         where: { isActive: true },
-        orderBy: { sortOrder: "asc" },
+        orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
         select: {
           name: true,
           slug: true,
@@ -159,7 +159,7 @@ export const getCategoryPage = cache(
         _count: { select: { products: { where: listed } } },
         children: {
           where: { isActive: true },
-          orderBy: { sortOrder: "asc" },
+          orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
           select: {
             id: true,
             name: true,

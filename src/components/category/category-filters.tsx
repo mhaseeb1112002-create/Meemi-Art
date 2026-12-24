@@ -18,10 +18,13 @@ export type SkillOption = { value: string; label: string; count: number };
  */
 export function CategoryFilters({
   skill,
+  prices,
   params,
   onApplied,
 }: {
   skill: SkillOption[];
+  /** Keys of the price chips that hold a product. */
+  prices: string[];
   params: CurrentParams;
   onApplied?: () => void;
 }) {
@@ -47,6 +50,8 @@ export function CategoryFilters({
     onApplied?.();
   }
 
+  const priceChips = PRICE_CHIPS.filter((chip) => prices.includes(chip.key) || chip.key === price?.key);
+
   const legend = "pl-strong mb-2 block text-pl-text";
 
   return (
@@ -69,10 +74,11 @@ export function CategoryFilters({
         </fieldset>
       )}
 
+      {priceChips.length > 0 && (
       <fieldset>
         <legend className={legend}>Price</legend>
         <div className="flex flex-wrap gap-2">
-          {PRICE_CHIPS.map((chip) => {
+          {priceChips.map((chip) => {
             const on = price?.key === chip.key;
             return (
               <button
@@ -93,6 +99,7 @@ export function CategoryFilters({
           })}
         </div>
       </fieldset>
+      )}
     </div>
   );
 }

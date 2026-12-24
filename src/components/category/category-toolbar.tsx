@@ -35,12 +35,14 @@ export function CategoryToolbar({
   countText,
   total,
   skill,
+  prices,
   params,
   showFilters = true,
 }: {
   countText: string;
   total: number;
   skill: SkillOption[];
+  prices: string[];
   params: CurrentParams;
   showFilters?: boolean;
 }) {
@@ -87,7 +89,7 @@ export function CategoryToolbar({
               </SheetHeader>
 
               <div className="flex-1 overflow-y-auto px-5 py-4">
-                <CategoryFilters skill={skill} params={params} />
+                <CategoryFilters skill={skill} prices={prices} params={params} />
               </div>
 
               <SheetFooter className="border-t border-pl-line p-4">

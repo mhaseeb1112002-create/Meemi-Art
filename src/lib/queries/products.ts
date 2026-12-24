@@ -250,7 +250,7 @@ export async function listProducts(
 export async function getNewArrivals(limit = 4): Promise<ProductCardData[]> {
   const [rows, wishlisted] = await Promise.all([
     prisma.product.findMany({
-      where: { isActive: true },
+      where: { isActive: true, asset: { isNot: null } },
       select: cardSelect,
       orderBy: { createdAt: "desc" },
       take: limit,

@@ -377,7 +377,7 @@ export async function listAdminCoupons() {
 
 export async function listAdminCategories() {
   return prisma.category.findMany({
-    orderBy: { sortOrder: "asc" },
+    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     include: {
       parent: { select: { id: true, name: true } },
       _count: { select: { products: true, children: true } },

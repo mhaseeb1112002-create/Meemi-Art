@@ -214,7 +214,7 @@ export function FilterPanel({
           </div>
 
           <p className="pl-caption text-pl-muted">
-            Catalogue range {formatMoney(priceRange.minCents)} –{" "}
+            Prices from {formatMoney(priceRange.minCents)} to{" "}
             {formatMoney(priceRange.maxCents)}
           </p>
 

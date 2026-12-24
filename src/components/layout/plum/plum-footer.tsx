@@ -119,7 +119,7 @@ export function PlumFooter() {
       </div>
 
       <div className="border-t border-plum-800">
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-3 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-3 px-4 pt-5 pb-24 sm:px-6 lg:px-8">
           <p className="font-figtree text-sm leading-[22px] text-plum-200">
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
