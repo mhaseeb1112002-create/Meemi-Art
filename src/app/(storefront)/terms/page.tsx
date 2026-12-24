@@ -128,10 +128,14 @@ export default function TermsPage() {
           <p>
             Copyright in every product remains with {siteConfig.name} or its licensors.
           </p>
-          <p className="text-warning">
-            Commercial use — for example, selling items made from a purchased pattern —
-            is <strong>not covered by these terms</strong> and needs the owner&rsquo;s
-            decision before it can be stated here.
+          <p>
+            <strong>Selling what you make.</strong> You may sell finished items you make by
+            hand from our crochet patterns, unless the pattern says otherwise. Please credit{" "}
+            {siteConfig.name} as the designer and use your own photos. You may not sell, share
+            or copy the pattern itself.
+          </p>
+          <p>
+            <strong>Wedding templates</strong> are licensed for one wedding each.
           </p>
         </ContentSection>
 

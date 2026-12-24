@@ -8,6 +8,7 @@ import {
   AccordionContent,
 } from "@/components/ui/accordion";
 import { PlumButtonLink } from "@/components/ui/plum-button";
+import { PATTERN_LICENCE } from "@/lib/licence";
 import { siteConfig } from "@/lib/config";
 import { safeJsonLd } from "@/lib/json-ld";
 
@@ -63,11 +64,15 @@ const FAQS = [
   },
   {
     q: "What am I allowed to do with a file I have bought?",
-    a: "You are buying a licence to use it, not the work itself. You may download it, keep it on your own devices and print it for your own use. You may not resell, redistribute, share or republish it. Commercial use is not covered — ask us first.",
+    a: "You are buying a licence to use it, not the work itself. You may download it, keep it on your own devices and print it for your own use. You may not resell, redistribute, share or republish it. A wedding template is for one wedding.",
+  },
+  {
+    q: "Can I sell what I make from a pattern?",
+    a: PATTERN_LICENCE,
   },
   {
     q: "How do I use a discount code?",
-    a: "Enter it in the coupon box in your bag or at checkout and press Apply. Codes are checked against their expiry, usage limit and minimum spend, and only one can be applied per order.",
+    a: "Enter it in the coupon box in your cart or at checkout and press Apply. Codes are checked against their expiry, usage limit and minimum spend, and only one can be applied per order.",
   },
   {
     q: "Do I need an account?",

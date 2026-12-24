@@ -126,7 +126,7 @@ export function AdminTimeline({
                   {event.detail}
                 </p>
               )}
-              <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[0.8125rem] text-muted-foreground/80">
+              <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
                 <Clock className="size-3 shrink-0" aria-hidden />
                 <time dateTime={event.at.toISOString()} className="tabular-nums">
                   {event.at.toLocaleString("en-US", {

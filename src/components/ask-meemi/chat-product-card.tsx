@@ -93,7 +93,7 @@ export function ChatProductCard({
             type="button"
             onClick={add}
             disabled={pending}
-            aria-label={`Add ${product.name} to bag`}
+            aria-label={`Add ${product.name} to cart`}
             className="pl-focus relative z-10 inline-flex min-h-6 items-center gap-1 rounded-full bg-pl-buy px-2.5 py-1 text-xs leading-[normal] font-bold text-pl-text transition-[filter] hover:brightness-95 disabled:opacity-70"
           >
             {pending ? (

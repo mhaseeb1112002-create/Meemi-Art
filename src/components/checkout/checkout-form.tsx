@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, Lock, AlertCircle, ShieldCheck, Download, RefreshCw } from "lucide-react";
+import { Loader2, Lock, AlertCircle, ShieldCheck, Download, Plus } from "lucide-react";
 
 import { Label } from "@/components/ui/label";
 import { plumButtonClass } from "@/components/ui/plum-button";
@@ -223,7 +223,7 @@ export function CheckoutForm({
                   alt=""
                   fill
                   sizes="64px"
-                  className="object-contain p-1.5"
+                  className="object-cover"
                 />
               )}
             </span>
@@ -242,8 +242,6 @@ export function CheckoutForm({
         ))}
       </ul>
 
-      <CouponForm variant="plum" appliedCode={cart.coupon?.code ?? null} />
-
       {/* The plum variant never draws its own card or heading, so `bare` is only
           kept for symmetry with the cart page. */}
       <OrderSummary
@@ -251,7 +249,7 @@ export function CheckoutForm({
         bare
         totals={cart.totals}
         coupon={cart.coupon}
-        className="mt-5 border-t border-pl-line pt-5"
+        className="mt-5"
       />
 
       <button
@@ -273,6 +271,9 @@ export function CheckoutForm({
       <p className="mt-3 text-center text-[13px] leading-[18px] font-medium text-pl-muted">
         You&apos;ll review the final amount before paying.
       </p>
+      <div className="mt-4 border-t border-pl-line pt-2">
+        <CouponForm variant="plum" appliedCode={cart.coupon?.code ?? null} />
+      </div>
     </div>
   );
 
@@ -327,16 +328,17 @@ export function CheckoutForm({
               </Field>
             </div>
 
-            <div className="mt-5">
-              <Field
-                label="Order notes (optional)"
-                htmlFor="notes"
-                hint="Anything you'd like us to know."
-                error={errors.notes?.message}
-              >
-                <input id="notes" className={FIELD} {...register("notes")} />
-              </Field>
-            </div>
+            <details className="group mt-4">
+              <summary className="pl-focus inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-[12px] text-[15px] leading-[22px] font-bold text-plum-500 [&::-webkit-details-marker]:hidden">
+                <Plus className="size-4 transition-transform group-open:rotate-45" aria-hidden />
+                Add a note (optional)
+              </summary>
+              <div className="pt-2">
+                <Field label="Note for us" htmlFor="notes" error={errors.notes?.message}>
+                  <input id="notes" className={FIELD} {...register("notes")} />
+                </Field>
+              </div>
+            </details>
           </Panel>
 
           <Panel step={2} title="Payment">
@@ -349,8 +351,7 @@ export function CheckoutForm({
                   Card payment via {providerLabel}
                 </p>
                 <p className="mt-1 text-sm leading-[22px] text-pl-muted">
-                  Payment is completed here on this page. Card details are entered
-                  directly with {providerLabel} and never reach this site.
+                  You pay on the next step, on this page. We never see your card details.
                 </p>
                 {isTestMode && (
                   <p className="mt-3 inline-flex rounded-full bg-pl-tint-templates px-3 py-1 text-[13px] leading-[18px] font-bold text-pl-text">
@@ -360,20 +361,10 @@ export function CheckoutForm({
               </div>
             </div>
 
-            <ul className="mt-5 space-y-2.5 text-sm leading-[22px] text-pl-muted">
-              <li className="flex items-start gap-2.5">
-                <Download className="mt-0.5 size-4 shrink-0 text-plum-500" aria-hidden />
-                Files are available in your account the moment payment is confirmed.
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Lock className="mt-0.5 size-4 shrink-0 text-plum-500" aria-hidden />
-                We never see or store your card details.
-              </li>
-              <li className="flex items-start gap-2.5">
-                <RefreshCw className="mt-0.5 size-4 shrink-0 text-plum-500" aria-hidden />
-                Nothing is charged until you confirm on the next step.
-              </li>
-            </ul>
+            <p className="mt-4 flex items-start gap-2.5 text-sm leading-[22px] text-pl-muted">
+              <Download className="mt-0.5 size-4 shrink-0 text-plum-500" aria-hidden />
+              Your files are ready in your account as soon as payment is confirmed.
+            </p>
           </Panel>
         </div>
 

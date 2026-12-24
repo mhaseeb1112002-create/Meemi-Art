@@ -61,7 +61,7 @@ export function AddToCartButton({
       if (openDrawerOnSuccess) {
         open();
       } else {
-        toast.success("Added to your bag");
+        toast.success("Added to your cart");
       }
     });
   }

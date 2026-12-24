@@ -64,7 +64,7 @@ export function QuickAddButton({
       onClick={handleClick}
       disabled={pending}
       aria-label={
-        `Add ${productName} to bag`
+        `Add ${productName} to cart`
       }
       className={cn(
         variant === "plum"

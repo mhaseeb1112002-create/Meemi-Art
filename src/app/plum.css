@@ -281,3 +281,21 @@
     animation: none !important;
   }
 }
+
+/* Pages where a task is being finished (cart, checkout, an order) ask for a
+   quieter footer: the large brand line would compete with the task. */
+body:has([data-quiet-footer]) .pl-footer-line {
+  display: none;
+}
+
+/* While the product page's buy bar is on screen, the floating helpers sit above
+   it instead of on top of the button. */
+@media (max-width: 1023px) {
+  /* On a product page it waits until the buy buttons have been passed. */
+  body:not([data-buy-bar]):has([data-meemi-avoid]) .pl-float {
+    display: none;
+  }
+  body[data-buy-bar] .pl-float {
+    bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}

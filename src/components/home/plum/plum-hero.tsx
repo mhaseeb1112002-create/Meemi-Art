@@ -70,6 +70,7 @@ const STAGE = { w: 560, h: 500 } as const;
 export function PlumHero({
   products,
   askMeemi = false,
+  hasWedding = false,
 }: {
   products: HeroProduct[];
   /**
@@ -77,6 +78,8 @@ export function PlumHero({
    * panel and ask for that pattern, instead of playing the make animation.
    */
   askMeemi?: boolean;
+  /** Offer the wedding templates beside the patterns, once any are listed. */
+  hasWedding?: boolean;
 }) {
   const [phase, setPhase] = useState<Phase>("hello");
   const [picked, setPicked] = useState<number | null>(null);
@@ -238,7 +241,7 @@ export function PlumHero({
               className={plumButtonClass({
                 style: "secondary",
                 size: "lg",
-                className: "border-transparent",
+                className: "border-transparent max-sm:px-5",
               })}
               {...cta("shop")}
             >
@@ -246,11 +249,11 @@ export function PlumHero({
               <ArrowRight className="size-5" aria-hidden />
             </Link>
             <Link
-              href="/learn"
-              className={plumButtonClass({ style: "ghost", size: "lg" })}
+              href={hasWedding ? "/c/wedding-templates" : "/learn"}
+              className={plumButtonClass({ style: "ghost", size: "lg", className: "max-sm:px-5" })}
               {...cta("free")}
             >
-              Free guides
+              {hasWedding ? "Wedding templates" : "Free guides"}
             </Link>
           </div>
 

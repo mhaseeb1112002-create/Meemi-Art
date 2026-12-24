@@ -85,7 +85,7 @@ export function PlumFooter() {
     <footer className="relative mt-auto w-full bg-plum-900 pl-stitches">
       <ScallopTrim side="top" className="bg-plum-900" />
       <div className="mx-auto w-full max-w-[1280px] px-4 pt-10 pb-8 sm:px-6 lg:px-8 lg:pt-14 lg:pb-10">
-        <p className="pl-display mb-10 text-[clamp(40px,6.4vw,84px)] leading-[1.03] tracking-[-0.04em] !text-plum-200 lg:mb-14">
+        <p className="pl-footer-line pl-display mb-10 text-[clamp(40px,6.4vw,84px)] leading-[1.03] tracking-[-0.04em] !text-plum-200 lg:mb-14">
           {siteConfig.brandLine}
         </p>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[260px_repeat(3,150px)_1fr] lg:gap-8">

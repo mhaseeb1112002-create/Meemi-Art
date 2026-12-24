@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { Loader2, Check, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
@@ -9,6 +10,7 @@ import { addToCart } from "@/lib/actions/cart";
 import { trackEvent } from "@/lib/gtag";
 import { emitProductEvent } from "@/lib/product-events";
 import { useCartUI } from "@/lib/stores/cart-ui";
+import { formatMoney } from "@/lib/money";
 import { plumButtonClass } from "@/components/ui/plum-button";
 
 /**
@@ -25,9 +27,13 @@ import { plumButtonClass } from "@/components/ui/plum-button";
  */
 export function PdpBuyActions({
   productId,
+  productName,
+  priceCents,
   isAvailable,
 }: {
   productId: string;
+  productName: string;
+  priceCents: number;
   isAvailable: boolean;
 }) {
   const router = useRouter();
@@ -35,6 +41,24 @@ export function PdpBuyActions({
   const [pending, startTransition] = useTransition();
   const [justAdded, setJustAdded] = useState(false);
   const [busy, setBusy] = useState<"cart" | "checkout" | null>(null);
+  const row = useRef<HTMLDivElement>(null);
+  /** The buttons have scrolled away above, so the phone bar takes over. */
+  const [passed, setPassed] = useState(false);
+
+  useEffect(() => {
+    const node = row.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      const gone = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      setPassed(gone);
+      document.body.toggleAttribute("data-buy-bar", gone);
+    });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      document.body.removeAttribute("data-buy-bar");
+    };
+  }, [isAvailable]);
 
   function add(then: "drawer" | "checkout") {
     setBusy(then === "drawer" ? "cart" : "checkout");
@@ -93,7 +117,7 @@ export function PdpBuyActions({
     // still clear 150px each. Stacked below that (320, 360), where a row would
     // squeeze both under the 44px target. `sm` (640) was too late: it left 390
     // and 430 stacked for no reason.
-    <div className="flex flex-col gap-3 min-[380px]:flex-row min-[380px]:gap-3 sm:gap-4">
+    <div ref={row} className="flex flex-col gap-3 min-[380px]:flex-row min-[380px]:gap-3 sm:gap-4">
       {/* The design's primary is a full-height pill that takes the remaining
           width of the row (8211:1508 — `flex-1`, 60px radius). It is the one
           filled control on the page, so nothing else competes with it. */}
@@ -119,7 +143,7 @@ export function PdpBuyActions({
         ) : (
           <ShoppingBag className="size-5" aria-hidden />
         )}
-        {justAdded ? "Added to bag" : "Add to cart"}
+        {justAdded ? "Added to cart" : "Add to cart"}
       </button>
 
       {/* Secondary, and visibly so: a hairline pill rather than a second
@@ -139,6 +163,39 @@ export function PdpBuyActions({
         {busy === "checkout" && <Loader2 className="size-5 animate-spin" aria-hidden />}
         Buy now
       </button>
+
+      {/* The same action, still in reach once the buttons have scrolled away.
+          Below `lg` only, and drawn only then, so there is never a second
+          "Add to cart" on screen with the first. In a portal because an
+          animated ancestor would otherwise trap `position: fixed`. */}
+      {passed &&
+        createPortal(
+          <div className="font-figtree fixed inset-x-0 bottom-0 z-40 border-t border-pl-line bg-pl-surface px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-12px_24px_-12px_rgba(36,18,64,0.25)] lg:hidden">
+            <div className="mx-auto flex max-w-[720px] items-center gap-4">
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm leading-5 font-medium text-pl-muted">
+                  {productName}
+                </span>
+                <span className="pl-display pl-price block">{formatMoney(priceCents)}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => add("drawer")}
+                disabled={pending}
+                aria-busy={pending}
+                className={plumButtonClass({ style: "buy", size: "lg", className: "h-12 shrink-0" })}
+              >
+                {busy === "cart" ? (
+                  <Loader2 className="size-5 animate-spin" aria-hidden />
+                ) : (
+                  <ShoppingBag className="size-5" aria-hidden />
+                )}
+                Add to cart
+              </button>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

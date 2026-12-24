@@ -90,7 +90,7 @@ export function WishlistCard({ product }: { product: ProductCardData }) {
           productId={product.id}
           disabled={!product.isAvailable}
           unavailableLabel="Unavailable"
-          label="Move to bag"
+          label="Move to cart"
           size="pill"
           openDrawerOnSuccess
         />

@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, X, TicketPercent } from "lucide-react";
+import { Loader2, Plus, X, TicketPercent } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -62,10 +62,16 @@ export function CouponForm({
       >
         <span className="flex items-center gap-2 text-sm">
           <TicketPercent className="size-4 text-success" aria-hidden />
-          <span className={plum ? "font-bold text-pl-text" : "font-semibold text-foreground"}>
+          <span
+            className={
+              plum ? "font-bold text-pl-text" : "font-semibold text-foreground"
+            }
+          >
             {appliedCode}
           </span>
-          <span className={plum ? "text-pl-muted" : "text-muted-foreground"}>applied</span>
+          <span className={plum ? "text-pl-muted" : "text-muted-foreground"}>
+            applied
+          </span>
         </span>
         <button
           type="button"
@@ -93,47 +99,66 @@ export function CouponForm({
   // would make "Apply" submit the whole order.
   if (plum) {
     return (
-      <div className="font-figtree space-y-2">
-        <Label htmlFor="coupon-code" className="text-[15px] leading-[22px] font-bold text-pl-text">
-          Have a coupon?
-        </Label>
-        <div className="flex gap-2">
-          <input
-            id="coupon-code"
-            value={code}
-            onChange={(event) => {
-              setCode(event.target.value);
-              setError(null);
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") {
-                event.preventDefault();
-                if (code.trim().length >= 3) apply();
-              }
-            }}
-            placeholder="WELCOME15"
-            autoCapitalize="characters"
-            autoComplete="off"
-            aria-invalid={Boolean(error)}
-            aria-describedby={error ? "coupon-error" : undefined}
-            className="pl-focus h-11 min-w-0 flex-1 rounded-[12px] border-[1.5px] border-pl-line-strong bg-pl-surface px-3.5 text-base text-pl-text uppercase placeholder:text-pl-muted aria-invalid:border-destructive"
+      // Folded: an open, empty code box sends people away to hunt for a code.
+      <details
+        className="group font-figtree"
+        open={Boolean(error) || undefined}
+      >
+        <summary className="pl-focus flex min-h-11 cursor-pointer list-none items-center justify-between rounded-[12px] text-[15px] leading-[22px] font-bold text-pl-text [&::-webkit-details-marker]:hidden">
+          Have a coupon code?
+          <Plus
+            className="size-5 text-plum-500 transition-transform group-open:rotate-45"
+            aria-hidden
           />
-          <button
-            type="button"
-            disabled={pending || code.trim().length < 3}
-            onClick={apply}
-            className="pl-focus inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border-[1.5px] border-pl-line-strong bg-pl-surface px-5 text-[15px] leading-[18px] font-bold text-pl-text transition-colors hover:bg-plum-100 disabled:pointer-events-none disabled:opacity-45"
-          >
-            {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
-            Apply
-          </button>
+        </summary>
+        <div className="space-y-2 pt-2 pb-1">
+          <Label htmlFor="coupon-code" className="sr-only">
+            Coupon code
+          </Label>
+          <div className="flex gap-2">
+            <input
+              id="coupon-code"
+              value={code}
+              onChange={(event) => {
+                setCode(event.target.value);
+                setError(null);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  if (code.trim().length >= 3) apply();
+                }
+              }}
+              placeholder="Enter code"
+              autoCapitalize="characters"
+              autoComplete="off"
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? "coupon-error" : undefined}
+              className="pl-focus h-11 min-w-0 flex-1 rounded-[12px] border-[1.5px] border-pl-line-strong bg-pl-surface px-3.5 text-base text-pl-text uppercase placeholder:text-pl-muted aria-invalid:border-destructive"
+            />
+            <button
+              type="button"
+              disabled={pending || code.trim().length < 3}
+              onClick={apply}
+              className="pl-focus inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border-[1.5px] border-pl-line-strong bg-pl-surface px-5 text-[15px] leading-[18px] font-bold text-pl-text transition-colors hover:bg-plum-100 disabled:pointer-events-none disabled:opacity-45"
+            >
+              {pending && (
+                <Loader2 className="size-4 animate-spin" aria-hidden />
+              )}
+              Apply
+            </button>
+          </div>
+          {error && (
+            <p
+              id="coupon-error"
+              role="alert"
+              className="text-sm leading-[22px] text-destructive"
+            >
+              {error}
+            </p>
+          )}
         </div>
-        {error && (
-          <p id="coupon-error" role="alert" className="text-sm leading-[22px] text-destructive">
-            {error}
-          </p>
-        )}
-      </div>
+      </details>
     );
   }
 
@@ -156,7 +181,7 @@ export function CouponForm({
               if (code.trim().length >= 3) apply();
             }
           }}
-          placeholder="WELCOME15"
+          placeholder="Enter code"
           autoCapitalize="characters"
           autoComplete="off"
           aria-invalid={Boolean(error)}

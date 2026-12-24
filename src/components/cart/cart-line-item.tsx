@@ -31,7 +31,7 @@ export function CartLineItem({ line }: { line: CartLineView }) {
       if (!result.ok) {
         toast.error(result.error);
       } else {
-        toast.success(`${line.name} removed from your bag`);
+        toast.success(`${line.name} removed from your cart`);
       }
       router.refresh();
     });
@@ -64,7 +64,10 @@ export function CartLineItem({ line }: { line: CartLineView }) {
               Digital download
             </p>
             <h3 className="mt-0.5 text-[17px] leading-6 font-bold tracking-[-0.005em] text-foreground">
-              <Link href={`/products/${line.slug}`} className="hover:text-brand-600">
+              <Link
+                href={`/products/${line.slug}`}
+                className="hover:text-brand-600"
+              >
                 {line.name}
               </Link>
             </h3>
@@ -74,7 +77,7 @@ export function CartLineItem({ line }: { line: CartLineView }) {
             type="button"
             onClick={remove}
             disabled={pending}
-            aria-label={`Remove ${line.name} from bag`}
+            aria-label={`Remove ${line.name} from cart`}
             // 44px on touch — this deletes a line, so it is the one control
             // here worth making hard to hit by accident. Reverts to the drawn
             // density from sm up, where a cursor is doing the pointing.
@@ -92,13 +95,20 @@ export function CartLineItem({ line }: { line: CartLineView }) {
         )}
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
-          <QuantityStepper
-            value={line.quantity}
-            onChange={changeQuantity}
-            max={commerceConfig.maxQuantityPerItem}
-            disabled={pending || !line.isAvailable}
-            label={line.name}
-          />
+          {/* Only a cart from before the one-copy rule can hold more than one. */}
+          {line.quantity > commerceConfig.maxQuantityPerItem ? (
+            <QuantityStepper
+              value={line.quantity}
+              onChange={changeQuantity}
+              max={line.quantity}
+              disabled={pending || !line.isAvailable}
+              label={line.name}
+            />
+          ) : (
+            <span className="text-[13px] leading-[18px] font-medium text-pl-muted">
+              Yours to download again any time
+            </span>
+          )}
 
           <div className="text-right">
             <p className="font-display text-xl font-extrabold tracking-[-0.015em] text-foreground tabular-nums">

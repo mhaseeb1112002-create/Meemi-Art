@@ -100,7 +100,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
   });
 
   if (items.length === 0) {
-    return { ok: false, error: "Your bag is empty." };
+    return { ok: false, error: "Your cart is empty." };
   }
 
   type OrderLine = {
@@ -125,7 +125,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
     if (!product.isActive || !product.asset) {
       return {
         ok: false,
-        error: `${product.name} is no longer available. Remove it from your bag to continue.`,
+        error: `${product.name} is no longer available. Remove it from your cart to continue.`,
       };
     }
 

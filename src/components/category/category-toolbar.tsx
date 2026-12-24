@@ -17,7 +17,10 @@ import {
   CategoryFilters,
   type SkillOption,
 } from "@/components/category/category-filters";
-import { useFilterParams, type CurrentParams } from "@/components/shop/use-filter-params";
+import {
+  useFilterParams,
+  type CurrentParams,
+} from "@/components/shop/use-filter-params";
 import { SORT_OPTIONS } from "@/lib/config";
 
 /**
@@ -33,11 +36,13 @@ export function CategoryToolbar({
   total,
   skill,
   params,
+  showFilters = true,
 }: {
   countText: string;
   total: number;
   skill: SkillOption[];
   params: CurrentParams;
+  showFilters?: boolean;
 }) {
   const { get, setFilters } = useFilterParams(params);
   const [open, setOpen] = useState(false);
@@ -50,47 +55,59 @@ export function CategoryToolbar({
       </p>
 
       <div className="flex items-center gap-2">
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger
-            render={
-              <button
-                type="button"
-                className={plumButtonClass({ style: "secondary", size: "md", className: "lg:hidden" })}
-              />
-            }
-          >
-            <SlidersHorizontal aria-hidden />
-            Filters
-          </SheetTrigger>
+        {showFilters && (
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger
+              render={
+                <button
+                  type="button"
+                  className={plumButtonClass({
+                    style: "secondary",
+                    size: "md",
+                    className: "lg:hidden",
+                  })}
+                />
+              }
+            >
+              <SlidersHorizontal aria-hidden />
+              Filters
+            </SheetTrigger>
 
-          <SheetContent
-            side="bottom"
-            className="font-figtree max-h-[85vh] gap-0 rounded-t-[20px] bg-pl-page p-0 sm:max-w-none"
-          >
-            <SheetHeader className="border-b border-pl-line px-5 py-4">
-              <SheetTitle className="pl-display text-left text-2xl leading-8 tracking-[-0.02em]">
-                Filters
-              </SheetTitle>
-              <SheetDescription className="sr-only">
-                Narrow this category by skill level and price.
-              </SheetDescription>
-            </SheetHeader>
+            <SheetContent
+              side="bottom"
+              className="font-figtree max-h-[85vh] gap-0 rounded-t-[20px] bg-pl-page p-0 sm:max-w-none"
+            >
+              <SheetHeader className="border-b border-pl-line px-5 py-4">
+                <SheetTitle className="pl-display text-left text-2xl leading-8 tracking-[-0.02em]">
+                  Filters
+                </SheetTitle>
+                <SheetDescription className="sr-only">
+                  Narrow this category by skill level and price.
+                </SheetDescription>
+              </SheetHeader>
 
-            <div className="flex-1 overflow-y-auto px-5 py-4">
-              <CategoryFilters skill={skill} params={params} />
-            </div>
+              <div className="flex-1 overflow-y-auto px-5 py-4">
+                <CategoryFilters skill={skill} params={params} />
+              </div>
 
-            <SheetFooter className="border-t border-pl-line p-4">
-              <button
-                type="button"
-                className={plumButtonClass({ style: "primary", size: "md", className: "w-full" })}
-                onClick={() => setOpen(false)}
-              >
-                {total === 0 ? "Close" : `Show ${total} ${total === 1 ? "result" : "results"}`}
-              </button>
-            </SheetFooter>
-          </SheetContent>
-        </Sheet>
+              <SheetFooter className="border-t border-pl-line p-4">
+                <button
+                  type="button"
+                  className={plumButtonClass({
+                    style: "primary",
+                    size: "md",
+                    className: "w-full",
+                  })}
+                  onClick={() => setOpen(false)}
+                >
+                  {total === 0
+                    ? "Close"
+                    : `Show ${total} ${total === 1 ? "result" : "results"}`}
+                </button>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
+        )}
 
         <label htmlFor="category-sort" className="sr-only">
           Sort products

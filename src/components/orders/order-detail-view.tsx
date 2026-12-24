@@ -202,9 +202,12 @@ export function OrderDetailView({
           </time>
         </p>
 
-        <div className="mt-6">
-          <Timeline order={order} variant={variant} />
-        </div>
+        {/* A finished digital order has no journey left to show a customer. */}
+        {!(variant === "plum" && order.status === "COMPLETED") && (
+          <div className="mt-6">
+            <Timeline order={order} variant={variant} />
+          </div>
+        )}
 
         {/* The whole point of a completed digital order: a way to the files. */}
         {order.status === "COMPLETED" && (
@@ -247,8 +250,10 @@ export function OrderDetailView({
                 <Link href={`/products/${item.slug}`} className={s.itemName}>
                   {item.name}
                 </Link>
-                <p className={s.itemMeta}>Qty {item.quantity}</p>
-                <p className={s.sku}>{item.sku}</p>
+                {(variant === "default" || item.quantity > 1) && (
+                  <p className={s.itemMeta}>Qty {item.quantity}</p>
+                )}
+                {variant === "default" && <p className={s.sku}>{item.sku}</p>}
 
                 {/* Only for lines the server marked reviewable. A product that
                     was refunded, or an order that never completed, never

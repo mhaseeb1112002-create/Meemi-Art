@@ -27,7 +27,7 @@ export function TestModeBanner() {
   return (
     <div
       role="status"
-      className="flex items-center justify-center gap-2 bg-warning px-4 py-1.5 text-center text-xs font-semibold text-near-black"
+      className="flex items-center justify-center gap-2 bg-warning px-4 py-1.5 text-center text-xs font-semibold text-white"
     >
       <AlertTriangle className="size-3.5 shrink-0" aria-hidden />
       <span>

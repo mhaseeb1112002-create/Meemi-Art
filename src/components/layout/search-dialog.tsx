@@ -242,7 +242,7 @@ export function SearchDialog({
           className="pl-focus font-figtree flex h-11 w-full items-center gap-2 rounded-full bg-pl-sunken px-4 text-left text-sm leading-[22px] text-pl-muted transition-colors hover:bg-plum-100"
         >
           <Search className="size-5 shrink-0" aria-hidden />
-          <span className="truncate">Search patterns…</span>
+          <span className="truncate">Search patterns and templates…</span>
         </button>
       ) : variant === "plum-icon" ? (
         <button
@@ -307,7 +307,7 @@ export function SearchDialog({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={onKeyDown}
-              placeholder="Search patterns…"
+              placeholder="Search patterns and templates…"
               // 16px on the field itself: anything smaller and iOS zooms the
               // page on focus, which no amount of viewport meta prevents.
               className="h-14 min-w-0 flex-1 bg-transparent text-base text-pl-text outline-none placeholder:text-pl-muted"

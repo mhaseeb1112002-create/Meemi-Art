@@ -76,7 +76,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Cookies</strong> — our own cookies are a sign-in session cookie, a
-              basket cookie so your bag survives a refresh, and a cookie holding an applied
+              basket cookie so your cart survives a refresh, and a cookie holding an applied
               discount code. All three are strictly necessary for the shop to function.
               Google Analytics and Google AdSense may also set their own cookies or use
               similar identifiers, as described under &ldquo;Analytics and

@@ -1,8 +1,17 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Package, Download, Images, Heart, Settings, LogOut } from "lucide-react";
+import {
+  LayoutDashboard,
+  Package,
+  Download,
+  Images,
+  Heart,
+  Settings,
+  LogOut,
+} from "lucide-react";
 
 import { signOutAction } from "@/lib/actions/auth";
 import { cn } from "@/lib/utils";
@@ -11,10 +20,20 @@ const LINKS = [
   // `/account` must match exactly, otherwise it would light up on every child.
   { href: "/account", label: "Overview", Icon: LayoutDashboard, exact: true },
   { href: "/account/orders", label: "Orders", Icon: Package, exact: false },
-  { href: "/account/downloads", label: "Downloads", Icon: Download, exact: false },
+  {
+    href: "/account/downloads",
+    label: "Downloads",
+    Icon: Download,
+    exact: false,
+  },
   { href: "/account/projects", label: "Projects", Icon: Images, exact: false },
   { href: "/account/wishlist", label: "Wishlist", Icon: Heart, exact: false },
-  { href: "/account/settings", label: "Settings", Icon: Settings, exact: false },
+  {
+    href: "/account/settings",
+    label: "Settings",
+    Icon: Settings,
+    exact: false,
+  },
 ] as const;
 
 /**
@@ -23,10 +42,24 @@ const LINKS = [
  */
 export function AccountNav() {
   const pathname = usePathname();
+  const list = useRef<HTMLUListElement>(null);
+
+  // On a phone the strip scrolls sideways: bring the current tab into view
+  // rather than leaving it cut off at the edge.
+  useEffect(() => {
+    const strip = list.current;
+    const tab = strip?.querySelector<HTMLElement>("[aria-current=page]");
+    if (!strip || !tab) return;
+    strip.scrollLeft =
+      tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+  }, [pathname]);
 
   return (
     <nav aria-label="Account">
-      <ul className="no-scrollbar font-figtree flex gap-1 overflow-x-auto border-b border-pl-line pb-px lg:flex-col lg:overflow-visible lg:border-0 lg:pb-0">
+      <ul
+        ref={list}
+        className="no-scrollbar font-figtree relative flex gap-1 overflow-x-auto border-b border-pl-line pb-px lg:flex-col lg:overflow-visible lg:border-0 lg:pb-0"
+      >
         {LINKS.map(({ href, label, Icon, exact }) => {
           const active = exact
             ? pathname === href

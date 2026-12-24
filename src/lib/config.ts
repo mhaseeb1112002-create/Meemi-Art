@@ -122,7 +122,11 @@ export const entityIds = {
  */
 export const commerceConfig = {
   productsPerPage: 12,
-  maxQuantityPerItem: 10,
+  /**
+   * One. Every product is a file its buyer keeps and downloads again, so a
+   * second copy in the cart is a mistake being charged for.
+   */
+  maxQuantityPerItem: 1,
   recentlyViewedLimit: 8,
 } as const;
 

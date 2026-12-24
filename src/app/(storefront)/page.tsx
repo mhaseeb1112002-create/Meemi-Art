@@ -6,8 +6,10 @@ import { LatestPatterns } from "@/components/home/plum/latest-patterns";
 import { WhyBand } from "@/components/home/plum/why-band";
 import { WeddingBand } from "@/components/home/plum/wedding-band";
 import { HowItWorks } from "@/components/home/plum/how-it-works";
+import { MakerReviews } from "@/components/home/plum/maker-reviews";
 import { GuidesBand } from "@/components/home/plum/guides-band";
 import { getCategoriesWithListedCounts } from "@/lib/queries/categories";
+import { getLatestReviews } from "@/lib/queries/reviews";
 import { getNewArrivals, getNewestInCategory } from "@/lib/queries/products";
 import { isAssistantConfigured } from "@/lib/ai/client";
 
@@ -40,11 +42,12 @@ export default async function HomePage() {
   // The five category tiles are fixed by the design. CategoryTiles pairs each
   // with its category by slug and counts only products the category page will
   // actually list.
-  const [categories, latest, wedding, crochet] = await Promise.all([
+  const [categories, latest, wedding, crochet, reviews] = await Promise.all([
     getCategoriesWithListedCounts(),
     getNewArrivals(4),
     getNewestInCategory("wedding-templates"),
     getNewestInCategory("crochet-patterns"),
+    getLatestReviews(3),
   ]);
 
   // The hero's "what should Meemi make?" chips: the newest products, three at
@@ -63,6 +66,7 @@ export default async function HomePage() {
     <div data-fill className="font-figtree w-full bg-pl-page text-pl-text">
       <PlumHero
         products={heroProducts}
+        hasWedding={wedding.length > 0}
         askMeemi={isAssistantConfigured() || process.env.NODE_ENV === "development"}
       />
       <CategoryTiles
@@ -83,6 +87,7 @@ export default async function HomePage() {
       <WhyBand />
       <WeddingBand products={wedding} />
       <HowItWorks />
+      <MakerReviews reviews={reviews} />
       <GuidesBand />
     </div>
   );

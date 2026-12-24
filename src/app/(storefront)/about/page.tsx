@@ -136,7 +136,7 @@ export default function AboutPage() {
           </p>
           <h2 className={`${PROSE_HEADING} order-3`}>How we work</h2>
           <p className={`${PROSE} order-3`}>
-            We keep steps clear and designs cute. If you find a mistake, tell us and we’ll fix it
+            Every pattern is test-crocheted before it goes live. If you find a mistake, tell us and we’ll fix it
             for everyone. The update lands in your library for free.
           </p>
           <p className={`${PROSE} order-3`}>

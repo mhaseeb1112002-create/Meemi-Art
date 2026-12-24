@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ShoppingBag, ArrowLeft, Lock } from "lucide-react";
+import { ShoppingBag, ArrowLeft, Lock, ShieldCheck } from "lucide-react";
 
 import { CartLineItem } from "@/components/cart/cart-line-item";
 import { CouponForm } from "@/components/cart/coupon-form";
@@ -9,7 +9,7 @@ import { PlumButtonLink } from "@/components/ui/plum-button";
 import { getCartWithCoupon } from "@/lib/cart/cart-service";
 
 export const metadata: Metadata = {
-  title: "Your bag",
+  title: "Your cart",
   robots: { index: false, follow: true },
 };
 
@@ -20,13 +20,13 @@ export default async function CartPage() {
     // The empty bag is where an empty checkout lands (checkout redirects here),
     // so it takes the Plum Studio treatment.
     return (
-      <div data-fill className="font-figtree flex-1 bg-pl-page px-4 py-10 text-pl-text sm:px-8 lg:py-14">
+      <div data-fill data-quiet-footer className="font-figtree flex-1 bg-pl-page px-4 py-10 text-pl-text sm:px-8 lg:py-14">
         <div className="mx-auto w-full max-w-[1120px]">
-          <h1 className="pl-display pl-h1">Your bag</h1>
+          <h1 className="pl-display pl-h1">Your cart</h1>
           <EmptyState
             tone="plum"
             icon={ShoppingBag}
-            title="Your bag is empty"
+            title="Your cart is empty"
             description="You haven't added anything yet. Have a look at what's new, or pick up where you left off."
             action={
               <PlumButtonLink href="/shop" style="primary">
@@ -47,11 +47,11 @@ export default async function CartPage() {
   const hasUnavailable = cart.lines.some((line) => !line.isAvailable);
 
   return (
-    <div data-fill className="font-figtree w-full flex-1 bg-pl-page text-pl-text">
+    <div data-fill data-quiet-footer className="font-figtree w-full flex-1 bg-pl-page text-pl-text">
       <div className="mx-auto w-full max-w-[1120px] px-4 pt-8 pb-16 sm:px-8 lg:pt-12 lg:pb-20">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="pl-display pl-h1">Your bag</h1>
+            <h1 className="pl-display pl-h1">Your cart</h1>
             <p className="pl-lead mt-2">
               {cart.itemCount} {cart.itemCount === 1 ? "digital item" : "digital items"} · instant
               download after payment
@@ -73,9 +73,8 @@ export default async function CartPage() {
           <aside className="lg:sticky lg:top-28">
             <div className="rounded-[20px] border border-pl-line bg-pl-surface p-6 shadow-pl-sm">
               <h2 className="pl-h3">Order summary</h2>
-              <div className="my-5 border-b border-pl-line pb-5">
-                <CouponForm variant="plum" appliedCode={cart.coupon?.code ?? null} />
-              </div>
+              <div className="mt-4" />
+
 
               <OrderSummary variant="plum" totals={cart.totals} coupon={cart.coupon}>
                 {hasUnavailable && (
@@ -99,9 +98,13 @@ export default async function CartPage() {
                   Checkout
                 </PlumButtonLink>
 
-                <p className="text-center text-[13px] leading-[18px] font-medium text-pl-muted">
+                <p className="flex items-center justify-center gap-1.5 text-center text-[13px] leading-[18px] font-medium text-pl-muted">
+                  <ShieldCheck className="size-4 text-plum-500" aria-hidden />
                   Secure payment by Paddle
                 </p>
+                <div className="border-t border-pl-line pt-2">
+                  <CouponForm variant="plum" appliedCode={cart.coupon?.code ?? null} />
+                </div>
               </OrderSummary>
             </div>
           </aside>
