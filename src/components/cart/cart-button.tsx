@@ -64,8 +64,8 @@ export function CartButton({
       }
       aria-label={
         displayed > 0
-          ? `Open bag, ${displayed} ${displayed === 1 ? "item" : "items"}`
-          : "Open bag, empty"
+          ? `Open cart, ${displayed} ${displayed === 1 ? "item" : "items"}`
+          : "Open cart, empty"
       }
     >
       <motion.span animate={controls} className="inline-flex">

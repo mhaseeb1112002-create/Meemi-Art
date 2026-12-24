@@ -31,7 +31,7 @@ export function CartLineItem({ line }: { line: CartLineView }) {
       if (!result.ok) {
         toast.error(result.error);
       } else {
-        toast.success(`${line.name} removed from your bag`);
+        toast.success(`${line.name} removed from your cart`);
       }
       router.refresh();
     });
@@ -44,15 +44,15 @@ export function CartLineItem({ line }: { line: CartLineView }) {
     >
       <Link
         href={`/products/${line.slug}`}
-        className="relative size-24 shrink-0 overflow-hidden rounded-lg bg-surface-alt sm:size-28"
+        className="relative size-24 shrink-0 overflow-hidden rounded-[16px] bg-pl-tint-crochet sm:size-[120px]"
       >
         {line.imageUrl && (
           <Image
             src={line.imageUrl}
             alt={line.name}
             fill
-            sizes="112px"
-            className="object-contain"
+            sizes="120px"
+            className="object-cover"
           />
         )}
       </Link>
@@ -60,11 +60,14 @@ export function CartLineItem({ line }: { line: CartLineView }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs tracking-wide text-muted-foreground uppercase">
-              {line.brand}
+            <p className="text-[13px] leading-[18px] font-medium text-muted-foreground">
+              Digital download
             </p>
-            <h3 className="mt-0.5 font-medium text-foreground">
-              <Link href={`/products/${line.slug}`} className="hover:text-brand-600">
+            <h3 className="mt-0.5 text-[17px] leading-6 font-bold tracking-[-0.005em] text-foreground">
+              <Link
+                href={`/products/${line.slug}`}
+                className="hover:text-brand-600"
+              >
                 {line.name}
               </Link>
             </h3>
@@ -74,7 +77,7 @@ export function CartLineItem({ line }: { line: CartLineView }) {
             type="button"
             onClick={remove}
             disabled={pending}
-            aria-label={`Remove ${line.name} from bag`}
+            aria-label={`Remove ${line.name} from cart`}
             // 44px on touch — this deletes a line, so it is the one control
             // here worth making hard to hit by accident. Reverts to the drawn
             // density from sm up, where a cursor is doing the pointing.
@@ -92,16 +95,23 @@ export function CartLineItem({ line }: { line: CartLineView }) {
         )}
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
-          <QuantityStepper
-            value={line.quantity}
-            onChange={changeQuantity}
-            max={commerceConfig.maxQuantityPerItem}
-            disabled={pending || !line.isAvailable}
-            label={line.name}
-          />
+          {/* Only a cart from before the one-copy rule can hold more than one. */}
+          {line.quantity > commerceConfig.maxQuantityPerItem ? (
+            <QuantityStepper
+              value={line.quantity}
+              onChange={changeQuantity}
+              max={line.quantity}
+              disabled={pending || !line.isAvailable}
+              label={line.name}
+            />
+          ) : (
+            <span className="text-[13px] leading-[18px] font-medium text-pl-muted">
+              Yours to download again any time
+            </span>
+          )}
 
           <div className="text-right">
-            <p className="font-semibold text-foreground tabular-nums">
+            <p className="font-display text-xl font-extrabold tracking-[-0.015em] text-foreground tabular-nums">
               {formatMoney(line.lineTotalCents)}
             </p>
             {line.quantity > 1 && (

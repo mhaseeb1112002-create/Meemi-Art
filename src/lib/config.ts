@@ -27,9 +27,14 @@ export const siteConfig = {
    * digital file, so nothing here may suggest physical goods are shipped.
    */
   tagline: "Crochet Patterns & Digital Downloads",
+  /**
+   * The one brand message, for people rather than search engines. It stays the
+   * same whatever the shop sells; `tagline` above says what that is today.
+   */
+  brandLine: "Make something you’re proud of.",
   shortDescription: "Crochet patterns and digital downloads.",
   description:
-    "Meemi Art publishes crochet patterns and digital downloads. Every product is a digital file, ready to download the moment your payment clears.",
+    "Make something you’re proud of. Crochet patterns and Canva wedding website templates, ready to download the moment your payment clears.",
   /**
    * Absolute site origin. SERVER-ONLY.
    *
@@ -52,10 +57,9 @@ export const siteConfig = {
    * which is why every page below sets this explicitly instead of relying on
    * the root. Product and category pages override it with real photography.
    *
-   * The existing homepage hero asset, not a new one. 1200x1124, so the
-   * platforms trim top and bottom of the 1200x630 they crop to.
+   * 1200x630, the size the platforms crop to: the brand line and Meemi.
    */
-  ogImage: "/home/hero-collage.png",
+  ogImage: "/brand/share-card.png",
   /**
    * The Meemi Art mark — the compact "m" and yarn ball, reversed on plum — for
    * machine-readable identity (the Organization `logo` in structured data).
@@ -117,7 +121,11 @@ export const entityIds = {
  */
 export const commerceConfig = {
   productsPerPage: 12,
-  maxQuantityPerItem: 10,
+  /**
+   * One. Every product is a file its buyer keeps and downloads again, so a
+   * second copy in the cart is a mistake being charged for.
+   */
+  maxQuantityPerItem: 1,
   recentlyViewedLimit: 8,
 } as const;
 

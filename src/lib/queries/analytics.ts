@@ -132,8 +132,17 @@ export async function getBestSellers(limit = 5) {
     take: limit,
   });
 
+  // The current cover, for the dashboard's thumbnails.
+  const covers = await prisma.productImage.findMany({
+    where: { productId: { in: grouped.flatMap((row) => row.productId ?? []) } },
+    orderBy: { sortOrder: "desc" },
+    select: { productId: true, url: true },
+  });
+  const coverFor = new Map(covers.map((image) => [image.productId, image.url]));
+
   return grouped.map((row) => ({
     productId: row.productId,
+    imageUrl: row.productId ? (coverFor.get(row.productId) ?? null) : null,
     name: row.name,
     slug: row.slug,
     unitsSold: row._sum.quantity ?? 0,
@@ -198,6 +207,7 @@ export async function getRecentOrders(limit = 6) {
       placedAt: true,
       email: true,
       user: { select: { name: true } },
+      items: { select: { name: true, imageUrl: true }, take: 1 },
       _count: { select: { items: true } },
     },
   });

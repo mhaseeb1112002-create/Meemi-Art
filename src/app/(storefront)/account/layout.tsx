@@ -11,9 +11,9 @@ export default async function AccountLayout({ children }: LayoutProps<"/account"
 
   return (
     <PlumGround>
-      <PlumColumn className="py-8 lg:py-12">
+      <PlumColumn className="pt-8 pb-20 lg:pt-12 lg:pb-24">
       <header className="mb-8">
-        <h1 className="pl-display pl-h2">My account</h1>
+        <h1 className="pl-display pl-h1">My account</h1>
         <p className="mt-1 text-base leading-[26px] text-pl-muted">
           Signed in as <span className="font-bold text-pl-text">{user.email}</span>
         </p>

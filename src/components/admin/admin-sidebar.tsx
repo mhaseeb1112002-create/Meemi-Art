@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PanelLeftClose, PanelLeftOpen, Menu, X, ArrowUpRight } from "lucide-react";
@@ -79,7 +80,7 @@ function NavList({
           {collapsed ? (
             <div aria-hidden className="mx-auto mb-3 h-px w-6 bg-border first:hidden" />
           ) : (
-            <p className="admin-rubric px-3 pb-2.5">{group.label}</p>
+            <p className="admin-rubric px-3 pb-2">{group.label}</p>
           )}
 
           <ul className="flex flex-col gap-0.5">
@@ -96,45 +97,23 @@ function NavList({
                     // costs nothing and works before hydration.
                     title={collapsed ? item.label : undefined}
                     className={cn(
-                      "group/nav relative flex items-center rounded-md text-sm transition-colors duration-150",
-                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600",
+                      "group/nav relative flex items-center rounded-lg text-sm transition-colors duration-150",
+                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-300",
                       // 40px expanded is comfortable without the airiness of 44
                       // across eight groups; collapsed it is a square so the
                       // icon is optically centred in the rail.
                       collapsed ? "size-11 justify-center" : "h-10 gap-3 px-3",
                       active
-                        ? "font-semibold text-brand-700"
-                        : "font-medium text-muted-foreground hover:bg-[var(--admin-hover)] hover:text-foreground",
-                      // The active row is a lavender capsule that fades out to
-                      // the right, so it reads as light coming off the edge
-                      // indicator rather than as a filled block.
-                      active &&
-                        !collapsed &&
-                        "bg-gradient-to-r from-brand-100/90 via-brand-50/60 to-transparent",
-                      active && collapsed && "bg-brand-100/80",
+                        ? "bg-plum-500 font-bold text-white"
+                        : "font-semibold text-muted-foreground hover:bg-[var(--admin-hover)] hover:text-foreground",
                     )}
                   >
-                    {/* The indicator: a short violet bar on the rail edge with
-                        a soft bloom around it. This is the "energy" — it is the
-                        only lit thing in the sidebar at any moment. */}
-                    {active && !collapsed && (
-                      <span
-                        aria-hidden
-                        className="absolute inset-y-1.5 -left-3 w-[3px] rounded-r-full bg-brand-600 shadow-[0_0_10px_1px_rgb(123_95_191/0.55)]"
-                      />
-                    )}
-                    {active && collapsed && (
-                      <span
-                        aria-hidden
-                        className="absolute inset-y-2 -left-2.5 w-[3px] rounded-r-full bg-brand-600 shadow-[0_0_10px_1px_rgb(123_95_191/0.55)]"
-                      />
-                    )}
                     <item.Icon
                       className={cn(
                         "size-[1.05rem] shrink-0 transition-all duration-200",
                         active
-                          ? "text-brand-600"
-                          : "text-muted-foreground/70 group-hover/nav:translate-x-px group-hover/nav:text-brand-500",
+                          ? "text-white"
+                          : "text-muted-foreground group-hover/nav:text-white",
                       )}
                       aria-hidden
                     />
@@ -174,22 +153,24 @@ function Wordmark({ collapsed }: { collapsed: boolean }) {
     <Link
       href="/admin"
       className={cn(
-        "flex h-14 shrink-0 items-center gap-2 border-b border-border transition-colors duration-150 hover:bg-[var(--admin-hover)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600",
+        "flex h-16 shrink-0 items-center gap-2.5 transition-colors duration-150 hover:bg-[var(--admin-hover)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-plum-300",
         collapsed ? "justify-center px-0" : "px-4",
       )}
     >
-      <span className="font-wordmark text-lg whitespace-nowrap text-near-black">
-        {collapsed ? (
-          <span className="font-extrabold">M</span>
-        ) : (
-          <>
-            <span className="font-semibold tracking-[-0.5px]">Meemi</span>{" "}
-            <span className="font-extrabold">Art</span>
-          </>
-        )}
-      </span>
+      <Image
+        src={
+          collapsed
+            ? "/brand/plum/meemi-art-icon-reversed.svg"
+            : "/brand/plum/meemi-art-wordmark-reversed.svg"
+        }
+        alt="Meemi Art"
+        width={collapsed ? 32 : 126}
+        height={collapsed ? 32 : 24}
+        unoptimized
+        className={collapsed ? "size-8" : "h-6 w-auto"}
+      />
       {!collapsed && (
-        <span className="rounded-sm border border-brand-200/70 px-1.5 py-px text-[0.5625rem] font-semibold tracking-[0.12em] text-brand-600 uppercase">
+        <span className="rounded-full bg-plum-800 px-2 py-0.5 text-[0.8125rem] font-bold text-plum-200">
           Admin
         </span>
       )}
@@ -204,11 +185,11 @@ function StorefrontLink({ collapsed }: { collapsed: boolean }) {
         href="/"
         title={collapsed ? "View storefront" : undefined}
         className={cn(
-          "flex items-center rounded-md text-sm text-muted-foreground transition-colors duration-150 hover:bg-[var(--admin-hover)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600",
+          "flex items-center rounded-lg text-sm text-muted-foreground transition-colors duration-150 hover:bg-[var(--admin-hover)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-300",
           collapsed ? "size-11 justify-center" : "h-10 gap-3 px-3",
         )}
       >
-        <ArrowUpRight className="size-4 shrink-0 text-muted-foreground/80" aria-hidden />
+        <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         {collapsed ? (
           <span className="sr-only">View storefront</span>
         ) : (
@@ -245,7 +226,7 @@ export function AdminSidebar() {
     <aside
       data-collapsed={collapsed}
       className={cn(
-        "admin-rail fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-border transition-[width] duration-260 ease-[cubic-bezier(0.16,1,0.3,1)] lg:flex",
+        "admin-rail fixed inset-y-0 left-0 z-40 hidden flex-col transition-[width] duration-260 ease-[cubic-bezier(0.16,1,0.3,1)] lg:flex",
         collapsed ? "w-[68px]" : "w-64",
       )}
     >
@@ -261,7 +242,7 @@ export function AdminSidebar() {
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           title={collapsed ? "Expand sidebar" : undefined}
           className={cn(
-            "flex items-center rounded-md text-sm text-muted-foreground transition-colors duration-150 hover:bg-[var(--admin-hover)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600",
+            "flex items-center rounded-lg text-sm text-muted-foreground transition-colors duration-150 hover:bg-[var(--admin-hover)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-300",
             collapsed ? "size-11 justify-center" : "h-10 w-full gap-3 px-3",
           )}
         >
@@ -269,7 +250,7 @@ export function AdminSidebar() {
             <PanelLeftOpen className="size-4 shrink-0" aria-hidden />
           ) : (
             <>
-              <PanelLeftClose className="size-4 shrink-0 text-muted-foreground/80" aria-hidden />
+              <PanelLeftClose className="size-4 shrink-0 text-muted-foreground" aria-hidden />
               Collapse
             </>
           )}
@@ -319,7 +300,7 @@ export function AdminMobileNav() {
         onClick={() => setOpen(true)}
         aria-label="Open admin menu"
         aria-expanded={open}
-        className="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-[var(--admin-hover)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 lg:hidden"
+        className="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-[var(--admin-hover)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-300 lg:hidden"
       >
         <Menu className="size-5" aria-hidden />
       </button>
@@ -337,7 +318,7 @@ export function AdminMobileNav() {
             role="dialog"
             aria-modal="true"
             aria-label="Admin navigation"
-            className="admin-safe-top admin-safe-bottom absolute inset-y-0 left-0 flex w-[min(17rem,86vw)] flex-col border-r border-border bg-background shadow-xl"
+            className="admin-rail admin-safe-top admin-safe-bottom absolute inset-y-0 left-0 flex w-[min(17rem,86vw)] flex-col shadow-xl"
           >
             <div className="flex items-center justify-between border-b border-border pr-2">
               <Wordmark collapsed={false} />
@@ -345,7 +326,7 @@ export function AdminMobileNav() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close admin menu"
-                className="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-[var(--admin-hover)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                className="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-[var(--admin-hover)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-300"
               >
                 <X className="size-5" aria-hidden />
               </button>

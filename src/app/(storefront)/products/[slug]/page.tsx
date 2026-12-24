@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/brand/breadcrumbs";
 import { PdpGallery } from "@/components/product/pdp/pdp-gallery";
-import { PdpInfo } from "@/components/product/pdp/pdp-info";
+import { PdpDetails, PdpHead } from "@/components/product/pdp/pdp-info";
 import { PdpBuyBlock } from "@/components/product/pdp/pdp-buy-block";
 import { PdpProductRail } from "@/components/product/pdp/pdp-product-rail";
 import { PdpReviews } from "@/components/product/pdp/pdp-reviews";
@@ -99,6 +99,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   // The name a visitor and a search engine should see: the product's own name,
   // without a brand suffix the title template would otherwise double.
   const displayName = stripBrandSuffix(product.name);
+  const meemiFacts = meemiFactsFor(product);
 
   const [related, popular] = await Promise.all([
     getRelatedProducts(product.id, product.categoryId, 5),
@@ -195,13 +196,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         1280 frame, 32px gutters, a 600px gallery and a 56px gap, the info
         column taking the rest. Below lg it stacks.
 
-        Three blocks, two placements. On a phone this is one column and the
-        source order rules: gallery, purchase, then everything to read. From
-        `lg` the gallery spans both rows of column one while the detail column
-        stacks reading above buying, which puts the CTA where the eye lands
-        after the tabs. One `PdpBuyBlock` serves both, moved by grid placement
-        rather than rendered twice, so its add-to-cart state is never
-        duplicated and a screen reader meets one "Add to cart" button.
+        One order at every width: picture, name and price, buy, then the
+        details. Beside each other from `lg`, where the gallery sticks while the
+        details scroll.
 
         `[&>*]:min-w-0` because a grid item's automatic minimum is its
         min-content width, and the gallery's fixed-size thumbnails would
@@ -218,10 +215,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           ]}
         />
 
-        <div className="mt-6 grid items-start gap-8 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-14 lg:gap-y-8 wide:grid-cols-[600px_minmax(0,1fr)]">
+        <div className="mt-4 grid items-start gap-7 [&>*]:min-w-0 lg:mt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-x-14">
           {/* Above the fold, so it animates on mount rather than paying for a
               viewport observer that would fire immediately. */}
-          <Reveal variant="in" onMount className="lg:col-start-1 lg:row-start-1 lg:row-span-2">
+          <Reveal variant="in" onMount className="lg:sticky lg:top-24">
             <PdpGallery
               images={product.images}
               // Gallery-only. The video never feeds the JSON-LD `image`, the
@@ -234,34 +231,38 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             />
           </Reveal>
 
-          {/* Second on mobile, last in the detail column on desktop.
-              `data-meemi-avoid`: the Meemi guide hides rather than cover it. */}
-          <div className="lg:col-start-2 lg:row-start-2" data-meemi-avoid>
-            <PdpBuyBlock
-              productId={product.id}
-              productName={displayName}
-              isAvailable={product.isAvailable}
-              isWishlisted={product.isWishlisted}
-              demoUrl={product.demoUrl}
-            />
-          </div>
-
-          <Reveal variant="in" onMount className="lg:col-start-2 lg:row-start-1">
-            <PdpInfo
+          <div className="flex flex-col gap-6 lg:gap-7">
+            <PdpHead
               brand={product.brand}
               name={displayName}
               categoryName={product.category.name}
-              description={product.description}
               priceCents={product.priceCents}
               compareAtCents={product.compareAtCents}
               ratingAvg={product.ratingAvg}
               reviewCount={product.reviewCount}
-              productName={displayName}
               soldCount={soldCount}
               asset={product.asset}
+            />
+
+            {/* `data-meemi-avoid`: the Meemi guide hides rather than cover it. */}
+            <div data-meemi-avoid>
+              <PdpBuyBlock
+                productId={product.id}
+                productName={displayName}
+                priceCents={product.priceCents}
+                isAvailable={product.isAvailable}
+                asset={product.asset}
+                demoUrl={product.demoUrl}
+              />
+            </div>
+
+            <PdpDetails
+              description={product.description}
+              asset={product.asset}
+              isWedding={product.category.slug === "wedding-templates"}
               difficulty={product.difficulty}
             />
-          </Reveal>
+          </div>
         </div>
 
         <div className="mt-20 flex flex-col gap-20">
@@ -273,10 +274,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           />
 
           <PdpProductRail
-            title="Related Product"
+            title="You may also like"
             href={`/c/${product.category.slug}`}
             products={related}
-            soldCounts={soldCounts}
           />
 
           <PdpReviews
@@ -298,7 +298,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             title="Popular this week"
             href="/shop?sort=rating"
             products={popular}
-            soldCounts={soldCounts}
           />
         </div>
       </div>
@@ -311,10 +310,15 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           its enabled difficulty assessment, never in the browser. "Ask Meemi"
           is offered only where Ask Meemi itself is mounted — the same
           condition the storefront layout uses. */}
-      <MeemiGuideLoader
-        facts={meemiFactsFor(product)}
-        assistantAvailable={isAssistantConfigured() || process.env.NODE_ENV === "development"}
-      />
+      {/* Only for products with an enabled difficulty assessment, i.e. crochet
+          patterns. Its greeting offers "a quick guide to this pattern", which
+          would be wrong on a wedding template or any other non-crochet product. */}
+      {meemiFacts.difficulty && (
+        <MeemiGuideLoader
+          facts={meemiFacts}
+          assistantAvailable={isAssistantConfigured() || process.env.NODE_ENV === "development"}
+        />
+      )}
 
       {/* Counts the view once the page is really seen. Renders nothing, sets no
           cookie; see `lib/analytics/product-views.ts`. */}

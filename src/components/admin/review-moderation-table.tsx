@@ -241,7 +241,7 @@ export function ReviewModerationTable({ reviews }: { reviews: ModerationRow[] })
                     ) : (
                       <span className="text-muted-foreground">Deleted account</span>
                     )}
-                    <span className="block truncate text-xs text-muted-foreground">
+                    <span className="block truncate text-[0.8125rem] text-muted-foreground">
                       {review.user?.email}
                     </span>
                   </td>
@@ -254,7 +254,7 @@ export function ReviewModerationTable({ reviews }: { reviews: ModerationRow[] })
                     <span className="block font-medium text-foreground">
                       {review.title}
                     </span>
-                    <span className="line-clamp-2 text-xs text-muted-foreground">
+                    <span className="line-clamp-2 text-[0.8125rem] text-muted-foreground">
                       {review.body}
                     </span>
                   </td>
@@ -264,7 +264,7 @@ export function ReviewModerationTable({ reviews }: { reviews: ModerationRow[] })
                       {review.status.toLowerCase()}
                     </StatusBadge>
                     {review.featured && (
-                      <span className="mt-1 flex items-center gap-1 text-xs text-brand-700">
+                      <span className="mt-1 flex items-center gap-1 text-[0.8125rem] text-brand-700">
                         <Star className="size-3 fill-current" aria-hidden />
                         Featured
                       </span>

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Lock } from "lucide-react";
 
+import { CheckoutSteps } from "@/components/checkout/checkout-steps";
 import { CheckoutForm } from "@/components/checkout/checkout-form";
 import { getCartWithCoupon } from "@/lib/cart/cart-service";
 import { requireUser } from "@/lib/auth-guards";
@@ -43,7 +44,7 @@ export default async function CheckoutPage() {
   const provider = getPaymentProvider();
 
   return (
-    <div data-fill className="font-figtree flex min-h-full flex-col bg-pl-page text-pl-text">
+    <div data-fill data-quiet-footer className="font-figtree flex min-h-full flex-col bg-pl-page text-pl-text">
       {/* Context bar. The header above says "Meemi Art"; this says "you are
           paying now, and here is the way back". */}
       <div className="border-b border-pl-line bg-pl-surface">
@@ -53,7 +54,7 @@ export default async function CheckoutPage() {
             className="pl-focus inline-flex h-11 items-center gap-2 rounded-full pr-3 text-[15px] leading-[18px] font-bold text-pl-text transition-colors hover:text-plum-500"
           >
             <ArrowLeft className="size-5" aria-hidden />
-            Back to bag
+            Back to cart
           </Link>
 
           <p className="inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-bold text-pl-muted">
@@ -69,12 +70,8 @@ export default async function CheckoutPage() {
       <div className="flex flex-1 flex-col">
         <div className="mx-auto w-full max-w-[1120px] px-4 pt-8 pb-16 sm:px-8 lg:pt-12 lg:pb-20">
           <header className="mb-8 lg:mb-10">
-            <h1 className="pl-display text-[40px] leading-[44px] tracking-[-0.03em] sm:text-[52px] sm:leading-[56px]">
-              Checkout
-            </h1>
-            <p className="mt-3 max-w-[560px] text-base leading-[26px] text-pl-muted sm:text-lg sm:leading-7">
-              Digital purchase — your files are ready the moment payment clears.
-            </p>
+            <h1 className="pl-display pl-h1">Checkout</h1>
+            <CheckoutSteps current={2} />
           </header>
 
           <CheckoutForm

@@ -155,6 +155,33 @@
     letter-spacing: -0.005em;
   }
 
+  /* The crocheted edge (see ScallopTrim). One 44px scallop with an eyelet,
+     repeated a whole number of times across the page. */
+  .pl-scallop {
+    position: absolute;
+    inset-inline: 0;
+    height: 23px;
+    pointer-events: none;
+    mask-image: radial-gradient(circle at 50% 0, #000 6px, #0000 6.5px 0),
+      radial-gradient(circle at 50% 0, #0000 11px, #000 11.5px 21.5px, #0000 22px);
+    mask-size: 44px 23px;
+    mask-repeat: round no-repeat;
+  }
+  .pl-scallop-bottom {
+    top: calc(100% - 1px);
+  }
+  .pl-scallop-top {
+    bottom: calc(100% - 1px);
+    transform: scaleY(-1);
+  }
+  /* A photograph cut to a crocheted coaster. */
+  .pl-coaster {
+    mask: url("/home/plum/scallop-mask.svg") center / 100% 100% no-repeat;
+  }
+  .pl-stitches {
+    background-image: url("/home/plum/stitches.svg");
+  }
+
   /* Focus ring: 3px violet, 2px offset (Button spec, 5:98). The design's
      interactive states are violet, not the blue the earlier design used. */
   .pl-focus:focus-visible {
@@ -252,5 +279,23 @@
   .pl-thread,
   .pl-ball-spin {
     animation: none !important;
+  }
+}
+
+/* Pages where a task is being finished (cart, checkout, an order) ask for a
+   quieter footer: the large brand line would compete with the task. */
+body:has([data-quiet-footer]) .pl-footer-line {
+  display: none;
+}
+
+/* While the product page's buy bar is on screen, the floating helpers sit above
+   it instead of on top of the button. */
+@media (max-width: 1023px) {
+  /* On a product page it waits until the buy buttons have been passed. */
+  body:not([data-buy-bar]):has([data-meemi-avoid]) .pl-float {
+    display: none;
+  }
+  body[data-buy-bar] .pl-float {
+    bottom: calc(6rem + env(safe-area-inset-bottom));
   }
 }

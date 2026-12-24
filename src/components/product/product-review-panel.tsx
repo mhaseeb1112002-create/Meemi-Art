@@ -51,7 +51,7 @@ export function ProductReviewPanel({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="label-caps inline-flex h-11 shrink-0 items-center gap-2 rounded-xs bg-brand-700 px-5 text-white transition-colors hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-600"
+            className="text-[0.8125rem] font-bold inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-brand-700 px-5 text-white transition-colors hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-600"
           >
             <PencilLine className="size-4" aria-hidden />
             {hasReview ? "Edit Review" : "Write a Review"}

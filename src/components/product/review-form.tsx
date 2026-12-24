@@ -183,7 +183,7 @@ export function ReviewForm({
           maxLength={MAX_BODY}
           rows={5}
           onChange={(event) => setBody(event.target.value)}
-          placeholder="How did you find the pattern? Anything another maker should know?"
+          placeholder="What did you like? Anything another buyer should know?"
           aria-invalid={Boolean(fieldErrors.body)}
           aria-describedby={`${groupId}-body-count`}
           className="w-full min-w-0 rounded-lg border border-input bg-transparent px-3 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive md:text-sm"

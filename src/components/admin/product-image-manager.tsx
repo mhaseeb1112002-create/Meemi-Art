@@ -295,7 +295,7 @@ export function ProductImageManager({
           <p className="text-sm font-medium text-foreground">
             Drag photos here, or choose files
           </p>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-[0.8125rem] text-muted-foreground">
             JPEG, PNG, WebP or AVIF · up to {MAX_MB}MB each · {images.length}/{MAX_IMAGES}{" "}
             used
           </p>
@@ -354,7 +354,7 @@ export function ProductImageManager({
 
                 {slot.error ? (
                   <>
-                    <span className="text-xs text-destructive">{slot.error}</span>
+                    <span className="text-[0.8125rem] text-destructive">{slot.error}</span>
                     <button
                       type="button"
                       onClick={() => setSlots((c) => c.filter((s) => s.id !== slot.id))}
@@ -365,7 +365,7 @@ export function ProductImageManager({
                     </button>
                   </>
                 ) : slot.done ? (
-                  <span className="text-xs font-medium text-success">Uploaded</span>
+                  <span className="text-[0.8125rem] font-medium text-success">Uploaded</span>
                 ) : (
                   <span className="flex items-center gap-2">
                     <span className="h-1 w-24 overflow-hidden bg-surface-deep">
@@ -374,7 +374,7 @@ export function ProductImageManager({
                         style={{ width: `${slot.progress}%` }}
                       />
                     </span>
-                    <span className="w-9 text-right text-xs text-muted-foreground tabular-nums">
+                    <span className="w-9 text-right text-[0.8125rem] text-muted-foreground tabular-nums">
                       {slot.progress}%
                     </span>
                   </span>
@@ -432,7 +432,7 @@ export function ProductImageManager({
                   unoptimized
                 />
                 {index === 0 && (
-                  <span className="label-caps absolute inset-x-0 bottom-0 bg-brand-700 py-0.5 text-center text-[0.5625rem] text-white">
+                  <span className="text-[0.8125rem] font-bold absolute inset-x-0 bottom-0 bg-brand-700 py-0.5 text-center text-white">
                     Primary
                   </span>
                 )}
@@ -440,7 +440,7 @@ export function ProductImageManager({
 
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <div className="space-y-1">
-                  <Label htmlFor={`alt-${index}`} className="text-xs">
+                  <Label htmlFor={`alt-${index}`} className="text-[0.8125rem]">
                     Alt text
                   </Label>
                   <Input

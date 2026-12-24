@@ -136,7 +136,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
             </span>
           </p>
           {health.provider.from ? (
-            <dl className="mt-3 space-y-1.5 text-xs">
+            <dl className="mt-3 space-y-1.5 text-[0.8125rem]">
               <div className="flex flex-wrap items-baseline gap-x-2">
                 <dt className="text-muted-foreground">Sending as</dt>
                 {/* Identity only — the API key is never read into the UI. */}
@@ -154,7 +154,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
               )}
             </dl>
           ) : (
-            <p className="mt-3 text-xs text-muted-foreground">
+            <p className="mt-3 text-[0.8125rem] text-muted-foreground">
               No sending identity set.
             </p>
           )}
@@ -184,7 +184,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
                   {health.sinceLastFailure.failed} failed
                 </span>
               </p>
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-3 text-[0.8125rem] leading-relaxed text-muted-foreground">
                 Counted from the most recent failure on{" "}
                 <time dateTime={health.sinceLastFailure.since.toISOString()}>
                   {health.sinceLastFailure.since.toLocaleDateString("en-US", {
@@ -199,7 +199,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
               <p className="mt-2.5 text-lg font-semibold text-success tabular-nums">
                 {health.counts.SENT}
               </p>
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-3 text-[0.8125rem] leading-relaxed text-muted-foreground">
                 No failed records. Every attempt on record was accepted by
                 the provider.
               </p>
@@ -231,7 +231,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
               </>
             )}
           </p>
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-3 text-[0.8125rem] leading-relaxed text-muted-foreground">
             Every attempt ever made is kept, including failures. Records are
             never edited{health.failureRate !== null && <> · {health.failureRate}% of all attempts failed</>}.
           </p>
@@ -275,7 +275,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
                 domain-verification check, so it cannot assert that the
                 domain is verified now — only quote what each record says
                 and give the reader the date boundary to judge by. */}
-            <p className="border-t border-border px-5 py-3.5 text-xs leading-relaxed text-muted-foreground">
+            <p className="border-t border-border px-5 py-3.5 text-[0.8125rem] leading-relaxed text-muted-foreground">
               Failures are retained for operational accuracy and are never
               edited. Each entry records the provider&rsquo;s reason at the time of
               the attempt, which may no longer apply — a configuration or
@@ -311,7 +311,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
                 {health.templates.map((row) => (
                   <tr key={row.template}>
                     <td data-label="Type">
-                      <code className="rounded-sm border border-border bg-[var(--admin-raised)] px-1.5 py-0.5 font-mono text-[0.6875rem] text-muted-foreground">
+                      <code className="rounded-md border border-border bg-[var(--admin-raised)] px-1.5 py-0.5 font-mono text-[0.8125rem] text-muted-foreground">
                         {row.template}
                       </code>
                     </td>
@@ -346,9 +346,9 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
               No email provider is configured.
             </strong>{" "}
             Nothing is being delivered — sends are recorded as skipped. Set{" "}
-            <code className="rounded-sm border border-border bg-[var(--admin-raised)] px-1 py-0.5 font-mono text-[0.6875rem]">RESEND_API_KEY</code>{" "}
+            <code className="rounded-md border border-border bg-[var(--admin-raised)] px-1 py-0.5 font-mono text-[0.8125rem]">RESEND_API_KEY</code>{" "}
             and{" "}
-            <code className="rounded-sm border border-border bg-[var(--admin-raised)] px-1 py-0.5 font-mono text-[0.6875rem]">EMAIL_FROM</code>{" "}
+            <code className="rounded-md border border-border bg-[var(--admin-raised)] px-1 py-0.5 font-mono text-[0.8125rem]">EMAIL_FROM</code>{" "}
             before relying on order confirmations.
             {health.provider.from && (
               <>
@@ -392,7 +392,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
           )}
         >
           All
-          <span className="text-xs tabular-nums opacity-75">{allTotal}</span>
+          <span className="text-[0.8125rem] tabular-nums opacity-75">{allTotal}</span>
         </Link>
 
         {EMAIL_STATUSES.map((value) => (
@@ -407,7 +407,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
             )}
           >
             {value.toLowerCase()}
-            <span className="text-xs tabular-nums opacity-75">{counts.get(value) ?? 0}</span>
+            <span className="text-[0.8125rem] tabular-nums opacity-75">{counts.get(value) ?? 0}</span>
           </Link>
         ))}
       </nav>
@@ -491,7 +491,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
                           // Wrapped, not truncated — a clipped provider error
                           // is useless for debugging. Redacted on the way out,
                           // exactly as the causes list above does.
-                          <span className="mt-1 block text-xs leading-relaxed break-words text-destructive/90">
+                          <span className="mt-1 block text-[0.8125rem] leading-relaxed break-words text-destructive/90">
                             {redactError(email.error)}
                           </span>
                         )}
@@ -535,7 +535,7 @@ export default async function AdminEmailsPage({ searchParams }: PageProps<"/admi
             {/* Said once here rather than as a disabled button on every
                 accepted row. The reason is real and worth stating: the row
                 is the send path's idempotency guard. */}
-            <p className="border-t border-border px-5 py-3.5 text-xs leading-relaxed text-muted-foreground">
+            <p className="border-t border-border px-5 py-3.5 text-[0.8125rem] leading-relaxed text-muted-foreground">
               Failed and skipped records can be deleted from this history.
               Accepted emails are kept — each one is what stops the same
               message being sent to a customer a second time. Deleting a

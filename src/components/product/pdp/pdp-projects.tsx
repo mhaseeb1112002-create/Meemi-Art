@@ -37,7 +37,7 @@ export async function PdpProjects({ productId, productName }: { productId: strin
         >
           Made by our makers
         </h2>
-        <p className="font-clash mt-2 text-sm text-pdp-subtle">Finished pieces from customers who made this pattern.</p>
+        <p className="font-clash mt-2 text-sm text-pdp-subtle">Finished pieces from customers who bought this.</p>
       </div>
 
       <ul className="mt-8 grid grid-cols-2 gap-x-[22px] gap-y-8 sm:grid-cols-3 lg:grid-cols-4">

@@ -397,7 +397,7 @@ export function ProductForm({
             }}
           />
           {errors.videoUrl?.message && (
-            <p role="alert" className="mt-2 text-xs text-destructive">
+            <p role="alert" className="mt-2 text-[0.8125rem] text-destructive">
               {errors.videoUrl.message}
             </p>
           )}

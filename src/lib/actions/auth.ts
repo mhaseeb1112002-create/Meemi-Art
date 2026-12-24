@@ -82,7 +82,7 @@ export async function loginAction(
   if (!parsed.success) {
     return {
       ok: false,
-      error: "Check the details below.",
+      error: "Something is missing. Please check the fields below.",
       fieldErrors: flattenIssues(parsed.error.issues),
       values: { email: textField(formData, "email") },
     };
@@ -121,7 +121,7 @@ export async function loginAction(
       // Deliberately generic: never confirm whether the email exists.
       return {
         ok: false,
-        error: "That email or password isn't right.",
+        error: "That email or password doesn't match. Try again, or reset your password.",
         values: { email: parsed.data.email },
       };
     }
@@ -162,7 +162,7 @@ export async function registerAction(
   if (!parsed.success) {
     return {
       ok: false,
-      error: "Check the details below.",
+      error: "Something is missing. Please check the fields below.",
       fieldErrors: flattenIssues(parsed.error.issues),
       values: {
         name: textField(formData, "name"),
@@ -181,8 +181,8 @@ export async function registerAction(
   if (existing) {
     return {
       ok: false,
-      error: "An account with that email already exists.",
-      fieldErrors: { email: "An account with that email already exists." },
+      error: "You already have an account with this email. Log in instead.",
+      fieldErrors: { email: "You already have an account with this email. Log in instead." },
       values: { name, email },
     };
   }
@@ -213,7 +213,7 @@ export async function registerAction(
     await signIn("credentials", { email, password, redirect: false });
   } catch (error) {
     if (error instanceof AuthError) {
-      return { ok: false, error: "Account created — please sign in." };
+      return { ok: false, error: "Your account is ready. Please log in." };
     }
     throw error;
   }
@@ -327,7 +327,7 @@ export async function resetPasswordAction(
   if (!parsed.success) {
     return {
       ok: false,
-      error: "Check the details below.",
+      error: "Something is missing. Please check the fields below.",
       fieldErrors: flattenIssues(parsed.error.issues),
     };
   }
@@ -346,7 +346,7 @@ export async function resetPasswordAction(
   if (!record || record.usedAt || record.expires < new Date()) {
     return {
       ok: false,
-      error: "That reset link is invalid or has expired. Request a new one.",
+      error: "This link doesn't work any more. Ask for a new one.",
     };
   }
 
@@ -397,7 +397,7 @@ export async function changePasswordAction(
   if (!parsed.success) {
     return {
       ok: false,
-      error: "Check the details below.",
+      error: "Something is missing. Please check the fields below.",
       fieldErrors: flattenIssues(parsed.error.issues),
     };
   }
@@ -442,7 +442,7 @@ export async function updateProfileAction(
   if (!parsed.success) {
     return {
       ok: false,
-      error: "Check the details below.",
+      error: "Something is missing. Please check the fields below.",
       fieldErrors: flattenIssues(parsed.error.issues),
       values: {
         name: textField(formData, "name"),

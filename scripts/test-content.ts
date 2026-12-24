@@ -1009,9 +1009,16 @@ async function main() {
       "the homepage does not import the learning content or its queries",
       !/lib\/content|queries\/(articles|tutorials|content-links)|components\/content/.test(homeSources),
     );
+    // The guides band links straight to these four guides. Any other deep link
+    // into the learning section is still refused.
+    const homepageGuides = ["beginner-guide", "abbreviations", "hook-sizes", "yarn-weights"];
+    const otherSources = homepageGuides.reduce(
+      (sources, slug) => sources.replaceAll(`"/resources/${slug}"`, '""'),
+      homeSources,
+    );
     check(
-      "the homepage links to the learning index and nothing deeper",
-      /href="\/learn"/.test(homeSources) && !/\/blog|\/tutorials|\/resources/.test(homeSources),
+      "the homepage links to the learning index and only its four guides",
+      /href="\/learn"/.test(homeSources) && !/\/blog|\/tutorials|\/resources/.test(otherSources),
     );
   } finally {
     if (createdTutorials.length > 0) await prisma.tutorial.deleteMany({ where: { id: { in: createdTutorials } } });

@@ -48,7 +48,7 @@ export function WishlistCard({ product }: { product: ProductCardData }) {
     >
       <Link
         href={`/products/${product.slug}`}
-        className="relative size-24 shrink-0 overflow-hidden rounded-lg bg-surface-alt"
+        className="relative size-24 shrink-0 overflow-hidden rounded-[16px] bg-pl-tint-crochet"
       >
         {product.imageUrl && (
           <Image
@@ -56,16 +56,13 @@ export function WishlistCard({ product }: { product: ProductCardData }) {
             alt={product.imageAlt}
             fill
             sizes="96px"
-            className="object-contain"
+            className="object-cover"
           />
         )}
       </Link>
 
-      <div className="min-w-0 flex-1">
-        <p className="text-xs tracking-wide text-muted-foreground uppercase">
-          {product.brand}
-        </p>
-        <h3 className="mt-0.5 font-medium text-foreground">
+      <div className="min-w-0 flex-1 max-sm:basis-[calc(100%-8rem)]">
+        <h3 className="text-[17px] leading-6 font-bold tracking-[-0.005em] text-foreground">
           <Link href={`/products/${product.slug}`} className="hover:text-brand-600">
             {product.name}
           </Link>
@@ -88,12 +85,12 @@ export function WishlistCard({ product }: { product: ProductCardData }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 max-sm:w-full max-sm:justify-between">
         <AddToCartButton
           productId={product.id}
           disabled={!product.isAvailable}
           unavailableLabel="Unavailable"
-          label="Move to bag"
+          label="Move to cart"
           size="pill"
           openDrawerOnSuccess
         />

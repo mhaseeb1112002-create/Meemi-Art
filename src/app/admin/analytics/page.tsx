@@ -87,7 +87,7 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps<"/a
         action={<AnalyticsRangePicker basePath="/admin/analytics" range={range} invalid={invalid} />}
       />
 
-      <div className="admin-kpi-row grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="admin-kpi-row grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
         <StatCard
           label="Revenue"
           value={formatMoney(current.revenueCents)}
@@ -263,7 +263,7 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps<"/a
                             style={{ width: `${share}%` }}
                           />
                         </div>
-                        <span className="text-xs text-muted-foreground tabular-nums">
+                        <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
                           {share.toFixed(0)}%
                         </span>
                       </div>

@@ -196,7 +196,7 @@ export function TutorialEditor({
 
   const field = (key: string) =>
     errors[key] ? (
-      <p role="alert" className="mt-1 flex items-center gap-1.5 text-xs text-destructive">
+      <p role="alert" className="mt-1 flex items-center gap-1.5 text-[0.8125rem] text-destructive">
         <AlertCircle className="size-3.5 shrink-0" aria-hidden />
         {errors[key]}
       </p>
@@ -233,7 +233,7 @@ export function TutorialEditor({
         <div>
           <Label htmlFor="slug">Slug</Label>
           <Input id="slug" value={values.slug} onChange={(event) => set("slug", event.target.value)} required />
-          <p className="text-body mt-1 text-xs">/tutorials/{values.slug || "…"}</p>
+          <p className="text-body mt-1 text-[0.8125rem]">/tutorials/{values.slug || "…"}</p>
           {field("slug")}
         </div>
 
@@ -246,7 +246,7 @@ export function TutorialEditor({
             rows={3}
             required
           />
-          <p className="text-body mt-1 text-xs tabular-nums">
+          <p className="text-body mt-1 text-[0.8125rem] tabular-nums">
             {values.excerpt.length}/320 — used on the card, in search results and as the meta description.
           </p>
           {field("excerpt")}
@@ -257,7 +257,7 @@ export function TutorialEditor({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <h2 className="admin-rubric">Content</h2>
           <div className="flex items-center gap-3">
-            <span className="text-body text-xs tabular-nums">
+            <span className="text-body text-[0.8125rem] tabular-nums">
               {words} words · {stepCount} {stepCount === 1 ? "step" : "steps"}
             </span>
             <Button type="button" variant="ghost" size="sm" onClick={() => setShowHelp((open) => !open)}>
@@ -269,7 +269,7 @@ export function TutorialEditor({
 
         {showHelp && (
           <div className="mb-4 overflow-hidden rounded-md border border-border">
-            <table className="w-full text-xs">
+            <table className="w-full text-[0.8125rem]">
               <caption className="sr-only">Authoring syntax</caption>
               <tbody className="divide-y divide-border">
                 {AUTHORING_HELP.map((entry) => (
@@ -286,7 +286,7 @@ export function TutorialEditor({
         <div className="space-y-5">
           <div>
             <Label htmlFor="intro">Introduction</Label>
-            <p className="text-body mt-1 text-xs">
+            <p className="text-body mt-1 text-[0.8125rem]">
               What the reader will be able to do by the end, and when the skill is worth using.
             </p>
             <Textarea
@@ -302,7 +302,7 @@ export function TutorialEditor({
 
           <div>
             <Label htmlFor="steps">Steps</Label>
-            <p className="text-body mt-1 text-xs">
+            <p className="text-body mt-1 text-[0.8125rem]">
               Start each step with <span className="font-mono">## </span>and its title. Everything under it belongs to
               that step.
             </p>
@@ -319,7 +319,7 @@ export function TutorialEditor({
 
           <div>
             <Label htmlFor="outro">After the steps</Label>
-            <p className="text-body mt-1 text-xs">
+            <p className="text-body mt-1 text-[0.8125rem]">
               Optional. Common mistakes, troubleshooting, what to try next.
             </p>
             <Textarea
@@ -345,7 +345,7 @@ export function TutorialEditor({
             onChange={(event) => set("materials", event.target.value)}
             rows={5}
           />
-          <p className="text-body mt-1 text-xs">One per line. Leave empty if nothing specific is needed.</p>
+          <p className="text-body mt-1 text-[0.8125rem]">One per line. Leave empty if nothing specific is needed.</p>
           {field("materials")}
         </div>
 
@@ -385,7 +385,7 @@ export function TutorialEditor({
               value={values.minutesMax}
               onChange={(event) => set("minutesMax", event.target.value)}
             />
-            <p className="text-body mt-1 text-xs">Leave both empty rather than guessing.</p>
+            <p className="text-body mt-1 text-[0.8125rem]">Leave both empty rather than guessing.</p>
             {field("minutesMax")}
           </div>
         </div>
@@ -413,7 +413,7 @@ export function TutorialEditor({
 
         <fieldset>
           <legend className="text-sm font-medium text-foreground">Techniques this teaches</legend>
-          <p className="text-body mt-1 text-xs">
+          <p className="text-body mt-1 text-[0.8125rem]">
             Patterns tagged with the same techniques are linked from the tutorial automatically.
           </p>
           <div className="mt-3 space-y-3">
@@ -447,7 +447,7 @@ export function TutorialEditor({
         {products.length > 0 && (
           <fieldset>
             <legend className="text-sm font-medium text-foreground">Featured patterns</legend>
-            <p className="text-body mt-1 text-xs">
+            <p className="text-body mt-1 text-[0.8125rem]">
               Optional. These are shown first, before any matched by technique.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
@@ -479,7 +479,7 @@ export function TutorialEditor({
             onChange={(event) => set("tags", event.target.value)}
             placeholder="beginner, amigurumi"
           />
-          <p className="text-body mt-1 text-xs">Comma separated. Used for grouping, not shown as links.</p>
+          <p className="text-body mt-1 text-[0.8125rem]">Comma separated. Used for grouping, not shown as links.</p>
         </div>
       </section>
 
@@ -495,7 +495,7 @@ export function TutorialEditor({
               onChange={(event) => set("coverImageUrl", event.target.value)}
               placeholder="https://res.cloudinary.com/…"
             />
-            <p className="text-body mt-1 text-xs">Optional. Use a real instructional photo or none at all.</p>
+            <p className="text-body mt-1 text-[0.8125rem]">Optional. Use a real instructional photo or none at all.</p>
           </div>
           <div>
             <Label htmlFor="coverImageAlt">Cover alt text</Label>
@@ -504,7 +504,7 @@ export function TutorialEditor({
               value={values.coverImageAlt}
               onChange={(event) => set("coverImageAlt", event.target.value)}
             />
-            <p className="text-body mt-1 text-xs">Required if there is a cover image.</p>
+            <p className="text-body mt-1 text-[0.8125rem]">Required if there is a cover image.</p>
           </div>
         </div>
 
@@ -512,7 +512,7 @@ export function TutorialEditor({
           <div>
             <Label htmlFor="seoTitle">SEO title</Label>
             <Input id="seoTitle" value={values.seoTitle} onChange={(event) => set("seoTitle", event.target.value)} />
-            <p className="text-body mt-1 text-xs tabular-nums">{values.seoTitle.length}/70 — falls back to the title.</p>
+            <p className="text-body mt-1 text-[0.8125rem] tabular-nums">{values.seoTitle.length}/70 — falls back to the title.</p>
           </div>
           <div>
             <Label htmlFor="seoDescription">SEO description</Label>
@@ -521,7 +521,7 @@ export function TutorialEditor({
               value={values.seoDescription}
               onChange={(event) => set("seoDescription", event.target.value)}
             />
-            <p className="text-body mt-1 text-xs tabular-nums">
+            <p className="text-body mt-1 text-[0.8125rem] tabular-nums">
               {values.seoDescription.length}/180 — falls back to the summary.
             </p>
           </div>
@@ -534,7 +534,7 @@ export function TutorialEditor({
             value={values.canonicalUrl}
             onChange={(event) => set("canonicalUrl", event.target.value)}
           />
-          <p className="text-body mt-1 text-xs">
+          <p className="text-body mt-1 text-[0.8125rem]">
             Leave empty. Set this only if the tutorial was first published somewhere else.
           </p>
           {field("canonicalUrl")}

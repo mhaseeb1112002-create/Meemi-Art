@@ -48,7 +48,7 @@ export default function AdminError({
       </p>
 
       {error.digest && (
-        <p className="mt-4 font-mono text-xs text-muted-foreground">
+        <p className="mt-4 font-mono text-[0.8125rem] text-muted-foreground">
           Reference: {error.digest}
         </p>
       )}

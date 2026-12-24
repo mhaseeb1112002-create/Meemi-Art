@@ -95,7 +95,7 @@ export function OrderSummary({
         {/* Said once, here: Paddle is the merchant of record and adds any sales
             tax at its own step, so the figure above is what this shop charges. */}
         <p className="mt-2 text-[13px] leading-[18px] font-medium text-pl-muted">
-          Any local sales tax is calculated and added at the payment step.
+          If your country adds tax, you&apos;ll see it before you pay.
         </p>
 
         {children && <div className="mt-5 space-y-3">{children}</div>}
@@ -132,7 +132,7 @@ export function OrderSummary({
       </dl>
 
       <p className="text-body mt-3 text-xs">
-        Any local sales tax is calculated and added at the payment step.
+        If your country adds tax, you&apos;ll see it before you pay.
       </p>
 
       {children && <div className="mt-5 space-y-3">{children}</div>}

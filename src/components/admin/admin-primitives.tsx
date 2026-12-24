@@ -36,11 +36,11 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border py-0.5 pr-2.5 pl-2 text-xs font-medium whitespace-nowrap capitalize",
-        tone === "positive" && "border-success/35 bg-success/14 text-success",
-        tone === "pending" && "border-warning/35 bg-warning/14 text-warning",
-        tone === "critical" && "border-destructive/35 bg-destructive/14 text-destructive",
-        tone === "neutral" && "border-brand-200 bg-brand-50 text-brand-600",
+        "inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-[0.8125rem] leading-4 font-bold whitespace-nowrap capitalize",
+        tone === "positive" && "bg-[#e3f3ea] text-[#17613e]",
+        tone === "pending" && "bg-[#fff1d6] text-[#7a4b00]",
+        tone === "critical" && "bg-[#fde8e5] text-[#a42c22]",
+        tone === "neutral" && "bg-plum-100 text-plum-800",
         className,
       )}
     >
@@ -76,7 +76,7 @@ export function AdminTableSkeleton({
   return (
     <AdminTableCard>
       <div className="border-b border-[var(--admin-rule)] bg-[var(--admin-raised)] px-4 py-2.5">
-        <div className="h-3 w-24 admin-shimmer rounded-sm" />
+        <div className="h-3 w-24 admin-shimmer rounded-md" />
       </div>
       <div>
         {Array.from({ length: rows }).map((_, row) => (
@@ -91,7 +91,7 @@ export function AdminTableSkeleton({
               <div
                 key={col}
                 className={cn(
-                  "h-3.5 admin-shimmer rounded-sm",
+                  "h-3.5 admin-shimmer rounded-md",
                   col === 0 ? "w-40" : "w-20",
                   col === columns - 1 && "ml-auto",
                 )}
@@ -114,11 +114,11 @@ export function AdminStatSkeleton({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }).map((_, index) => (
         <div key={index} className="admin-card p-5">
           <div className="flex items-start justify-between">
-            <div className="h-3 w-20 admin-shimmer rounded-sm" />
-            <div className="size-4 admin-shimmer rounded-sm" />
+            <div className="h-3 w-20 admin-shimmer rounded-md" />
+            <div className="size-4 admin-shimmer rounded-md" />
           </div>
-          <div className="mt-3 h-7 w-28 admin-shimmer rounded-sm" />
-          <div className="mt-2.5 h-3 w-24 admin-shimmer rounded-sm" />
+          <div className="mt-3 h-7 w-28 admin-shimmer rounded-md" />
+          <div className="mt-2.5 h-3 w-24 admin-shimmer rounded-md" />
         </div>
       ))}
     </div>
@@ -129,8 +129,8 @@ export function AdminStatSkeleton({ count = 4 }: { count?: number }) {
 export function AdminHeaderSkeleton() {
   return (
     <div className="mb-6">
-      <div className="h-7 w-44 admin-shimmer rounded-sm" />
-      <div className="mt-2 h-3.5 w-72 max-w-full admin-shimmer rounded-sm" />
+      <div className="h-7 w-44 admin-shimmer rounded-md" />
+      <div className="mt-2 h-3.5 w-72 max-w-full admin-shimmer rounded-md" />
     </div>
   );
 }

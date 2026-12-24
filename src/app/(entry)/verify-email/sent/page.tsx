@@ -73,13 +73,13 @@ export default async function VerificationSentPage({
       )}
 
       <Link href="/shop" className={plumPrimary}>
-        Browse patterns
+        Browse the shop
       </Link>
       {/* The design's second step is "Get a free pattern". There is no free-pattern
           route in this shop, so the learning section — which the homepage already
           calls "free guides" — takes its place. */}
       <Link href="/learn" className={plumSecondary}>
-        Explore free guides
+        See the free guides
       </Link>
 
       <AuthDivider />

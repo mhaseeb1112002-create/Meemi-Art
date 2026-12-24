@@ -22,10 +22,10 @@ export default async function WishlistPage() {
         <EmptyState
           icon={Heart}
           title="Your wishlist is empty"
-          description="Tap the heart on any product to save it here. We'll keep an eye on price and availability for you."
+          description="See something you like? Tap the heart to save it here for later."
           action={
             <ButtonLink href="/shop" variant="brand" size="pill">
-              Find something you love
+              Browse the shop
             </ButtonLink>
           }
         />

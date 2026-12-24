@@ -172,7 +172,7 @@ export function ProductVideoField({
 
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <p className="text-sm font-medium text-foreground">Product video</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-[0.8125rem] text-muted-foreground">
               Shown second in the product gallery, after the primary photo. It never
               appears on cards, in search, at checkout or in link previews.
             </p>
@@ -223,7 +223,7 @@ export function ProductVideoField({
             <p className="text-sm font-medium text-foreground">
               Drag a video here, or choose a file
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-[0.8125rem] text-muted-foreground">
               One MP4 or WebM, up to 50 MB. Optional.
             </p>
           </div>
@@ -242,7 +242,7 @@ export function ProductVideoField({
 
       {busy && (
         <div className="space-y-2" role="status" aria-live="polite">
-          <p className="flex items-center gap-2 text-xs text-muted-foreground">
+          <p className="flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
             <Loader2 className="size-3.5 animate-spin" aria-hidden />
             {verifying ? "Checking the upload…" : `Uploading video… ${progress ?? 0}%`}
           </p>
@@ -256,7 +256,7 @@ export function ProductVideoField({
       )}
 
       {error && (
-        <p role="alert" className="flex items-center gap-2 text-xs text-destructive">
+        <p role="alert" className="flex items-center gap-2 text-[0.8125rem] text-destructive">
           <AlertCircle className="size-3.5 shrink-0" aria-hidden />
           {error}
         </p>

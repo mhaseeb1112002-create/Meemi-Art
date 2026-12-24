@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import { LearnCover } from "@/components/content/learn-cover";
 import {
   TUTORIAL_DIFFICULTY_LABELS,
   tutorialTimeLabel,
@@ -23,17 +23,11 @@ export function TutorialCardLink({ tutorial }: { tutorial: TutorialCardData }) {
       href={`/tutorials/${tutorial.slug}`}
       className="pl-focus group font-figtree flex h-full flex-col gap-3 rounded-[20px]"
     >
-      {tutorial.coverImageUrl && (
-        <span className="relative block aspect-[1600/840] overflow-hidden rounded-[20px] bg-pl-tint-crochet">
-          <Image
-            src={tutorial.coverImageUrl}
-            alt={tutorial.coverImageAlt ?? ""}
-            fill
-            sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-        </span>
-      )}
+      <LearnCover
+        slug={tutorial.slug}
+        imageUrl={tutorial.coverImageUrl}
+        imageAlt={tutorial.coverImageAlt}
+      />
 
       <span className="flex flex-1 flex-col gap-1.5">
         <span className="pl-eyebrow">

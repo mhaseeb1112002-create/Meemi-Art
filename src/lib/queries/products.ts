@@ -362,6 +362,24 @@ export async function getFeaturedProducts(limit = 4): Promise<ProductCardData[]>
   return rows.map((row) => toCard(row, wishlisted));
 }
 
+/** The newest published products in one category, for a homepage band. */
+export async function getNewestInCategory(
+  categorySlug: string,
+  limit = 3,
+): Promise<ProductCardData[]> {
+  const [rows, wishlisted] = await Promise.all([
+    prisma.product.findMany({
+      where: { isActive: true, category: { slug: categorySlug } },
+      select: cardSelect,
+      orderBy: { createdAt: "desc" },
+      take: limit,
+    }),
+    getWishlistedIds(),
+  ]);
+
+  return rows.map((row) => toCard(row, wishlisted));
+}
+
 export async function getRelatedProducts(
   productId: string,
   categoryId: string,

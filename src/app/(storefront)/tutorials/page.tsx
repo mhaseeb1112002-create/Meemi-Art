@@ -77,7 +77,7 @@ export default async function TutorialsPage({ searchParams }: PageProps<"/tutori
           variant="inline"
           icon={GraduationCap}
           title="No tutorials yet"
-          description="Tutorials are published here as they are finished. In the meantime, the reference pages cover abbreviations, hook sizes, yarn weights and pattern notation."
+          description="Our first tutorial is on its way. Until then, look up abbreviations, hook sizes and yarn weights in the free guides."
         />
       ) : (
         <>

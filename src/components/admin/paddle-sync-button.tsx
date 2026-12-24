@@ -47,7 +47,7 @@ export function PaddleSyncButton({ disabled }: { disabled?: boolean }) {
       </Button>
 
       {done && (
-        <p role="status" className="text-success text-xs">
+        <p role="status" className="text-success text-[0.8125rem]">
           {done}
         </p>
       )}

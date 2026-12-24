@@ -223,3 +223,43 @@ export async function getVerifiedReviewerIds(
 
   return new Set(rows.map((row) => row.order.userId));
 }
+
+/**
+ * The newest approved reviews with something written in them, whatever their
+ * rating, for the homepage. Never filtered to the good ones.
+ */
+export async function getLatestReviews(limit: number) {
+  const rows = await prisma.review.findMany({
+    where: { status: "APPROVED", body: { not: "" }, product: { isActive: true } },
+    orderBy: { createdAt: "desc" },
+    take: limit,
+    select: {
+      id: true,
+      rating: true,
+      title: true,
+      body: true,
+      user: { select: { name: true } },
+      product: {
+        select: {
+          name: true,
+          slug: true,
+          images: { orderBy: { sortOrder: "asc" }, take: 1, select: { url: true } },
+        },
+      },
+    },
+  });
+
+  return rows.map((row) => ({
+    id: row.id,
+    rating: row.rating,
+    title: row.title,
+    body: row.body,
+    // First name only: a homepage is a wider audience than a product page.
+    author: row.user.name?.trim().split(/\s+/)[0] || "A maker",
+    productName: row.product.name,
+    productSlug: row.product.slug,
+    imageUrl: row.product.images[0]?.url ?? null,
+  }));
+}
+
+export type HomeReview = Awaited<ReturnType<typeof getLatestReviews>>[number];

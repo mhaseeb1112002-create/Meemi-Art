@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Breadcrumbs } from "@/components/brand/breadcrumbs";
 import { ContentPage, ContentSection } from "@/components/layout/content-page";
 import { LAST_UPDATED } from "@/lib/legal";
 import { siteConfig } from "@/lib/config";
@@ -33,11 +32,9 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
-      <div className="container-page max-w-3xl pt-8">
-        <Breadcrumbs items={[{ label: "Terms & Conditions" }]} />
-      </div>
 
       <ContentPage
+        crumbs={[{ label: "Terms & Conditions" }]}
         title="Terms & Conditions"
         intro={`These terms apply to every purchase made through ${siteConfig.name}. Last updated ${LAST_UPDATED}.`}
       >
@@ -131,10 +128,14 @@ export default function TermsPage() {
           <p>
             Copyright in every product remains with {siteConfig.name} or its licensors.
           </p>
-          <p className="text-warning">
-            Commercial use — for example, selling items made from a purchased pattern —
-            is <strong>not covered by these terms</strong> and needs the owner&rsquo;s
-            decision before it can be stated here.
+          <p>
+            <strong>Selling what you make.</strong> You may sell finished items you make by
+            hand from our crochet patterns, unless the pattern says otherwise. Please credit{" "}
+            {siteConfig.name} as the designer and use your own photos. You may not sell, share
+            or copy the pattern itself.
+          </p>
+          <p>
+            <strong>Wedding templates</strong> are licensed for one wedding each.
           </p>
         </ContentSection>
 
@@ -174,12 +175,6 @@ export default function TermsPage() {
           <p>
             Digital products are supplied as they are. We do not promise that a product
             will meet a particular purpose beyond what its own page describes.
-          </p>
-          <p className="text-warning">
-            A limitation-of-liability clause and a governing-law and jurisdiction clause
-            belong here. Both depend on where the business is legally established, which
-            is not recorded anywhere in this project — see the notice at the top of this
-            page.
           </p>
         </ContentSection>
 

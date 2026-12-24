@@ -15,6 +15,8 @@ export type ShopCategorySpec = {
   /** What one of its products is called, for counts: "4 patterns". */
   singular: string;
   plural: string;
+    /** One line under the page title when the admin has no description yet. */
+  intro: string;
   /** Resting tint — the design's `tint/*` — as a full class so Tailwind sees it. */
   tint: string;
   /**
@@ -43,8 +45,7 @@ export type ShopCategorySpec = {
 export const HIDDEN_CATEGORY_SLUGS: readonly string[] = [
   "templates",
   "printables",
-  "creator-assets",
-  "ebooks-guides",
+    "creator-assets",
 ];
 
 export const isCategoryHidden = (slug: string) => HIDDEN_CATEGORY_SLUGS.includes(slug);
@@ -60,6 +61,8 @@ export const SHOP_CATEGORIES: readonly ShopCategorySpec[] = [
   {
     name: "Crochet patterns",
     slug: "crochet-patterns",
+    intro:
+      "Easy crochet patterns with clear steps. Pick a project, download the PDF and start today.",
     allLabel: "All crochet patterns",
     singular: "pattern",
     plural: "patterns",
@@ -72,6 +75,8 @@ export const SHOP_CATEGORIES: readonly ShopCategorySpec[] = [
     // Needs an active category with this slug in the admin; see `onlyWhenListed`.
     name: "Wedding templates",
     slug: "wedding-templates",
+    intro:
+      "Wedding website templates you edit yourself in Canva. Add your names, date and photos, then share one link with your guests.",
     allLabel: "All wedding templates",
     singular: "template",
     plural: "templates",
@@ -83,6 +88,8 @@ export const SHOP_CATEGORIES: readonly ShopCategorySpec[] = [
   {
     name: "Templates",
     slug: "templates",
+    intro:
+      "Ready-made designs you edit yourself. Change the words and photos to make them yours.",
     allLabel: "All templates",
     singular: "template",
     plural: "templates",
@@ -93,6 +100,8 @@ export const SHOP_CATEGORIES: readonly ShopCategorySpec[] = [
   {
     name: "Printables",
     slug: "printables",
+    intro:
+      "Print them at home, as many times as you need for yourself.",
     allLabel: "All printables",
     singular: "printable",
     plural: "printables",
@@ -103,6 +112,8 @@ export const SHOP_CATEGORIES: readonly ShopCategorySpec[] = [
   {
     name: "Creator assets",
     slug: "creator-assets",
+    intro:
+      "Ready-made pieces to use in your own designs.",
     allLabel: "All creator assets",
     singular: "pack",
     plural: "packs",
@@ -113,12 +124,15 @@ export const SHOP_CATEGORIES: readonly ShopCategorySpec[] = [
   {
     name: "eBooks & guides",
     slug: "ebooks-guides",
+    intro:
+      "Crochet books to read at your own pace. Learn the stitches, then make something you’re proud of.",
     allLabel: "All eBooks & guides",
-    singular: "guide",
-    plural: "guides",
+    singular: "book",
+    plural: "books",
     tint: "bg-pl-tint-ebooks",
     art: "/home/plum/cat-ebooks.svg",
-    placement: { group: "11.67% 18.33%", bleed: "-1.63% -1.97%" },
+        placement: { group: "11.67% 18.33%", bleed: "-1.63% -1.97%" },
+    onlyWhenListed: true,
   },
 ];
 

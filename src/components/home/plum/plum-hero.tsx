@@ -1,12 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { plumButtonClass } from "@/components/ui/plum-button";
+import { ScallopTrim } from "@/components/ui/scallop-trim";
 import { formatMoney } from "@/lib/money";
+import { productNoun } from "@/lib/product-noun";
 import { useAskMeemi } from "@/lib/stores/ask-meemi";
 import { cn } from "@/lib/utils";
 
@@ -38,6 +46,8 @@ export type HeroProduct = {
   id: string;
   name: string;
   slug: string;
+  /** Decides what the card and Meemi call it. */
+  categorySlug: string;
   priceCents: number;
   imageUrl: string | null;
   imageAlt: string;
@@ -63,6 +73,7 @@ const STAGE = { w: 560, h: 500 } as const;
 export function PlumHero({
   products,
   askMeemi = false,
+  hasWedding = false,
 }: {
   products: HeroProduct[];
   /**
@@ -70,6 +81,8 @@ export function PlumHero({
    * panel and ask for that pattern, instead of playing the make animation.
    */
   askMeemi?: boolean;
+  /** Offer the wedding templates beside the patterns, once any are listed. */
+  hasWedding?: boolean;
 }) {
   const [phase, setPhase] = useState<Phase>("hello");
   const [picked, setPicked] = useState<number | null>(null);
@@ -147,12 +160,15 @@ export function PlumHero({
       : excited
         ? hover === "shop"
           ? "Yay! Let’s go shopping!"
-          : "Free? I love free!"
+          : hasWedding
+            ? "Aww, a wedding! How lovely!"
+            : "Free? I love free!"
         : phase === "done"
-          ? "Ta-da! Here’s your pattern."
+          ? `Ta-da! Here’s your ${product ? productNoun(product) : "pattern"}.`
           : "Hi! What should we make?";
 
-  const pose = phase === "making" ? "hook" : phase === "done" ? "celebrate" : "hello";
+  const pose =
+    phase === "making" ? "hook" : phase === "done" ? "celebrate" : "hello";
 
   function pick(index: number) {
     touched.current = true;
@@ -167,26 +183,31 @@ export function PlumHero({
   });
 
   return (
-    <section aria-labelledby="home-hero-title" className="bg-pl-tint-crochet">
-      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-x-8 gap-y-6 px-4 pt-10 pb-8 sm:px-8 lg:min-h-[600px] lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:px-12 lg:py-0">
+    <section
+      aria-labelledby="home-hero-title"
+      className="relative z-10 bg-plum-500 pl-stitches"
+    >
+      <ScallopTrim className="bg-plum-500" />
+      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-x-8 gap-y-6 px-4 pt-10 pb-8 sm:px-8 lg:min-h-[680px] lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:px-12 lg:py-0">
         {/* ── Copy ─────────────────────────────────────────────────────────── */}
         <div className="font-figtree flex flex-col items-start gap-6">
           {/*
-            "Make something cute today." is the visual headline, so it keeps
+            The brand line ("Make something you’re proud of.") is the visual headline, so it keeps
             the display type and the drawn underline — but it is a styled
             paragraph, not a heading. The page's one H1 is the line beneath it,
             which says what the shop is about in the words people search for.
           */}
-          <p className="pl-display text-[56px] leading-[54px] tracking-[-0.035em] sm:text-[68px] sm:leading-[64px] lg:text-[80px] lg:leading-[76px]">
+          <p className="pl-display text-[46px] leading-[48px] tracking-[-0.035em] !text-pl-on-dark min-[400px]:text-[50px] min-[400px]:leading-[52px] sm:text-[70px] sm:leading-[70px] lg:text-[80px] lg:leading-[80px]">
             Make something
-            <span className="mt-0 flex items-start gap-3 sm:gap-5">
-              <span className="relative inline-block pb-1">
-                cute
+            <span className="block whitespace-nowrap">
+              you’re{" "}
+              <span className="relative inline-block">
+                proud
                 {/* Decorative: draws in on load (stroke-dashoffset 300 → 0). */}
                 <svg
                   aria-hidden
                   viewBox="0 0 240 24"
-                  className="pointer-events-none absolute -bottom-3 left-0 h-[17px] w-[113px] overflow-visible sm:h-[22px] sm:w-[158px]"
+                  className="pointer-events-none absolute -bottom-3 left-0 h-[15px] w-full overflow-visible sm:h-[20px]"
                   preserveAspectRatio="none"
                   fill="none"
                 >
@@ -198,8 +219,8 @@ export function PlumHero({
                     strokeLinecap="round"
                   />
                 </svg>
-              </span>
-              <span>today.</span>
+              </span>{" "}
+              of.
             </span>
           </p>
 
@@ -211,30 +232,37 @@ export function PlumHero({
           */}
           <h1
             id="home-hero-title"
-            className="max-w-[420px] text-[17px] leading-[26px] font-normal text-pl-muted sm:text-[19px] sm:leading-[28px]"
+            className="max-w-[420px] text-[17px] leading-[26px] font-normal !text-plum-100 sm:text-[21px] sm:leading-[30px]"
           >
             Easy crochet patterns for beginners
           </h1>
+          <p className="-mt-6 max-w-[480px] text-[17px] leading-[26px] text-plum-100 sm:text-[21px] sm:leading-[30px]">
+            and Canva templates for your wedding website
+          </p>
 
           <div className="flex flex-wrap gap-3">
             <Link
               href="/shop"
-              className={plumButtonClass({ style: "primary", size: "lg" })}
+              className={plumButtonClass({
+                style: "secondary",
+                size: "lg",
+                className: "border-transparent max-sm:px-5",
+              })}
               {...cta("shop")}
             >
               Shop patterns
               <ArrowRight className="size-5" aria-hidden />
             </Link>
             <Link
-              href="/learn"
-              className={plumButtonClass({ style: "secondary", size: "lg" })}
+              href={hasWedding ? "/c/wedding-templates" : "/learn"}
+              className={plumButtonClass({ style: "ghost", size: "lg", className: "max-sm:px-5" })}
               {...cta("free")}
             >
-              Free guides
+              {hasWedding ? "Wedding templates" : "Free guides"}
             </Link>
           </div>
 
-          <p className="flex flex-wrap gap-x-[18px] gap-y-1 text-sm leading-[22px] text-pl-muted">
+          <p className="flex flex-wrap gap-x-[18px] gap-y-1 text-[15px] leading-[22px] text-plum-100">
             <span>
               <span aria-hidden>↓ </span> Instant download
             </span>
@@ -246,22 +274,29 @@ export function PlumHero({
 
         {/* ── Stage + picker ───────────────────────────────────────────────── */}
         <div className="font-figtree flex flex-col items-stretch gap-3 lg:pt-4 lg:pb-5">
-          <div ref={stageBox} className="w-full max-w-[560px] self-center lg:self-auto">
+          <div
+            ref={stageBox}
+            className="w-full max-w-[560px] self-center lg:self-auto"
+          >
             <div className="relative" style={{ height: STAGE.h * scale }}>
               <div
                 // Decorative scene. Only the bubble is announced (below).
                 aria-hidden
                 className="absolute top-0 left-0 origin-top-left"
-                style={{ width: STAGE.w, height: STAGE.h, transform: `scale(${scale})` }}
+                style={{
+                  width: STAGE.w,
+                  height: STAGE.h,
+                  transform: `scale(${scale})`,
+                }}
               >
                 {/* Blob */}
                 <Image
-                  src="/home/plum/blob.svg"
+                  src="/home/plum/doily.svg"
                   alt=""
-                  width={470}
-                  height={400}
+                  width={520}
+                  height={520}
                   unoptimized
-                  className="absolute top-[80px] left-[20px] h-[400px] w-[470px] max-w-none"
+                  className="absolute -top-[2px] -left-[14px] size-[520px] max-w-none"
                 />
 
                 {/* Yarn thread, drawn in when Meemi starts making. */}
@@ -286,7 +321,10 @@ export function PlumHero({
                 <div className="absolute top-[352px] left-[392px] size-[150px]">
                   <div
                     key={`ball-${phase === "hello" ? 0 : run}`}
-                    className={cn("absolute inset-0", phase !== "hello" && "pl-ball-spin")}
+                    className={cn(
+                      "absolute inset-0",
+                      phase !== "hello" && "pl-ball-spin",
+                    )}
                   >
                     <Image
                       src="/home/plum/yarn-ball.svg"
@@ -308,7 +346,8 @@ export function PlumHero({
                     "absolute top-[100px] left-[64.75px] size-[360px]",
                     // Two identical keyframes, alternated, restart the wiggle on a
                     // re-pick without remounting the poses (which would lose the fade).
-                    phase === "making" && (run % 2 ? "pl-wiggle" : "pl-wiggle-b"),
+                    phase === "making" &&
+                      (run % 2 ? "pl-wiggle" : "pl-wiggle-b"),
                     phase === "done" && !excited && "pl-bob",
                     excited && "pl-hop",
                   )}
@@ -375,41 +414,47 @@ export function PlumHero({
               {phase === "done" && product && (
                 <div
                   className="absolute origin-top-left"
-                  style={{ left: 313 * scale, top: 1 * scale, transform: `scale(${scale})` }}
+                  style={{
+                    left: 313 * scale,
+                    top: 1 * scale,
+                    transform: `scale(${scale})`,
+                  }}
                 >
-                <Link
-                  key={`card-${run}`}
-                  href={`/products/${product.slug}`}
-                  aria-label={`${product.name}, ${formatMoney(product.priceCents)} — see pattern`}
-                  className="pl-focus pl-card-in block w-[215px] rotate-[4deg] rounded-[20px] bg-pl-surface px-[9px] pt-[9px] pb-3 shadow-[0_26px_40px_-24px_rgba(36,18,64,0.35)]"
-                >
-                  <span className="relative block size-[196px] overflow-hidden rounded-[16px] bg-pl-tint-crochet">
-                    {product.imageUrl && (
-                      <Image
-                        src={product.imageUrl}
-                        alt=""
-                        fill
-                        sizes="196px"
-                        className="object-cover"
-                        priority
-                      />
-                    )}
-                  </span>
-                  <span className="mt-2.5 flex flex-col gap-0.5 px-1">
-                    <span className="text-[11px] leading-[18px] font-bold tracking-[0.08em] text-plum-500 uppercase">
-                      {product.categoryName}
+                  <Link
+                    key={`card-${run}`}
+                    href={`/products/${product.slug}`}
+                    aria-label={`${product.name}, ${formatMoney(product.priceCents)} — see ${productNoun(product)}`}
+                    className="pl-focus pl-card-in block w-[215px] rotate-[4deg] rounded-[20px] bg-pl-surface px-[9px] pt-[9px] pb-3 shadow-[0_26px_40px_-24px_rgba(36,18,64,0.35)]"
+                  >
+                    <span className="relative block size-[196px] overflow-hidden rounded-[16px] bg-pl-tint-crochet">
+                      {product.imageUrl && (
+                        <Image
+                          src={product.imageUrl}
+                          alt=""
+                          fill
+                          sizes="196px"
+                          className="object-cover"
+                          priority
+                        />
+                      )}
                     </span>
-                    <span className="line-clamp-1 text-base leading-[22px] font-bold tracking-[-0.005em] text-pl-text">
-                      {product.name}
+                    <span className="mt-2.5 flex flex-col gap-0.5 px-1">
+                      <span className="text-[11px] leading-[18px] font-bold tracking-[0.08em] text-plum-500 uppercase">
+                        {product.categoryName}
+                      </span>
+                      <span className="line-clamp-1 text-base leading-[22px] font-bold tracking-[-0.005em] text-pl-text">
+                        {product.name}
+                      </span>
                     </span>
-                  </span>
-                  <span className="mt-2.5 flex items-center justify-between px-1">
-                    <span className="pl-display pl-price">{formatMoney(product.priceCents)}</span>
-                    <span className="rounded-full bg-pl-buy px-3 py-[7px] text-[13px] leading-[18px] font-bold text-pl-text">
-                      See pattern
+                    <span className="mt-2.5 flex items-center justify-between px-1">
+                      <span className="pl-display pl-price">
+                        {formatMoney(product.priceCents)}
+                      </span>
+                      <span className="rounded-full bg-pl-buy px-3 py-[7px] text-[13px] leading-[18px] font-bold text-pl-text">
+                        See {productNoun(product)}
+                      </span>
                     </span>
-                  </span>
-                </Link>
+                  </Link>
                 </div>
               )}
 
@@ -437,7 +482,7 @@ export function PlumHero({
               aria-label="What should Meemi make?"
               className="flex flex-col items-center gap-2 lg:items-end"
             >
-              <p className="text-[13px] leading-4 font-bold tracking-[0.01em] text-pl-muted">
+              <p className="text-[13px] leading-4 font-bold tracking-[0.01em] text-pl-on-dark">
                 What should Meemi make?
               </p>
               <div className="flex flex-wrap justify-center gap-2 lg:flex-nowrap lg:justify-end">
@@ -451,19 +496,27 @@ export function PlumHero({
                       aria-haspopup={askMeemi ? "dialog" : undefined}
                       onClick={() =>
                         askMeemi
-                          ? useAskMeemi.getState().openPanel({ ask: `Show me ${item.name}` })
+                          ? useAskMeemi
+                              .getState()
+                              .openPanel({ ask: `Show me ${item.name}` })
                           : pick(index)
                       }
                       className={cn(
                         "pl-focus font-figtree inline-flex items-center gap-2 rounded-full border-2 py-[7px] pr-3.5 pl-[7px] text-sm leading-[18px] font-bold whitespace-nowrap transition-colors lg:max-w-[176px]",
                         active
                           ? "border-plum-900 bg-plum-900 text-pl-on-dark"
-                          : "border-plum-200 bg-pl-surface text-pl-text hover:border-plum-500",
+                          : "border-transparent bg-pl-surface text-pl-text hover:border-plum-500",
                       )}
                     >
                       <span className="relative size-[26px] shrink-0 overflow-hidden rounded-[13px] bg-pl-tint-crochet">
                         {item.imageUrl && (
-                          <Image src={item.imageUrl} alt="" fill sizes="26px" className="object-cover" />
+                          <Image
+                            src={item.imageUrl}
+                            alt=""
+                            fill
+                            sizes="26px"
+                            className="object-cover"
+                          />
                         )}
                       </span>
                       <span className="truncate">{shortName(item.name)}</span>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Star } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { productNoun } from "@/lib/product-noun";
 import { discountPercent, formatMoney } from "@/lib/money";
 import { WishlistButton } from "@/components/product/wishlist-button";
 import { QuickAddButton } from "@/components/product/quick-add-button";
@@ -59,7 +60,11 @@ export function PlumProductCard({
             fill
             sizes={sizes}
             priority={priority}
-            className="object-cover object-center transition-transform duration-300 ease-out group-hover/card:scale-[1.03]"
+            className={cn(
+              "object-center transition-transform duration-300 ease-out group-hover/card:scale-[1.03]",
+              // A book cover is tall: cropped to the square it loses its title.
+              productNoun(product) === "book" ? "object-contain" : "object-cover",
+            )}
           />
         ) : (
           <div className="flex h-full items-center justify-center text-[13px] font-medium text-pl-muted">

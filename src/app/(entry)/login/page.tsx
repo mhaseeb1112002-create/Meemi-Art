@@ -11,11 +11,18 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function LoginPage() {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+  // Sent here from checkout: say why, and that the cart is safe.
+  const paying = (await searchParams).callbackUrl === "/checkout";
+
   return (
     <PlumAuthShell
-      title="Log in"
-      subtitle="Welcome back. Log in to find your downloads, orders and saved patterns."
+      title={paying ? "Almost there" : "Log in"}
+      subtitle={
+        paying
+          ? "Log in or create a free account to pay. Your cart is saved, and your files stay in your account."
+          : "Welcome back! Your files and saved items are waiting."
+      }
     >
       <Suspense fallback={<Skeleton className="h-64 w-full rounded-[12px]" />}>
         <LoginForm />

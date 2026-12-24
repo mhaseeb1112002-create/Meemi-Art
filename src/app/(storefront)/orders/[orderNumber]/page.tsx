@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Download } from "lucide-react";
 import { OrderDetailView } from "@/components/orders/order-detail-view";
 import { OrderConfirmed } from "@/components/orders/order-confirmed";
-import { PlumButtonLink } from "@/components/ui/plum-button";
+import { PlumButtonLink, plumButtonClass } from "@/components/ui/plum-button";
 import { PlumColumn, PlumGround } from "@/components/content/plum";
 import { getOrderForViewer } from "@/lib/queries/orders";
 import { isEmailConfigured } from "@/lib/email";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { getReviewEligibility, type OwnReview } from "@/lib/queries/reviews";
+
+const QUIET_LINK =
+  "pl-focus inline-flex min-h-11 items-center rounded-sm text-plum-500 underline underline-offset-4";
 
 export const metadata: Metadata = {
   title: "Order",
@@ -88,31 +93,61 @@ export default async function OrderPage({
 
   return (
     <PlumGround>
+      <span data-quiet-footer hidden />
       <PlumColumn width="max-w-[900px]" className="py-10 lg:py-14">
       {/* Paid and confirmed: the files exist, so the download is the whole
           point of this panel and gets the primary button. */}
       {returnedFromPayment && isPaid && (
         <OrderConfirmed
-          heading="Thank you — your order is confirmed"
+          celebrate
+          heading={order.items.length === 1 ? "Your file is ready" : "Your files are ready"}
           actions={
             <>
-              <PlumButtonLink href="/account/downloads" style="primary">
-                <Download className="size-4" aria-hidden />
-                View my downloads
-              </PlumButtonLink>
-              <PlumButtonLink href="/account/orders" style="secondary">
-                View all orders
-              </PlumButtonLink>
-              <PlumButtonLink href="/shop" style="secondary">
-                Keep shopping
-              </PlumButtonLink>
+              <ul className="mx-auto flex max-w-[560px] flex-col gap-3 text-left">
+                {order.items.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[20px] bg-pl-surface p-3 pr-4 shadow-pl-sm"
+                  >
+                    <span className="relative size-16 shrink-0 overflow-hidden rounded-[14px] bg-pl-tint-crochet">
+                      {item.imageUrl && (
+                        <Image src={item.imageUrl} alt="" fill sizes="64px" className="object-cover" />
+                      )}
+                    </span>
+                    <span className="min-w-0 flex-1 text-base leading-[22px] font-bold text-pl-text">
+                      {item.name}
+                    </span>
+                    {item.productId && (
+                      <a
+                        href={`/api/download/${item.productId}`}
+                        aria-label={`Download ${item.name}`}
+                        className={plumButtonClass({
+                          style: "primary",
+                          size: "md",
+                          className: "max-sm:w-full",
+                        })}
+                      >
+                        <Download className="size-4" aria-hidden />
+                        Download
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] font-bold">
+                <Link href="/account/downloads" className={QUIET_LINK}>
+                  All my downloads
+                </Link>
+                <Link href="/shop" className={QUIET_LINK}>
+                  Keep shopping
+                </Link>
+              </p>
             </>
           }
         >
           <p>
-            Your {order.items.length === 1 ? "file is" : "files are"} ready now in{" "}
-            <span className="font-medium text-foreground">My Downloads</span>, and they
-            stay there — you can download them again whenever you need to.
+            Thank you! Now make something you&apos;re proud of. You can download{" "}
+            {order.items.length === 1 ? "it" : "them"} again any time from your account.
             {emailConfigured ? (
               <>
                 {" "}
@@ -139,14 +174,14 @@ export default async function OrderPage({
         <OrderConfirmed
           heading="Confirming your payment"
           actions={
-            <>
+            <div className="flex flex-wrap justify-center gap-3">
               <PlumButtonLink href={`/orders/${order.orderNumber}?from=payment`} style="primary">
                 Refresh
               </PlumButtonLink>
               <PlumButtonLink href="/account/orders" style="secondary">
                 View all orders
               </PlumButtonLink>
-            </>
+            </div>
           }
         >
           <p>

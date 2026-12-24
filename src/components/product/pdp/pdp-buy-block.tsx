@@ -1,61 +1,76 @@
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { Download, Lock, RefreshCw, ShieldCheck } from "lucide-react";
 
 import { PdpBuyActions } from "@/components/product/pdp/pdp-buy-actions";
 import { PdpDemoLink } from "@/components/product/pdp/pdp-demo-link";
-import { WishlistButton } from "@/components/product/wishlist-button";
+import { formatBytes } from "@/lib/format-bytes";
+import { formatLabel } from "@/lib/file-format";
 
 /**
- * The purchase block: the two CTAs, then the wishlist and refund line.
- *
- * Kept as one component and rendered **once**, because its position differs by
- * viewport but its state must not. On a phone it sits directly under the
- * gallery — the image is the hero, and the thing to do about it should be the
- * next thing you see, not something you reach after scrolling the title, the
- * price, the description and three tabs. On desktop it sits at the foot of the
- * detail column, where the eye lands after reading.
- *
- * That is done with grid placement rather than by rendering it twice: two
- * instances would each carry their own `justAdded` / `busy` state, so pressing
- * one would leave the other looking untouched, and a screen reader would meet
- * two "Add to cart" buttons for one product.
+ * The purchase block: the two buttons, the live demo where there is one, and
+ * the four things a buyer checks before paying for a file. It follows the name
+ * and price at every width, so one instance serves both and its add-to-cart
+ * state is never duplicated.
  */
 export function PdpBuyBlock({
   productId,
   productName,
+  priceCents,
   isAvailable,
-  isWishlisted,
+  asset,
   demoUrl = null,
 }: {
   productId: string;
   productName: string;
+  priceCents: number;
   isAvailable: boolean;
-  isWishlisted: boolean;
+  asset: { contentType: string; bytes: number; filename: string } | null;
   /** Optional live-demo address; no button when absent. */
   demoUrl?: string | null;
 }) {
+  const file = asset
+    ? [
+        formatLabel(asset.contentType, asset.filename),
+        asset.bytes > 0 ? formatBytes(asset.bytes) : null,
+      ]
+        .filter(Boolean)
+        .join(", ")
+    : null;
+
   return (
-    <div className="flex flex-col gap-4">
-      <PdpBuyActions productId={productId} isAvailable={isAvailable} />
+    <div className="font-figtree flex flex-col gap-4">
+      <PdpBuyActions
+        productId={productId}
+        productName={productName}
+        priceCents={priceCents}
+        isAvailable={isAvailable}
+      />
 
       {demoUrl && <PdpDemoLink href={demoUrl} />}
 
-      {/* Compact by design — a row of two quiet controls, not a card. */}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <WishlistButton
-          productId={productId}
-          productName={productName}
-          initialSaved={isWishlisted}
-          variant="plum-pill"
-        />
-        <Link
-          href="/refunds"
-          className="pl-focus font-figtree inline-flex items-center gap-2 rounded-sm text-sm leading-[22px] text-pl-muted underline-offset-4 transition-colors hover:text-pl-text hover:underline"
-        >
-          <ShieldCheck className="size-4 shrink-0" aria-hidden />
-          14-day refund policy
-        </Link>
-      </div>
+      <ul className="grid gap-x-5 gap-y-2.5 rounded-[20px] bg-pl-tint-crochet p-4 text-sm leading-5 font-medium text-pl-text sm:grid-cols-2 sm:p-5 [&_svg]:mt-px [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:text-plum-500 [&>li]:flex [&>li]:items-start [&>li]:gap-2.5">
+        <li>
+          <Download aria-hidden />
+          <span>Instant download{file && <> ({file})</>}</span>
+        </li>
+        <li>
+          <RefreshCw aria-hidden />
+          Download again any time
+        </li>
+        <li>
+          <Lock aria-hidden />
+          Secure payment by Paddle
+        </li>
+        <li>
+          <ShieldCheck aria-hidden />
+          <Link
+            href="/refunds"
+            className="pl-focus rounded-sm underline decoration-plum-300 underline-offset-4 hover:decoration-plum-500"
+          >
+            Refund if the file is faulty
+          </Link>
+        </li>
+      </ul>
     </div>
   );
 }

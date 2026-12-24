@@ -152,7 +152,7 @@ export function ArticleEditor({
 
   const field = (key: string) =>
     errors[key] ? (
-      <p role="alert" className="mt-1 flex items-center gap-1.5 text-xs text-destructive">
+      <p role="alert" className="mt-1 flex items-center gap-1.5 text-[0.8125rem] text-destructive">
         <AlertCircle className="size-3.5 shrink-0" aria-hidden />
         {errors[key]}
       </p>
@@ -189,7 +189,7 @@ export function ArticleEditor({
         <div>
           <Label htmlFor="slug">Slug</Label>
           <Input id="slug" value={values.slug} onChange={(event) => set("slug", event.target.value)} required />
-          <p className="text-body mt-1 text-xs">/blog/{values.slug || "…"}</p>
+          <p className="text-body mt-1 text-[0.8125rem]">/blog/{values.slug || "…"}</p>
           {field("slug")}
         </div>
 
@@ -202,7 +202,7 @@ export function ArticleEditor({
             rows={3}
             required
           />
-          <p className="text-body mt-1 text-xs tabular-nums">
+          <p className="text-body mt-1 text-[0.8125rem] tabular-nums">
             {values.excerpt.length}/320 — used on the card, in search results and as the meta description.
           </p>
           {field("excerpt")}
@@ -213,7 +213,7 @@ export function ArticleEditor({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <Label htmlFor="body">Article</Label>
           <div className="flex items-center gap-3">
-            <span className="text-body text-xs tabular-nums">{words} words</span>
+            <span className="text-body text-[0.8125rem] tabular-nums">{words} words</span>
             <Button type="button" variant="ghost" size="sm" onClick={() => setShowHelp((open) => !open)}>
               <HelpCircle aria-hidden />
               Formatting
@@ -223,7 +223,7 @@ export function ArticleEditor({
 
         {showHelp && (
           <div className="mb-4 overflow-hidden rounded-md border border-border">
-            <table className="w-full text-xs">
+            <table className="w-full text-[0.8125rem]">
               <caption className="sr-only">Authoring syntax</caption>
               <tbody className="divide-y divide-border">
                 {AUTHORING_HELP.map((entry) => (
@@ -270,7 +270,7 @@ export function ArticleEditor({
 
         <fieldset>
           <legend className="text-sm font-medium text-foreground">Techniques this explains</legend>
-          <p className="text-body mt-1 text-xs">
+          <p className="text-body mt-1 text-[0.8125rem]">
             Patterns tagged with the same techniques are linked from the article automatically.
           </p>
           <div className="mt-3 space-y-3">
@@ -304,7 +304,7 @@ export function ArticleEditor({
         {products.length > 0 && (
           <fieldset>
             <legend className="text-sm font-medium text-foreground">Featured patterns</legend>
-            <p className="text-body mt-1 text-xs">
+            <p className="text-body mt-1 text-[0.8125rem]">
               Optional. These are shown first, before any matched by technique.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
@@ -336,7 +336,7 @@ export function ArticleEditor({
             onChange={(event) => set("tags", event.target.value)}
             placeholder="beginner, amigurumi"
           />
-          <p className="text-body mt-1 text-xs">Comma separated. Used for grouping, not shown as links.</p>
+          <p className="text-body mt-1 text-[0.8125rem]">Comma separated. Used for grouping, not shown as links.</p>
         </div>
       </section>
 
@@ -352,7 +352,7 @@ export function ArticleEditor({
               onChange={(event) => set("coverImageUrl", event.target.value)}
               placeholder="https://res.cloudinary.com/…"
             />
-            <p className="text-body mt-1 text-xs">Optional. Articles read perfectly well without one.</p>
+            <p className="text-body mt-1 text-[0.8125rem]">Optional. Articles read perfectly well without one.</p>
           </div>
           <div>
             <Label htmlFor="coverImageAlt">Cover alt text</Label>
@@ -361,7 +361,7 @@ export function ArticleEditor({
               value={values.coverImageAlt}
               onChange={(event) => set("coverImageAlt", event.target.value)}
             />
-            <p className="text-body mt-1 text-xs">Required if there is a cover image.</p>
+            <p className="text-body mt-1 text-[0.8125rem]">Required if there is a cover image.</p>
           </div>
         </div>
 
@@ -369,7 +369,7 @@ export function ArticleEditor({
           <div>
             <Label htmlFor="seoTitle">SEO title</Label>
             <Input id="seoTitle" value={values.seoTitle} onChange={(event) => set("seoTitle", event.target.value)} />
-            <p className="text-body mt-1 text-xs tabular-nums">
+            <p className="text-body mt-1 text-[0.8125rem] tabular-nums">
               {values.seoTitle.length}/70 — falls back to the title.
             </p>
           </div>
@@ -380,7 +380,7 @@ export function ArticleEditor({
               value={values.seoDescription}
               onChange={(event) => set("seoDescription", event.target.value)}
             />
-            <p className="text-body mt-1 text-xs tabular-nums">
+            <p className="text-body mt-1 text-[0.8125rem] tabular-nums">
               {values.seoDescription.length}/180 — falls back to the summary.
             </p>
           </div>
@@ -393,7 +393,7 @@ export function ArticleEditor({
             value={values.canonicalUrl}
             onChange={(event) => set("canonicalUrl", event.target.value)}
           />
-          <p className="text-body mt-1 text-xs">
+          <p className="text-body mt-1 text-[0.8125rem]">
             Leave empty. Set this only if the article was first published somewhere else.
           </p>
           {field("canonicalUrl")}

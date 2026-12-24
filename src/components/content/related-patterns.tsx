@@ -60,7 +60,7 @@ export function RelatedPatterns({
               </span>
               <span className="flex flex-col gap-1 px-2 pt-3 pb-1.5">
                 <span className="text-[13px] leading-[18px] font-medium text-pl-muted">
-                  Digital pattern
+                  Digital download
                 </span>
                 <span className="text-base leading-[22px] font-bold tracking-[-0.005em] text-pl-text">
                   {product.name}

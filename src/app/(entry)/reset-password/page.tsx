@@ -21,8 +21,8 @@ export default async function ResetPasswordPage({
     return (
       <PlumAuthShell
         lead={<AuthIconCircle icon={KeyRound} />}
-        title="This link isn't valid"
-        subtitle="The reset link is missing its token. It may have been copied incorrectly or already used."
+        title="This link doesn't work"
+        subtitle="It may be incomplete or already used. Ask for a new link and try again."
       >
         <Link href="/forgot-password" className={plumPrimary}>
           Request a new link

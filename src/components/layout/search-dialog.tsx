@@ -242,7 +242,7 @@ export function SearchDialog({
           className="pl-focus font-figtree flex h-11 w-full items-center gap-2 rounded-full bg-pl-sunken px-4 text-left text-sm leading-[22px] text-pl-muted transition-colors hover:bg-plum-100"
         >
           <Search className="size-5 shrink-0" aria-hidden />
-          <span className="truncate">Search patterns…</span>
+          <span className="truncate">Search the shop…</span>
         </button>
       ) : variant === "plum-icon" ? (
         <button
@@ -307,7 +307,7 @@ export function SearchDialog({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={onKeyDown}
-              placeholder="Search patterns…"
+              placeholder="Search the shop…"
               // 16px on the field itself: anything smaller and iOS zooms the
               // page on focus, which no amount of viewport meta prevents.
               className="h-14 min-w-0 flex-1 bg-transparent text-base text-pl-text outline-none placeholder:text-pl-muted"
@@ -406,7 +406,7 @@ export function SearchDialog({
                   onClick={() => setOpen(false)}
                   className="pl-focus mt-4 inline-block rounded-sm text-sm leading-[22px] font-bold text-plum-500 hover:underline"
                 >
-                  Browse all patterns
+                  Browse the shop
                 </Link>
               </div>
             ) : (
@@ -445,7 +445,7 @@ export function SearchDialog({
                 {results.products.length > 0 && (
                   <section>
                     <h2 className="px-3 py-2 text-[11px] leading-4 font-bold tracking-[0.08em] text-pl-muted uppercase">
-                      Patterns
+                      Products
                     </h2>
                     <ul>
                       {results.products.map((product) => {

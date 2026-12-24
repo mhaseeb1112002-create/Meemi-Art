@@ -31,7 +31,7 @@ export function PdpDifficulty({ result }: { result: DifficultyResult }) {
         id="pdp-difficulty-heading"
         className="text-base leading-[22px] font-bold tracking-[-0.005em] text-pl-text"
       >
-        Project difficulty
+        How hard is it?
       </h2>
 
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
@@ -48,7 +48,7 @@ export function PdpDifficulty({ result }: { result: DifficultyResult }) {
 
       <div
         role="meter"
-        aria-label="Project difficulty"
+        aria-label="How hard is it?"
         aria-valuemin={1}
         aria-valuemax={10}
         aria-valuenow={result.scoreTenths / 10}
@@ -75,7 +75,7 @@ export function PdpDifficulty({ result }: { result: DifficultyResult }) {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-pl-line py-3">
-          <dt className="text-sm leading-[22px] text-pl-muted">What makes it challenging</dt>
+          <dt className="text-sm leading-[22px] text-pl-muted">The tricky parts</dt>
           <dd>
             {result.challenges.length > 0 ? (
               <ul className="flex flex-col gap-1 text-base leading-[26px] text-pl-text">
@@ -89,7 +89,7 @@ export function PdpDifficulty({ result }: { result: DifficultyResult }) {
                 ))}
               </ul>
             ) : (
-              <p className="text-base leading-[26px] text-pl-text">No particularly demanding steps.</p>
+              <p className="text-base leading-[26px] text-pl-text">Nothing too tricky.</p>
             )}
           </dd>
         </div>
@@ -136,8 +136,7 @@ export function PdpDifficulty({ result }: { result: DifficultyResult }) {
             ))}
           </dl>
           <p className="text-sm leading-[22px] text-pl-muted">
-            Six ratings, weighted towards stitches, construction and shaping. A pattern is never scored more
-            than two points below its most demanding part.
+            We rate six things, such as stitches and shaping. The hardest part counts the most.
           </p>
         </div>
       </details>

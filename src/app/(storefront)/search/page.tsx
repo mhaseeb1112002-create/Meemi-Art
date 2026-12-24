@@ -11,7 +11,7 @@ import { parseFilters, buildBaseQuery } from "@/lib/shop-params";
 
 export const metadata: Metadata = {
   title: "Search",
-  description: "Search the Meemi Art collection of handmade crochet.",
+  description: "Search Meemi Art crochet patterns, templates and guides.",
   // Search result pages should not be indexed.
   robots: { index: false, follow: true },
 };
@@ -29,7 +29,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
           tone="plum"
           icon={Search}
           title="What are you looking for?"
-          description="Search by product name, brand or category — or browse the full collection."
+          description="Try a word like fox, flowers or wedding."
           action={
             <PlumButtonLink href="/shop" style="primary">
               Browse the shop

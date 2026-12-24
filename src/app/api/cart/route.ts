@@ -16,6 +16,6 @@ export async function GET() {
     });
   } catch (error) {
     console.error("[api/cart]", error);
-    return NextResponse.json({ error: "Unable to load your bag." }, { status: 500 });
+    return NextResponse.json({ error: "Unable to load your cart." }, { status: 500 });
   }
 }

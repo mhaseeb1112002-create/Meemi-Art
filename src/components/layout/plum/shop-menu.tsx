@@ -59,15 +59,14 @@ const CATEGORIES: readonly MenuCategory[] = SHOP_CATEGORIES.filter((spec) => !is
 const categoryHref = (slug: string) => `/c/${slug}`;
 
 /**
- * The design's FEATURED links. The shop has no Bestsellers, Bundles or Free
- * pages yet, so each goes to the nearest real listing rather than a 404 —
- * repoint them here when those pages exist.
+ * FEATURED links. Each label says what its page really shows. The design also
+ * draws Bestsellers, Bundles and Free patterns; the shop has none of those yet,
+ * so they are left out until there is a page that keeps the promise.
  */
 const FEATURED_LINKS = [
-  { key: "new", label: "New & drops", href: "/shop?sort=newest" },
-  { key: "best", label: "Bestsellers", href: "/shop?sort=rating" },
-  { key: "bundles", label: "Bundles", href: "/shop" },
-  { key: "free", label: "Free patterns", href: "/shop" },
+  { key: "new", label: "New in", href: "/shop?sort=newest" },
+  { key: "best", label: "Top rated", href: "/shop?sort=rating" },
+  { key: "free", label: "Free guides", href: "/learn" },
 ] as const;
 
 export type ShopMenuFeature = {
@@ -372,7 +371,7 @@ function FeatureCard({
         {feature ? (feature.isNew ? "NEW THIS MONTH" : "LATEST ARRIVAL") : "MEEMI ART"}
       </span>
       <span className="pl-display line-clamp-2 w-[244px] text-[26px] leading-[30px] font-bold text-pl-on-dark">
-        {feature ? feature.name : "Easy patterns, made with Meemi"}
+        {feature ? feature.name : "Make something you’re proud of"}
       </span>
       <span className="line-clamp-3 w-[244px] text-[15px] leading-[23px] text-plum-200">
         {feature

@@ -82,7 +82,7 @@ export default async function AdminSettingsPage() {
         <Row label="Name" value={siteConfig.name} />
         <Row label="Tagline" value={siteConfig.tagline} />
         <Row label="Support email" value={siteConfig.email} />
-        <Row label="Public URL" value={<span className="font-mono text-xs">{siteConfig.url}</span>} />
+        <Row label="Public URL" value={<span className="font-mono text-[0.8125rem]">{siteConfig.url}</span>} />
       </Panel>
 
       {/* No shipping panel. Meemi Art sells digital products delivered as a
@@ -111,7 +111,7 @@ export default async function AdminSettingsPage() {
             )
           }
         />
-        <Row label="API base" value={<span className="font-mono text-xs">{payments.apiBase}</span>} />
+        <Row label="API base" value={<span className="font-mono text-[0.8125rem]">{payments.apiBase}</span>} />
         <Row
           label="Client token type"
           value={
@@ -137,7 +137,7 @@ export default async function AdminSettingsPage() {
         <Row
           label="Credentials"
           value={
-            <span className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            <span className="flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem]">
               <Flag ok={payments.credentials.apiKey} label="PADDLE_API_KEY" />
               <Flag ok={payments.credentials.webhookSecret} label="PADDLE_WEBHOOK_SECRET" />
               <Flag ok={payments.credentials.clientToken} label="CLIENT_TOKEN" />
@@ -159,7 +159,7 @@ export default async function AdminSettingsPage() {
 
         <Row
           label="Webhook URL"
-          value={<span className="font-mono text-xs break-all">{payments.webhookUrl}</span>}
+          value={<span className="font-mono text-[0.8125rem] break-all">{payments.webhookUrl}</span>}
         />
         {/* Deliveries received is the only honest evidence the destination is
             wired up — configuration can look perfect and still not be saved in
@@ -190,7 +190,7 @@ export default async function AdminSettingsPage() {
         <Row
           label="Payments"
           value={
-            <span className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            <span className="flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem]">
               <span>Paid {payments.payments.paid}</span>
               <span>Pending {payments.payments.pending}</span>
               <span>Processing {payments.payments.processing}</span>
@@ -206,7 +206,7 @@ export default async function AdminSettingsPage() {
 
         <Row
           label="Required variables"
-          value={<span className="font-mono text-xs break-words">{payments.requiredVars}</span>}
+          value={<span className="font-mono text-[0.8125rem] break-words">{payments.requiredVars}</span>}
         />
 
         {/* Blockers, named. Anything listed here means checkout will refuse
@@ -216,7 +216,7 @@ export default async function AdminSettingsPage() {
             <p className="text-warning text-sm font-semibold">
               Not ready to take payments
             </p>
-            <ul className="text-body mt-1 list-disc space-y-1 pl-5 text-xs">
+            <ul className="text-body mt-1 list-disc space-y-1 pl-5 text-[0.8125rem]">
               {payments.problems.map((problem) => (
                 <li key={problem}>{problem}</li>
               ))}
@@ -246,7 +246,7 @@ export default async function AdminSettingsPage() {
             An order becomes paid because Paddle said so over a signed webhook —
             or, on the reconciliation page, because Paddle's own API confirmed
             it when asked directly. Never because someone clicked a button. */}
-        <p className="text-muted-foreground pt-2 text-xs">
+        <p className="text-muted-foreground pt-2 text-[0.8125rem]">
           Payment state is set only by verified Paddle webhooks. There is no manual
           override, by design.
         </p>
@@ -273,7 +273,7 @@ export default async function AdminSettingsPage() {
         <Row
           label="Required variables"
           value={
-            <span className="font-mono text-xs">
+            <span className="font-mono text-[0.8125rem]">
               CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
             </span>
           }
@@ -315,23 +315,23 @@ export default async function AdminSettingsPage() {
           }
         />
         <Row label="Brand" value={email.brand} />
-        <Row label="From" value={<span className="font-mono text-xs">{email.from}</span>} />
+        <Row label="From" value={<span className="font-mono text-[0.8125rem]">{email.from}</span>} />
         <Row
           label="Reply-To"
-          value={<span className="font-mono text-xs">{email.replyTo}</span>}
+          value={<span className="font-mono text-[0.8125rem]">{email.replyTo}</span>}
         />
         <Row
           label="Order notifications"
-          value={<span className="font-mono text-xs">{email.adminEmail}</span>}
+          value={<span className="font-mono text-[0.8125rem]">{email.adminEmail}</span>}
         />
         <Row
           label="Links in emails"
-          value={<span className="font-mono text-xs">{email.siteUrl}</span>}
+          value={<span className="font-mono text-[0.8125rem]">{email.siteUrl}</span>}
         />
         <Row
           label="Required variables"
           value={
-            <span className="font-mono text-xs">RESEND_API_KEY, EMAIL_FROM, EMAIL_REPLY_TO</span>
+            <span className="font-mono text-[0.8125rem]">RESEND_API_KEY, EMAIL_FROM, EMAIL_REPLY_TO</span>
           }
         />
       </Panel>

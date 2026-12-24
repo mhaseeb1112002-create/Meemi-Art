@@ -52,7 +52,9 @@ export function YarnDivider() {
           pathLength={1000}
           strokeDasharray={1000}
           strokeDashoffset={drawn ? 0 : 1000}
-          style={{ transition: "stroke-dashoffset 1600ms cubic-bezier(0.4, 0, 0.2, 1)" }}
+          style={{
+            transition: "stroke-dashoffset 1600ms cubic-bezier(0.4, 0, 0.2, 1)",
+          }}
         />
       </svg>
 

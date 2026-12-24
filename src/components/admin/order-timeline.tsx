@@ -109,7 +109,7 @@ export function AdminTimeline({
               {event.href ? (
                 <Link
                   href={event.href}
-                  className="block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                  className="block rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                 >
                   <span className="block text-sm font-medium text-foreground transition-colors duration-150 group-hover/event:text-brand-700">
                     {event.title}
@@ -122,11 +122,11 @@ export function AdminTimeline({
               {event.detail && (
                 // Long provider strings, product names and order numbers wrap
                 // rather than widening the card on a phone.
-                <p className="mt-0.5 text-xs leading-relaxed break-words text-muted-foreground">
+                <p className="mt-0.5 text-[0.8125rem] leading-relaxed break-words text-muted-foreground">
                   {event.detail}
                 </p>
               )}
-              <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground/80">
+              <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
                 <Clock className="size-3 shrink-0" aria-hidden />
                 <time dateTime={event.at.toISOString()} className="tabular-nums">
                   {event.at.toLocaleString("en-US", {

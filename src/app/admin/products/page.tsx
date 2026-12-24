@@ -182,7 +182,7 @@ export default async function AdminProductsPage({
                         {formatMoney(product.priceCents)}
                       </span>
                       {product.compareAtCents && (
-                        <span className="ml-1.5 text-xs text-muted-foreground line-through">
+                        <span className="ml-1.5 text-[0.8125rem] text-muted-foreground line-through">
                           {formatMoney(product.compareAtCents)}
                         </span>
                       )}
@@ -194,11 +194,11 @@ export default async function AdminProductsPage({
                         nothing. */}
                     <td data-label="File" className="max-xl:hidden">
                       {product.hasFile ? (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-[0.8125rem] text-muted-foreground">
                           {product.asset ? formatBytes(product.asset.bytes) : "—"}
                         </span>
                       ) : (
-                        <span className="text-xs font-medium text-destructive">
+                        <span className="text-[0.8125rem] font-medium text-destructive">
                           No file
                         </span>
                       )}
@@ -207,7 +207,7 @@ export default async function AdminProductsPage({
                     <td data-label="Status">
                       <span
                         className={cn(
-                          "inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset",
+                          "inline-flex items-center rounded-full px-2.5 py-1 text-[0.8125rem] font-medium ring-1 ring-inset",
                           product.isActive
                             ? "bg-emerald-50 text-emerald-800 ring-emerald-200"
                             : "bg-slate-100 text-slate-700 ring-slate-200",

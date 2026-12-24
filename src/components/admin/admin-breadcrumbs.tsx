@@ -54,7 +54,7 @@ export function AdminBreadcrumbs() {
               <>
                 <Link
                   href={crumb.href}
-                  className="truncate rounded-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                  className="truncate rounded-md text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                 >
                   {crumb.label}
                 </Link>

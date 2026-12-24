@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/brand/breadcrumbs";
+import { ScallopTrim } from "@/components/ui/scallop-trim";
 import type { ShopCategorySpec } from "@/lib/shop-categories";
 import { cn } from "@/lib/utils";
 
@@ -78,7 +79,8 @@ export function CategoryHead({
 }) {
   return (
     <>
-      <section className={cn("font-figtree", spec?.tint ?? FALLBACK_TINT)}>
+      <section className={cn("font-figtree relative mb-6", spec?.tint ?? FALLBACK_TINT)}>
+        <ScallopTrim className={spec?.tint ?? FALLBACK_TINT} />
         <div className="relative mx-auto w-full max-w-[1280px] px-4 pt-5 pb-4 sm:px-6 lg:px-8 lg:pt-8 lg:pb-7">
           <div className="flex flex-col items-start gap-2 pr-20 lg:gap-3 lg:pr-0">
             <Breadcrumbs items={crumbs} variant="plum" />

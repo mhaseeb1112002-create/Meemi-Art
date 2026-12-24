@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Breadcrumbs } from "@/components/brand/breadcrumbs";
 import { ContentPage, ContentSection } from "@/components/layout/content-page";
 import { LAST_UPDATED } from "@/lib/legal";
 import { siteConfig } from "@/lib/config";
@@ -33,13 +32,11 @@ export const metadata: Metadata = {
 export default function RefundsPage() {
   return (
     <>
-      <div className="container-page max-w-3xl pt-8">
-        <Breadcrumbs items={[{ label: "Refunds & Cancellations" }]} />
-      </div>
 
       <ContentPage
+        crumbs={[{ label: "Refunds & Cancellations" }]}
         title="Refund & Cancellation Policy"
-        intro={`Meemi Art sells digital products that are delivered immediately. That changes how refunds work, so this page sets out exactly where you stand. Last updated ${LAST_UPDATED}.`}
+        intro={`If a file is faulty, won't open or isn't what we described, we refund you. Here is how it works. Last updated ${LAST_UPDATED}.`}
       >
 
         <ContentSection title="Digital products, delivered immediately">
@@ -102,8 +99,7 @@ export default function RefundsPage() {
         <ContentSection title="Cancelling an order">
           <p>
             You can abandon a checkout at any point before you pay, and nothing is
-            charged. An unpaid order simply stays unpaid, and your basket is left as it
-            was so you can come back to it.
+            charged. An unpaid order simply stays unpaid, and your cart is left as it was so you can come back to it.
           </p>
           <p>
             Once payment is confirmed and the download is available, the order can no

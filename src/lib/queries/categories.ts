@@ -43,7 +43,10 @@ export const getAllCategories = cache(async () => {
       slug: true,
       image: true,
       description: true,
-      _count: { select: { products: { where: { isActive: true } } } },
+      // Same rule as the listing: active, with a file behind it.
+      _count: {
+        select: { products: { where: { isActive: true, asset: { isNot: null } } } },
+      },
     },
   });
 });

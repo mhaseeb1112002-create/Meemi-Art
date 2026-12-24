@@ -62,7 +62,7 @@ export default async function AdminOrderPage({
           <p className="admin-eyebrow">Total</p>
           <p className="text-lg font-semibold text-foreground tabular-nums">
             {formatMoney(order.totalCents)}
-            <span className="ml-1.5 text-xs font-normal text-muted-foreground">
+            <span className="ml-1.5 text-[0.8125rem] font-normal text-muted-foreground">
               {order.currency}
             </span>
           </p>
@@ -111,7 +111,7 @@ export default async function AdminOrderPage({
 
             <div className="mt-4 border-t border-border pt-4">
               {deletionBlocked ? (
-                <p className="text-xs leading-relaxed text-muted-foreground">
+                <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
                   <span className="font-medium text-foreground">Protected order.</span>{" "}
                   {deletionBlocked}
                 </p>
@@ -123,7 +123,7 @@ export default async function AdminOrderPage({
                     variant="detail"
                     redirectTo="/admin/orders"
                   />
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">
                     Permanently removes this unpaid order and its line items.
                     Cannot be undone.
                   </p>
@@ -172,7 +172,7 @@ export default async function AdminOrderPage({
                 {order.payment.failureReason && (
                   <div>
                     <dt className="text-muted-foreground">Failure reason</dt>
-                    <dd className="mt-1 text-xs leading-relaxed break-words text-destructive">
+                    <dd className="mt-1 text-[0.8125rem] leading-relaxed break-words text-destructive">
                       {order.payment.failureReason}
                     </dd>
                   </div>
@@ -203,7 +203,7 @@ export default async function AdminOrderPage({
                       </span>
                     )}
                     {!order.user && (
-                      <span className="block text-xs text-muted-foreground">
+                      <span className="block text-[0.8125rem] text-muted-foreground">
                         Guest checkout
                       </span>
                     )}

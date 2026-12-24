@@ -9,7 +9,7 @@ import type { ProductCardData } from "@/lib/queries/products";
  *
  * The design says "Bestsellers this month". The shop has no sales ranking worth
  * printing as a claim (`getBestSellers` falls back to ratings when nothing has
- * sold, and counts unpaid orders), so this is "New patterns": the newest
+ * sold, and counts unpaid orders), so this is "New in the shop": the newest
  * products, which is simply true. The cards are the same ones the shop uses,
  * with their real photographs, prices, save hearts and Add buttons.
  */
@@ -19,11 +19,14 @@ export function LatestPatterns({ products }: { products: ProductCardData[] }) {
   return (
     <section
       aria-labelledby="home-latest"
-      className="font-figtree mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-8 lg:py-14"
+      className="font-figtree mx-auto w-full max-w-[1280px] px-4 pt-8 pb-20 sm:px-8 lg:pt-12 lg:pb-28"
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h2 id="home-latest" className="pl-display pl-h2">
-          New patterns
+        <h2
+          id="home-latest"
+          className="pl-display pl-h2 lg:!text-[44px] lg:!leading-[48px]"
+        >
+          New in the shop
         </h2>
         <Link
           href="/shop"

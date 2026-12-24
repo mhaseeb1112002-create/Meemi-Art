@@ -57,7 +57,7 @@ export async function addToCartBySlug(input: {
 export async function addToCart(input: {
   productId: string;
   quantity: number;
-}): Promise<ActionResult<{ itemCount: number }>> {
+}): Promise<ActionResult<{ itemCount: number; alreadyInCart?: boolean }>> {
   const parsed = addToCartSchema.safeParse(input);
   if (!parsed.success) {
     return fail(parsed.error.issues[0]?.message ?? "That selection isn't valid.");
@@ -79,8 +79,11 @@ export async function addToCart(input: {
   const desired = (existing?.quantity ?? 0) + quantity;
   const capped = Math.min(desired, commerceConfig.maxQuantityPerItem);
 
-  if (existing && capped === existing.quantity) {
-    return fail(`Limit ${commerceConfig.maxQuantityPerItem} per item.`);
+  // Already in the cart is what the shopper asked for, not an error: the cart
+  // opens, or checkout continues, with the one copy they need.
+  if (existing && existing.quantity >= capped) {
+    const current = await prisma.cartItem.aggregate({ where: { cartId }, _sum: { quantity: true } });
+    return { ok: true, data: { itemCount: current._sum.quantity ?? 0, alreadyInCart: true } };
   }
 
   await prisma.cartItem.upsert({
@@ -127,7 +130,7 @@ export async function updateCartItem(input: {
     where: { id: itemId, cartId },
     select: { id: true, productId: true },
   });
-  if (!item) return fail("That item is no longer in your bag.");
+  if (!item) return fail("That item is no longer in your cart.");
 
   if (quantity === 0) {
     await prisma.cartItem.delete({ where: { id: item.id } });
@@ -139,7 +142,7 @@ export async function updateCartItem(input: {
   if (!(await isSellable(item.productId))) {
     await prisma.cartItem.delete({ where: { id: item.id } });
     revalidatePath("/cart");
-    return fail("That item is no longer available and has been removed from your bag.");
+    return fail("That item is no longer available and has been removed from your cart.");
   }
 
   await prisma.cartItem.update({ where: { id: item.id }, data: { quantity } });
@@ -155,7 +158,7 @@ export async function removeCartItem(itemId: string): Promise<ActionResult> {
     where: { id: itemId, cartId },
     select: { id: true },
   });
-  if (!item) return fail("That item is no longer in your bag.");
+  if (!item) return fail("That item is no longer in your cart.");
 
   await prisma.cartItem.delete({ where: { id: item.id } });
   revalidatePath("/cart");
@@ -178,7 +181,7 @@ export async function applyCoupon(code: string): Promise<ActionResult<{ code: st
   }
 
   const cart = await getCart();
-  if (cart.lines.length === 0) return fail("Add something to your bag first.");
+  if (cart.lines.length === 0) return fail("Add something to your cart first.");
 
   const result = await validateCoupon(parsed.data, cart.totals.subtotalCents);
   if (!result.ok) return fail(result.error);

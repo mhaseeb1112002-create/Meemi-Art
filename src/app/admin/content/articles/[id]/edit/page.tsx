@@ -61,7 +61,7 @@ export default async function EditArticlePage({ params }: PageProps<"/admin/cont
       />
 
       {article.status === "PUBLISHED" && (
-        <p className="text-body mt-6 text-xs">
+        <p className="text-body mt-6 text-[0.8125rem]">
           Live at{" "}
           <Link href={`/blog/${article.slug}`} className="text-royal-600 underline underline-offset-4">
             /blog/{article.slug}

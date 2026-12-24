@@ -33,7 +33,7 @@ export default async function AccountOrdersPage({
         <EmptyState
           icon={Package}
           title="No orders yet"
-          description="Once you've placed an order you'll be able to track it here from confirmation through to delivery."
+          description="When you buy something, your receipt will be here."
           action={
             <ButtonLink href="/shop" variant="brand" size="pill">
               Browse the shop

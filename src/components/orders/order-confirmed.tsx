@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
@@ -9,16 +10,13 @@ import { duration, ease, fadeUp, staggerContainer } from "@/lib/motion";
 /**
  * The moment an order lands — Plum Studio "Order success" (28:2946).
  *
- * A centred panel: a plum tick that draws itself in, a large Bricolage heading,
- * what happens next, then the ways onward. It is a beat of acknowledgement, not
+ * A centred panel: Meemi (or a plum tick while payment is still being confirmed),
+ * a large Bricolage heading, the files, then the ways onward. It is a beat of acknowledgement, not
  * a celebration — no confetti, no bounce, nothing that has to finish before the
  * shopper can read their order number.
  *
- * The design opens on a mascot illustration and lists each file with its own
- * download button, and closes on a "Makers who bought this also liked" rail.
- * The tick stands in for the mascot; the files are listed, with their download
- * links, in the order view directly beneath; and there is no "also liked"
- * recommendation to show, so that rail is not drawn.
+ * As in the design, each file has its own download button here, so nobody has
+ * to go and find another page to get what they just paid for.
  *
  * The panel is a client component only because of this animation; the order
  * data it displays is still rendered on the server and passed through.
@@ -27,10 +25,13 @@ export function OrderConfirmed({
   heading,
   children,
   actions,
+  celebrate = false,
 }: {
   heading: ReactNode;
   children: ReactNode;
   actions: ReactNode;
+  /** Payment is confirmed: Meemi on her doily takes the place of the tick. */
+  celebrate?: boolean;
 }) {
   return (
     <motion.div
@@ -46,9 +47,26 @@ export function OrderConfirmed({
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: duration.slow, ease: ease.enter }}
-        className="mx-auto flex size-16 items-center justify-center rounded-full bg-plum-500 text-pl-on-dark"
+        className={
+          celebrate
+            ? "relative mx-auto block size-[200px] sm:size-[240px]"
+            : "mx-auto flex size-16 items-center justify-center rounded-full bg-plum-500 text-pl-on-dark"
+        }
       >
-        <Check className="size-8" strokeWidth={3} />
+        {celebrate ? (
+          <>
+            <Image src="/home/plum/doily.svg" alt="" fill unoptimized />
+            <Image
+              src="/home/plum/meemi-celebrate.svg"
+              alt=""
+              fill
+              unoptimized
+              className="object-contain p-[14%]"
+            />
+          </>
+        ) : (
+          <Check className="size-8" strokeWidth={3} />
+        )}
       </motion.span>
 
       <motion.h1
@@ -70,7 +88,7 @@ export function OrderConfirmed({
       <motion.div
         data-reveal
         variants={fadeUp}
-        className="mt-6 flex flex-wrap justify-center gap-3"
+        className="mt-7"
       >
         {actions}
       </motion.div>

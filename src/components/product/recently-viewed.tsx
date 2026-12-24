@@ -54,13 +54,13 @@ export function RecentlyViewed({ currentSlug }: { currentSlug: string }) {
   if (products !== null && products.length === 0) return null;
 
   return (
-    <section className="section-y border-t border-border">
-      <div className="container-page">
-        <h2 className="heading-section mb-8">Recently viewed</h2>
+    <section className="font-figtree bg-pl-page pb-20">
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <h2 className="pl-display pl-h2 mb-6">Recently viewed</h2>
         {products === null ? (
           <ProductGridSkeleton count={4} columns={4} />
         ) : (
-          <ProductGrid products={products} columns={4} />
+          <ProductGrid products={products} variant="plum" className="lg:grid-cols-4 lg:gap-6" />
         )}
       </div>
     </section>

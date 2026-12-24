@@ -35,7 +35,7 @@ export async function subscribeToNewsletter(
       const key = String(issue.path[0] ?? "");
       if (key && !fieldErrors[key]) fieldErrors[key] = issue.message;
     }
-    return { ok: false, error: "Check the details below.", fieldErrors };
+    return { ok: false, error: "Something is missing. Please check the fields below.", fieldErrors };
   }
 
   console.info(

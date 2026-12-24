@@ -3,10 +3,15 @@ import type { Metadata } from "next";
 import { PlumHero, type HeroProduct } from "@/components/home/plum/plum-hero";
 import { CategoryTiles } from "@/components/home/plum/category-tiles";
 import { LatestPatterns } from "@/components/home/plum/latest-patterns";
+import { WhyBand } from "@/components/home/plum/why-band";
+import { WeddingBand } from "@/components/home/plum/wedding-band";
 import { HowItWorks } from "@/components/home/plum/how-it-works";
+import { MakerReviews } from "@/components/home/plum/maker-reviews";
 import { GuidesBand } from "@/components/home/plum/guides-band";
 import { getCategoriesWithListedCounts } from "@/lib/queries/categories";
-import { getNewArrivals } from "@/lib/queries/products";
+import { getLatestReviews } from "@/lib/queries/reviews";
+import { getNewArrivals, getNewestInCategory } from "@/lib/queries/products";
+import { productNoun } from "@/lib/product-noun";
 import { isAssistantConfigured } from "@/lib/ai/client";
 
 export const metadata: Metadata = {
@@ -15,7 +20,7 @@ export const metadata: Metadata = {
   // are the SEO copy as supplied, used verbatim.
   title: { absolute: "Crochet Patterns for Beginners | Meemi Art" },
   description:
-    "Easy crochet patterns with photos for every round, test-crocheted before they go live. Christmas, dog and beginner patterns with instant PDF download.",
+    "Easy crochet patterns for beginners, test-crocheted before they go live, plus Canva wedding website templates. Instant download.",
   alternates: { canonical: "/" },
 };
 
@@ -38,17 +43,24 @@ export default async function HomePage() {
   // The five category tiles are fixed by the design. CategoryTiles pairs each
   // with its category by slug and counts only products the category page will
   // actually list.
-  const [categories, latest] = await Promise.all([
+  const [categories, newest, wedding, reviews] = await Promise.all([
     getCategoriesWithListedCounts(),
-    getNewArrivals(4),
+    getNewArrivals(24),
+    getNewestInCategory("wedding-templates"),
+    getLatestReviews(3),
   ]);
 
-  // The hero's "what should Meemi make?" chips: the newest products, three at
-  // most, as the design draws three.
-  const heroProducts: HeroProduct[] = latest.slice(0, 3).map((product) => ({
+  const latest = newest.slice(0, 4);
+  const crochet = newest.filter((product) => productNoun(product) === "pattern").slice(0, 3);
+
+  // The hero's "what should Meemi make?" chips: the newest crochet patterns,
+  // three at most. Meemi crochets, so a book or a wedding template is not
+  // offered as something she makes; those have their own sections below.
+  const heroProducts: HeroProduct[] = (crochet.length > 0 ? crochet : latest).slice(0, 3).map((product) => ({
     id: product.id,
     name: product.name,
     slug: product.slug,
+    categorySlug: product.categorySlug,
     priceCents: product.priceCents,
     imageUrl: product.imageUrl,
     imageAlt: product.imageAlt,
@@ -59,16 +71,30 @@ export default async function HomePage() {
     <div data-fill className="font-figtree w-full bg-pl-page text-pl-text">
       <PlumHero
         products={heroProducts}
+        hasWedding={wedding.length > 0}
         askMeemi={isAssistantConfigured() || process.env.NODE_ENV === "development"}
       />
       <CategoryTiles
         categories={categories.map((category) => ({
           slug: category.slug,
           productCount: category._count.products,
+          photos: (category.slug === "wedding-templates"
+            ? wedding
+            : category.slug === "crochet-patterns"
+              ? crochet
+              : category.slug === "ebooks-guides"
+                ? newest.filter((product) => productNoun(product) === "book")
+                : []
+          ).flatMap((product) =>
+            product.imageUrl ? [{ src: product.imageUrl, alt: product.imageAlt }] : [],
+          ),
         }))}
       />
       <LatestPatterns products={latest} />
+      <WhyBand />
+      <WeddingBand products={wedding} />
       <HowItWorks />
+      <MakerReviews reviews={reviews} />
       <GuidesBand />
     </div>
   );

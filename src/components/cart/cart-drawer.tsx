@@ -4,7 +4,14 @@ import { useCallback, useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ShoppingBag, Trash2, Loader2, AlertCircle, Lock, X } from "lucide-react";
+import {
+  ShoppingBag,
+  Trash2,
+  Loader2,
+  AlertCircle,
+  Lock,
+  X,
+} from "lucide-react";
 import { toast } from "sonner";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -48,7 +55,7 @@ export function CartDrawer() {
       setError(null);
       setCount(data.itemCount);
     } catch {
-      setError("We couldn't load your bag. Please try again.");
+      setError("We couldn't load your cart. Please try again.");
     }
   }, [setCount]);
 
@@ -84,7 +91,7 @@ export function CartDrawer() {
       if (!result.ok) {
         toast.error(result.error);
       } else {
-        toast.success(`${name} removed from your bag`);
+        toast.success(`${name} removed from your cart`);
       }
       await load();
       router.refresh();
@@ -109,12 +116,12 @@ export function CartDrawer() {
             {cart && cart.itemCount > 0 && <span> ({cart.itemCount})</span>}
           </SheetTitle>
           <SheetDescription className="sr-only">
-            Review the items in your bag, change quantities, or go to checkout.
+            Review the items in your cart, change quantities, or go to checkout.
           </SheetDescription>
           <button
             type="button"
             onClick={close}
-            aria-label="Close bag"
+            aria-label="Close cart"
             className="pl-focus inline-flex size-11 items-center justify-center rounded-full text-pl-text transition-colors hover:bg-plum-100"
           >
             <X className="size-6" aria-hidden />
@@ -151,7 +158,7 @@ export function CartDrawer() {
               tone="plum"
               variant="inline"
               icon={ShoppingBag}
-              title="Your bag is empty"
+              title="Your cart is empty"
               description="Once you add something you like, it'll show up here."
               action={
                 <Link
@@ -187,7 +194,7 @@ export function CartDrawer() {
                           alt={line.name}
                           fill
                           sizes="64px"
-                          className="object-contain p-1.5"
+                          className="object-cover"
                         />
                       )}
                     </Link>
@@ -211,19 +218,23 @@ export function CartDrawer() {
                       )}
 
                       <div className="mt-1 flex items-center gap-3">
-                        <QuantityStepper
-                          size="sm"
-                          value={line.quantity}
-                          max={commerceConfig.maxQuantityPerItem}
-                          disabled={pending || !line.isAvailable}
-                          label={line.name}
-                          onChange={(quantity) => changeQuantity(line.id, quantity)}
-                        />
+                        {line.quantity > commerceConfig.maxQuantityPerItem && (
+                          <QuantityStepper
+                            size="sm"
+                            value={line.quantity}
+                            max={line.quantity}
+                            disabled={pending || !line.isAvailable}
+                            label={line.name}
+                            onChange={(quantity) =>
+                              changeQuantity(line.id, quantity)
+                            }
+                          />
+                        )}
                         <button
                           type="button"
                           onClick={() => remove(line.id, line.name)}
                           disabled={pending}
-                          aria-label={`Remove ${line.name} from bag`}
+                          aria-label={`Remove ${line.name} from cart`}
                           className="pl-focus inline-flex min-h-11 items-center gap-1 rounded-sm text-[13px] leading-[18px] font-medium text-pl-muted transition-colors hover:text-pl-text disabled:opacity-60"
                         >
                           <Trash2 className="size-4" aria-hidden />
@@ -270,22 +281,33 @@ export function CartDrawer() {
             <Link
               href="/checkout"
               onClick={close}
-              className={plumButtonClass({ style: "buy", size: "lg", className: "w-full" })}
+              className={plumButtonClass({
+                style: "buy",
+                size: "lg",
+                className: "w-full",
+              })}
             >
-              {pending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
+              {pending ? (
+                <Loader2 className="size-5 animate-spin" aria-hidden />
+              ) : null}
               Checkout · {formatMoney(cart.totals.totalCents)}
               <Lock className="size-5" aria-hidden />
             </Link>
             <Link
               href="/cart"
               onClick={close}
-              className={plumButtonClass({ style: "secondary", size: "md", className: "w-full" })}
+              className={plumButtonClass({
+                style: "secondary",
+                size: "md",
+                className: "w-full",
+              })}
             >
-              View bag
+              View cart
             </Link>
 
             <p className="text-[13px] leading-[18px] font-medium text-pl-muted">
-              Instant download after payment. Any local tax is added at checkout.
+              Instant download after payment. Any local tax is added at
+              checkout.
             </p>
           </SheetFooter>
         )}
@@ -293,4 +315,3 @@ export function CartDrawer() {
     </Sheet>
   );
 }
-

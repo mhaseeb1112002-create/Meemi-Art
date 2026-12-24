@@ -48,7 +48,7 @@ export default async function VerifyEmailPage({
         }
       >
         <Link href="/shop" className={plumPrimary}>
-          Browse patterns
+          Browse the shop
         </Link>
         <Link href="/account" className={plumSecondary}>
           Go to my account
@@ -60,18 +60,18 @@ export default async function VerifyEmailPage({
   const copy = {
     invalid: {
       Icon: CircleAlert,
-      title: "This link isn't valid",
-      body: "The link may have been copied incorrectly. Request a new one below and we'll send a fresh link.",
+      title: "This link doesn't work",
+      body: "It may be incomplete. Ask for a new link below.",
     },
     expired: {
       Icon: Clock,
       title: "This link has expired",
-      body: "Verification links are short-lived for security. Request a new one below.",
+      body: "To keep your account safe, links only work for a short time. Ask for a new one below.",
     },
     used: {
       Icon: CircleAlert,
       title: "This link has already been used",
-      body: "Each link works once. If your account still isn't verified, request a new link below.",
+      body: "Each link works once. If you still can't log in, ask for a new link below.",
     },
   }[result.reason];
 

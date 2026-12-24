@@ -4,7 +4,10 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { X } from "lucide-react";
 
-import { CategoryHead, type CategoryChip } from "@/components/category/category-head";
+import {
+  CategoryHead,
+  type CategoryChip,
+} from "@/components/category/category-head";
 import { CategoryFilters } from "@/components/category/category-filters";
 import { activePriceChip } from "@/components/category/price-chips";
 import { CategoryToolbar } from "@/components/category/category-toolbar";
@@ -14,20 +17,36 @@ import { removedPageDestination } from "@/lib/seo/redirects";
 import { ProductGrid } from "@/components/product/product-grid";
 import { PlumButtonLink } from "@/components/ui/plum-button";
 import { SORT_OPTIONS, siteConfig } from "@/lib/config";
-import { getCategoryPage, type CategoryPageData } from "@/lib/queries/categories";
+import {
+  getCategoryPage,
+  type CategoryPageData,
+} from "@/lib/queries/categories";
 import { getSkillIndex, parseSkill } from "@/lib/queries/category-facets";
 import { listProducts } from "@/lib/queries/products";
-import { buildBaseQuery, isFacetedView, parseFilters, type RawSearchParams } from "@/lib/shop-params";
+import {
+  buildBaseQuery,
+  isFacetedView,
+  parseFilters,
+  type RawSearchParams,
+} from "@/lib/shop-params";
 import { shopCategoryFor } from "@/lib/shop-categories";
+import { cn } from "@/lib/utils";
+
+/** Below this many products, a category is a glance, not a search. */
+const FILTERS_FROM = 6;
 
 type CategoryRoute = { slug: string; sub?: string };
 
 /** "Crochet patterns" → "crochet patterns"; "eBooks & guides" stays as it is. */
-const inSentence = (name: string) => name.charAt(0).toLowerCase() + name.slice(1);
+const inSentence = (name: string) =>
+  name.charAt(0).toLowerCase() + name.slice(1);
 
 function nounsFor(slug: string) {
   const spec = shopCategoryFor(slug);
-  return { singular: spec?.singular ?? "product", plural: spec?.plural ?? "products" };
+  return {
+    singular: spec?.singular ?? "product",
+    plural: spec?.plural ?? "products",
+  };
 }
 
 const countLabel = (count: number, slug: string) => {
@@ -39,7 +58,11 @@ function first(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
-function hrefFor(base: string, raw: RawSearchParams, overrides: Record<string, string | null> = {}) {
+function hrefFor(
+  base: string,
+  raw: RawSearchParams,
+  overrides: Record<string, string | null> = {},
+) {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(raw)) {
     const single = first(value);
@@ -53,14 +76,23 @@ function hrefFor(base: string, raw: RawSearchParams, overrides: Record<string, s
   return query ? `${base}?${query}` : base;
 }
 
-const pathFor = ({ slug, sub }: CategoryRoute) => (sub ? `/c/${slug}/${sub}` : `/c/${slug}`);
+const pathFor = ({ slug, sub }: CategoryRoute) =>
+  sub ? `/c/${slug}/${sub}` : `/c/${slug}`;
 
 function leadFor(data: CategoryPageData) {
-  const description = (data.sub?.description ?? data.category.description)?.trim();
-  const sentence = description && !/[.!?]$/.test(description) ? `${description}.` : description;
-  if (data.currentCount === 0) return sentence ?? "Nothing is listed here yet.";
-  const count = `${countLabel(data.currentCount, data.category.slug)} · instant download`;
-  return sentence ? `${sentence} ${count}` : count;
+  const description = (
+    data.sub
+      ? data.sub.description
+      : data.category.description || shopCategoryFor(data.category.slug)?.intro
+  )?.trim();
+  const sentence =
+    description && !/[.!?]$/.test(description)
+      ? `${description}.`
+      : description;
+  if (data.currentCount === 0) return sentence ?? "There is nothing here yet.";
+  const count = `${countLabel(data.currentCount, data.category.slug)} · download right away`;
+  // The toolbar below already gives the count, so a real description stands alone.
+  return sentence ?? count;
 }
 
 /**
@@ -79,16 +111,21 @@ export async function categoryMetadata(
 ): Promise<Metadata> {
   const lookup = await getCategoryPage(route.slug, route.sub);
   if (lookup.status !== "ok") {
-    return { title: "Category not found", robots: { index: false, follow: false } };
+    return {
+      title: "Category not found",
+      robots: { index: false, follow: false },
+    };
   }
 
   const { data } = lookup;
-  const title = data.sub ? `${data.sub.name} — ${data.category.name}` : data.category.name;
+  const title = data.sub
+    ? `${data.sub.name} — ${data.category.name}`
+    : data.category.name;
   const path = pathFor({ slug: data.category.slug, sub: data.sub?.slug });
   const description =
     (data.sub?.description ?? data.category.description)?.trim() ||
     (data.currentCount > 0
-      ? `${countLabel(data.currentCount, data.category.slug)} from ${siteConfig.name}. Instant download.`
+      ? `${countLabel(data.currentCount, data.category.slug)} from ${siteConfig.name}. Download right away.`
       : `${title} from ${siteConfig.name} — coming soon.`);
   const indexable = !isFacetedView(raw) && data.currentCount > 0;
 
@@ -96,14 +133,18 @@ export async function categoryMetadata(
     title,
     description,
     alternates: { canonical: path },
-    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
+    robots: indexable
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     openGraph: {
       type: "website",
       siteName: siteConfig.name,
       title: `${title} | ${siteConfig.name}`,
       description,
       url: `${siteConfig.url}${path}`,
-      images: data.category.image ? [{ url: data.category.image, alt: data.category.name }] : undefined,
+      images: data.category.image
+        ? [{ url: data.category.image, alt: data.category.name }]
+        : undefined,
     },
     twitter: {
       card: "summary_large_image",
@@ -141,7 +182,9 @@ function EmptyPanel({
   return (
     <div className="font-figtree flex flex-col items-center gap-3.5 py-10 text-center">
       <Scene src={scene} />
-      <h2 className="pl-display max-w-[560px] text-[26px] leading-[normal] font-bold">{title}</h2>
+      <h2 className="pl-display max-w-[560px] text-[26px] leading-[normal] font-bold">
+        {title}
+      </h2>
       <p className="pl-body max-w-[520px] text-pl-muted">{body}</p>
       <div className="flex w-full max-w-[420px] flex-col gap-2.5 sm:w-auto sm:max-w-none sm:flex-row">
         {children}
@@ -193,7 +236,11 @@ export async function CategoryView({
   const chips: CategoryChip[] =
     data.subs.length > 0
       ? [
-          { label: `All (${data.totalCount})`, href: `/c/${root.slug}`, selected: !data.sub },
+          {
+            label: `All (${data.totalCount})`,
+            href: `/c/${root.slug}`,
+            selected: !data.sub,
+          },
           ...data.subs.map((sub) => ({
             label: `${sub.name} (${sub.count})`,
             href: `/c/${root.slug}/${sub.slug}`,
@@ -206,7 +253,9 @@ export async function CategoryView({
     <CategoryHead
       crumbs={[
         { label: "Shop", href: "/shop" },
-        data.sub ? { label: root.name, href: `/c/${root.slug}` } : { label: root.name },
+        data.sub
+          ? { label: root.name, href: `/c/${root.slug}` }
+          : { label: root.name },
         ...(data.sub ? [{ label: data.sub.name }] : []),
       ]}
       title={title}
@@ -229,24 +278,34 @@ export async function CategoryView({
               title={`New ${data.sub ? inSentence(title) : plural} are on the way`}
               body={
                 ready.products.length > 0
-                  ? `Nothing in ${inSentence(title)} is listed yet. In the meantime, these are ready to download.`
-                  : `Nothing in ${inSentence(title)} is listed yet. Check back soon.`
+                  ? `We are still working on these. Here is what you can download today.`
+                  : `We are still working on these. Please check back soon.`
               }
             >
               <PlumButtonLink href="/shop" style="primary" size="lg">
                 Browse the shop
               </PlumButtonLink>
               <PlumButtonLink href="/learn" style="secondary" size="lg">
-                Explore free guides
+                See the free guides
               </PlumButtonLink>
             </EmptyPanel>
 
             {ready.products.length > 0 && (
-              <section aria-labelledby="ready-now" className="mx-auto mt-6 max-w-[928px]">
-                <h2 id="ready-now" className="pl-display mb-5 text-[22px] leading-[26px] font-bold">
+              <section
+                aria-labelledby="ready-now"
+                className="mx-auto mt-6 max-w-[928px]"
+              >
+                <h2
+                  id="ready-now"
+                  className="pl-display mb-5 text-[22px] leading-[26px] font-bold"
+                >
                   Ready to download now
                 </h2>
-                <ProductGrid variant="plum" products={ready.products.slice(0, 3)} priorityCount={3} />
+                <ProductGrid
+                  variant="plum"
+                  products={ready.products.slice(0, 3)}
+                  priorityCount={3}
+                />
               </section>
             )}
           </div>
@@ -260,7 +319,11 @@ export async function CategoryView({
   const selectedSkill = parseSkill(raw.skill);
   const index = await getSkillIndex(data.listingSlugs);
   const productIds = selectedSkill.length
-    ? [...new Set(selectedSkill.flatMap((value) => index.idsByLevel[value] ?? []))]
+    ? [
+        ...new Set(
+          selectedSkill.flatMap((value) => index.idsByLevel[value] ?? []),
+        ),
+      ]
     : undefined;
 
   const result = await listProducts(
@@ -270,7 +333,8 @@ export async function CategoryView({
 
   const skillOptions = index.facets;
   const sortLabel =
-    SORT_OPTIONS.find((option) => option.value === filters.sort)?.label ?? "Newest";
+    SORT_OPTIONS.find((option) => option.value === filters.sort)?.label ??
+    "Newest";
 
   // The filters in force, each with the URL that removes just that one.
   const active: { key: string; label: string; remove: string }[] = [
@@ -284,18 +348,55 @@ export async function CategoryView({
     ...(() => {
       const chip = activePriceChip(first(raw.minPrice), first(raw.maxPrice));
       return chip
-        ? [{ key: "price", label: chip.label, remove: hrefFor(base, raw, { minPrice: null, maxPrice: null }) }]
+        ? [
+            {
+              key: "price",
+              label: chip.label,
+              remove: hrefFor(base, raw, { minPrice: null, maxPrice: null }),
+            },
+          ]
         : first(raw.minPrice) || first(raw.maxPrice)
-          ? [{ key: "price", label: "Price range", remove: hrefFor(base, raw, { minPrice: null, maxPrice: null }) }]
+          ? [
+              {
+                key: "price",
+                label: "Price range",
+                remove: hrefFor(base, raw, { minPrice: null, maxPrice: null }),
+              },
+            ]
           : [];
     })(),
-    ...(filters.brand ? [{ key: "brand", label: filters.brand, remove: hrefFor(base, raw, { brand: null }) }] : []),
-    ...(filters.rating
-      ? [{ key: "rating", label: `${filters.rating}★ & up`, remove: hrefFor(base, raw, { rating: null }) }]
+    ...(filters.brand
+      ? [
+          {
+            key: "brand",
+            label: filters.brand,
+            remove: hrefFor(base, raw, { brand: null }),
+          },
+        ]
       : []),
-    ...(filters.q ? [{ key: "q", label: `“${filters.q}”`, remove: hrefFor(base, raw, { q: null }) }] : []),
+    ...(filters.rating
+      ? [
+          {
+            key: "rating",
+            label: `${filters.rating}★ & up`,
+            remove: hrefFor(base, raw, { rating: null }),
+          },
+        ]
+      : []),
+    ...(filters.q
+      ? [
+          {
+            key: "q",
+            label: `“${filters.q}”`,
+            remove: hrefFor(base, raw, { q: null }),
+          },
+        ]
+      : []),
   ];
 
+  // Filters earn their place only when there is something to narrow. With a
+  // handful of products they push the products aside and lead to empty results.
+  const showFilters = data.currentCount > FILTERS_FROM || active.length > 0;
   const filterProps = { skill: skillOptions, params: raw };
   const noun = (n: number) => countLabel(n, root.slug);
   const countText =
@@ -307,12 +408,19 @@ export async function CategoryView({
     <>
       {head}
       <PlumPage>
-        <div className="grid gap-8 pt-6 lg:grid-cols-[256px_1fr] lg:pt-8">
-          <aside aria-label="Filters" className="hidden lg:block">
-            <div className="sticky top-24">
-              <CategoryFilters {...filterProps} />
-            </div>
-          </aside>
+        <div
+          className={cn(
+            "grid gap-8 pt-6 lg:pt-8",
+            showFilters && "lg:grid-cols-[256px_1fr]",
+          )}
+        >
+          {showFilters && (
+            <aside aria-label="Filters" className="hidden lg:block">
+              <div className="sticky top-24">
+                <CategoryFilters {...filterProps} />
+              </div>
+            </aside>
+          )}
 
           <div className="flex min-w-0 flex-col gap-5">
             {/* The product cards title themselves with h3, so the list needs an
@@ -323,11 +431,15 @@ export async function CategoryView({
               total={result.total}
               skill={skillOptions}
               params={raw}
+              showFilters={showFilters}
             />
 
             {active.length > 0 && (
               <div className="font-figtree flex flex-wrap items-center gap-2">
-                <ul className="flex flex-wrap gap-2" aria-label="Filters in use">
+                <ul
+                  className="flex flex-wrap gap-2"
+                  aria-label="Filters in use"
+                >
                   {active.map((filter) => (
                     <li key={filter.key}>
                       <Link
@@ -366,12 +478,18 @@ export async function CategoryView({
                   style="secondary"
                   size="lg"
                 >
-                  {data.sub ? `See all ${inSentence(root.name)}` : "Browse the whole shop"}
+                  {data.sub
+                    ? `See all ${inSentence(root.name)}`
+                    : "Browse the whole shop"}
                 </PlumButtonLink>
               </EmptyPanel>
             ) : (
               <>
-                <ProductGrid variant="plum" products={result.products} priorityCount={3} />
+                <ProductGrid
+                  variant="plum"
+                  products={result.products}
+                  priorityCount={3}
+                />
                 <PaginationNav
                   page={result.page}
                   pageCount={result.pageCount}

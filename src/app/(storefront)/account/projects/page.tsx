@@ -38,7 +38,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/account
       <header>
         <h2 className="text-lg font-semibold text-foreground">Your projects</h2>
         <p className="text-body mt-1">
-          Show what you made from your patterns. Every photo is reviewed, and photos are kept private for now.
+          Show what you made. We check each photo first. Your photos stay private for now.
         </p>
       </header>
 
@@ -56,10 +56,10 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/account
             variant="inline"
             icon={Camera}
             title="Nothing to share yet"
-            description="You can share a project for any pattern you've bought. Once you buy one, it appears here."
+            description="You can share a project for anything you've bought. Once you buy one, it appears here."
             action={
               <ButtonLink href="/shop" variant="brand" size="pill">
-                Browse patterns
+                Browse the shop
               </ButtonLink>
             }
             className="py-6"
@@ -81,7 +81,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/account
               variant="inline"
               icon={Images}
               title="No projects yet"
-              description="Projects you share appear here with their review status."
+              description="Projects you share will appear here."
             />
           </div>
         ) : (

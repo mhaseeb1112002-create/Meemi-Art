@@ -67,7 +67,6 @@ export default async function AdminDeliveryPage() {
         eyebrow="Operations"
         title="Delivery health"
         description="Whether every paid order reached the customer as a downloadable file."
-        className="mb-0"
       />
 
       {/* ---- Verdict + pipeline ------------------------------------------- */}
@@ -81,7 +80,7 @@ export default async function AdminDeliveryPage() {
             <div className="min-w-0">
               <p
                 id="delivery-verdict"
-                className="text-[0.625rem] font-semibold tracking-[0.22em] text-brand-300 uppercase"
+                className="text-[0.8125rem] font-semibold text-brand-300 "
               >
                 Digital delivery
               </p>
@@ -125,13 +124,13 @@ export default async function AdminDeliveryPage() {
 
             {deliveryRate !== null && (
               <div className="text-right">
-                <p className="text-[0.625rem] font-semibold tracking-[0.22em] text-brand-300 uppercase">
+                <p className="text-[0.8125rem] font-semibold text-brand-300 ">
                   Delivered
                 </p>
                 <p className="admin-display admin-reveal-figure mt-2 text-white tabular-nums">
                   {deliveryRate}%
                 </p>
-                <p className="mt-1 text-xs text-brand-300 tabular-nums">
+                <p className="mt-1 text-[0.8125rem] text-brand-300 tabular-nums">
                   {metrics.deliveredOrders} of {metrics.completedOrders} completed
                 </p>
               </div>
@@ -163,9 +162,9 @@ export default async function AdminDeliveryPage() {
                     <span className="text-xl font-semibold text-white tabular-nums sm:text-2xl">
                       {stage.count}
                     </span>
-                    <span className="text-xs text-brand-300">{stage.label}</span>
+                    <span className="text-[0.8125rem] text-brand-300">{stage.label}</span>
                     {dropped > 0 && (
-                      <span className="ml-auto text-xs font-medium text-[#ffb4ae] sm:ml-0 sm:mt-1">
+                      <span className="ml-auto text-[0.8125rem] font-medium text-[#ffb4ae] sm:ml-0 sm:mt-1">
                         −{dropped} lost here
                       </span>
                     )}
@@ -197,7 +196,7 @@ export default async function AdminDeliveryPage() {
             <p className="mt-1.5 text-xl font-semibold text-foreground tabular-nums">
               {m.value}
             </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">{m.hint}</p>
+            <p className="mt-0.5 text-[0.8125rem] text-muted-foreground">{m.hint}</p>
           </div>
         ))}
       </div>
@@ -222,7 +221,7 @@ export default async function AdminDeliveryPage() {
               <span className="block text-sm font-medium text-foreground">
                 Delivery is healthy
               </span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+              <span className="mt-0.5 block text-[0.8125rem] leading-relaxed text-muted-foreground">
                 Every paid order currently has valid digital access. No delivery
                 issues detected.
               </span>
@@ -249,16 +248,16 @@ export default async function AdminDeliveryPage() {
                       {issue.orderNumber}
                     </span>
                     {/* Long addresses wrap rather than widening the row. */}
-                    <span className="mt-0.5 block break-all text-xs text-muted-foreground">
+                    <span className="mt-0.5 block break-all text-[0.8125rem] text-muted-foreground">
                       {issue.customerName} · {issue.email}
                     </span>
-                    <span className="mt-1.5 block text-xs leading-relaxed text-destructive">
+                    <span className="mt-1.5 block text-[0.8125rem] leading-relaxed text-destructive">
                       {issue.problem}
                     </span>
                   </span>
 
                   <span className="flex shrink-0 items-center gap-3">
-                    <span className="text-xs text-muted-foreground tabular-nums">
+                    <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
                       {issue.granted}/{issue.items} granted
                     </span>
                     <ArrowRight
@@ -318,7 +317,7 @@ export default async function AdminDeliveryPage() {
                         <span className="block truncate text-foreground">
                           {product.filename}
                         </span>
-                        <span className="text-xs">
+                        <span className="text-[0.8125rem]">
                           {formatBytes(product.bytes)}
                           {product.version && ` · v${product.version}`}
                         </span>
@@ -339,7 +338,7 @@ export default async function AdminDeliveryPage() {
                   <td data-label="State">
                     <span
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
+                        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.8125rem] font-medium whitespace-nowrap",
                         product.state === "ready" &&
                           "border-success/20 bg-success/8 text-success",
                         product.state === "missing-file" &&
@@ -415,11 +414,11 @@ export default async function AdminDeliveryPage() {
                         ? "Access revoked"
                         : "Last downloaded"}
                   </p>
-                  <p className="mt-0.5 break-words text-xs text-muted-foreground">
+                  <p className="mt-0.5 break-words text-[0.8125rem] text-muted-foreground">
                     {entry.product}
                     {entry.detail && <> · {entry.detail}</>}
                   </p>
-                  <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground/80">
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[0.8125rem] text-muted-foreground/80">
                     <Link
                       href={`/admin/orders/${entry.orderNumber}`}
                       className="admin-mono break-all hover:text-brand-700"

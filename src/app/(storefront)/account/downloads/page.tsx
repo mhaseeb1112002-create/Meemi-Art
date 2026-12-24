@@ -48,7 +48,7 @@ export default async function DownloadsPage() {
       <header className="mb-6">
         <h1 className="pl-display pl-h2">Downloads</h1>
         <p className="mt-1 text-base leading-[26px] text-pl-muted">
-          Everything you have bought. Files stay here — come back to them any time.
+          All your files, ready to download again any time.
         </p>
       </header>
 
@@ -57,7 +57,7 @@ export default async function DownloadsPage() {
           tone="plum"
           icon={FileDown}
           title="No downloads yet"
-          description="Once you buy something, your files appear here straight after payment."
+          description="When you buy something, your file appears here right away."
           action={
             <PlumButtonLink href="/shop" style="primary">
               Browse the shop

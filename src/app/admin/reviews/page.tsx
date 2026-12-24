@@ -67,7 +67,7 @@ export default async function AdminReviewsPage({
           <div>
             <p className="font-display text-4xl text-brand-700">{average.toFixed(1)}</p>
             <StarRating value={average} size="sm" className="mt-1" />
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-[0.8125rem] text-muted-foreground">
               {distributionTotal} {distributionTotal === 1 ? "review" : "reviews"}
             </p>
             {/* The average is what a shopper sees, so it counts only approved
@@ -75,7 +75,7 @@ export default async function AdminReviewsPage({
                 can disagree — this says so rather than leaving it to be
                 discovered. */}
             {hidden > 0 && (
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="mt-1 text-[0.8125rem] text-muted-foreground">
                 Average excludes {hidden} hidden
               </p>
             )}
@@ -87,7 +87,7 @@ export default async function AdminReviewsPage({
               const share = distributionTotal > 0 ? (count / distributionTotal) * 100 : 0;
 
               return (
-                <li key={star} className="flex items-center gap-3 text-xs">
+                <li key={star} className="flex items-center gap-3 text-[0.8125rem]">
                   <span className="w-8 text-muted-foreground">{star}★</span>
                   <span
                     className="h-1.5 max-w-64 flex-1 overflow-hidden bg-surface-deep"

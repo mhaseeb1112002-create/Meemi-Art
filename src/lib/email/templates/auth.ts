@@ -29,32 +29,31 @@ export function verifyEmailTemplate(args: {
 
   return {
     to: args.to,
-    subject: `Verify your ${emailConfig.brand} email address`,
+    subject: `Confirm your email for ${emailConfig.brand}`,
     html: renderLayout({
-      preheader: `Confirm your email to activate your ${emailConfig.brand} account.`,
+      preheader: `One quick step and your account is ready.`,
       heading: `Welcome to ${emailConfig.brand}`,
       body: `
         <p style="margin:0 0 14px;">Hi ${escapeHtml(greeting)},</p>
         <p style="margin:0 0 14px;">
-          Thank you for creating your ${escapeHtml(emailConfig.brand)} account. Please confirm
-          your email address to activate it.
+          Thanks for joining ${escapeHtml(emailConfig.brand)}. Press the button to confirm your email, and you're ready to start.
         </p>
-        ${renderButton({ label: "Verify my email", url: link })}
+        ${renderButton({ label: "Confirm my email", url: link })}
         <p style="margin:0 0 14px;font-size:13px;color:#6f6a75;">
           This link expires in ${args.expiresMinutes} minutes and can be used once.
         </p>
         <p style="margin:0;font-size:13px;color:#6f6a75;">
-          If you did not create this account, you can safely ignore this email.
+          Didn't sign up? You can ignore this email.
         </p>`,
     }),
     text: renderText(`Welcome to ${emailConfig.brand}`, [
       `Hi ${greeting},`,
       "",
-      `Thank you for creating your ${emailConfig.brand} account. Confirm your email address to activate it:`,
+      `Thanks for joining ${emailConfig.brand}. Open this link to confirm your email:`,
       link,
       "",
       `This link expires in ${args.expiresMinutes} minutes and can be used once.`,
-      "If you did not create this account, you can safely ignore this email.",
+      "Didn't sign up? You can ignore this email.",
     ]),
   };
 }
@@ -70,18 +69,17 @@ export function welcomeTemplate(args: {
     to: args.to,
     subject: `Welcome to ${emailConfig.brand}`,
     html: renderLayout({
-      preheader: "Your account is verified and ready.",
+      preheader: "Pick your first project.",
       heading: "Your account is ready",
       body: `
         <p style="margin:0 0 14px;">Hi ${escapeHtml(greeting)},</p>
         <p style="margin:0 0 14px;">
-          Your email is verified and your ${escapeHtml(emailConfig.brand)} account is active.
-          You can now track orders, save pieces to a wishlist and check out faster.
+          Your ${escapeHtml(emailConfig.brand)} account is ready. Every file you buy will stay in your account, so you can download it again any time.
         </p>
         <p style="margin:0 0 14px;">
-          Everything we make is worked by hand in small batches, so pieces come and go.
+          New to crochet? Start with our <a href="${escapeHtml(emailUrl("/learn"))}" style="color:#6d43c9;">free guides</a>.
         </p>
-        ${renderButton({ label: "Browse the collection", url: shopUrl })}
+        ${renderButton({ label: "Find your first project", url: shopUrl })}
         <p style="margin:0;font-size:13px;color:#6f6a75;">
           Need a hand with anything? Just reply to this email.
         </p>`,
@@ -89,10 +87,10 @@ export function welcomeTemplate(args: {
     text: renderText("Your account is ready", [
       `Hi ${greeting},`,
       "",
-      `Your email is verified and your ${emailConfig.brand} account is active.`,
-      "You can now track orders, save pieces to a wishlist and check out faster.",
+      `Your ${emailConfig.brand} account is ready.`,
+      "Every file you buy will stay in your account, so you can download it again any time.",
       "",
-      `Browse the collection: ${shopUrl}`,
+      `Find your first project: ${shopUrl}`, `New to crochet? Free guides: ${emailUrl("/learn")}`,
     ]),
   };
 }
@@ -110,32 +108,30 @@ export function resetPasswordTemplate(args: {
     to: args.to,
     subject: `Reset your ${emailConfig.brand} password`,
     html: renderLayout({
-      preheader: "A link to choose a new password.",
+      preheader: "Choose a new password with this link.",
       heading: "Reset your password",
       body: `
         <p style="margin:0 0 14px;">Hi ${escapeHtml(greeting)},</p>
         <p style="margin:0 0 14px;">
-          We received a request to reset the password on your
-          ${escapeHtml(emailConfig.brand)} account.
+          Forgot your password? Press the button to choose a new one.
         </p>
-        ${renderButton({ label: "Reset password", url: link })}
+        ${renderButton({ label: "Choose a new password", url: link })}
         <p style="margin:0 0 14px;font-size:13px;color:#6f6a75;">
           This link expires in ${args.expiresMinutes} minutes and can be used once.
         </p>
         ${renderPanel(`
           <p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#15121a;">
-            If you didn't request this, you can safely ignore this email — your password
-            will not change. ${escapeHtml(SECURITY_NOTE)}
+            Didn't ask for this? You can ignore this email. Your password will not change. ${escapeHtml(SECURITY_NOTE)}
           </p>`)}`,
     }),
     text: renderText("Reset your password", [
       `Hi ${greeting},`,
       "",
-      `We received a request to reset the password on your ${emailConfig.brand} account.`,
+      `Forgot your ${emailConfig.brand} password? Open this link to choose a new one:`,
       link,
       "",
       `This link expires in ${args.expiresMinutes} minutes and can be used once.`,
-      "If you didn't request this, you can safely ignore this email — your password will not change.",
+      "Didn't ask for this? You can ignore this email. Your password will not change.",
       SECURITY_NOTE,
     ]),
   };
@@ -152,29 +148,28 @@ export function passwordChangedTemplate(args: {
     to: args.to,
     subject: `Your ${emailConfig.brand} password was changed`,
     html: renderLayout({
-      preheader: "Confirmation that your password was updated.",
+      preheader: "Was this you?",
       heading: "Your password was changed",
       body: `
         <p style="margin:0 0 14px;">Hi ${escapeHtml(greeting)},</p>
         <p style="margin:0 0 14px;">
-          The password on your ${escapeHtml(emailConfig.brand)} account was changed
-          successfully. You have been signed out everywhere else.
+          You have a new password for ${escapeHtml(emailConfig.brand)}. We logged you out on all other devices.
         </p>
-        <p style="margin:0 0 14px;">If you made this change, nothing further is needed.</p>
+        <p style="margin:0 0 14px;">If this was you, there is nothing else to do.</p>
         ${renderPanel(`
           <p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#15121a;">
-            <strong>Didn't do this?</strong> Contact us straight away so we can secure your account.
+            <strong>Didn't do this?</strong> Tell us right away and we will help you protect your account.
           </p>`)}
-        ${renderButton({ label: "Contact support", url: supportUrl })}`,
+        ${renderButton({ label: "Get help", url: supportUrl })}`,
     }),
     text: renderText("Your password was changed", [
       `Hi ${greeting},`,
       "",
-      `The password on your ${emailConfig.brand} account was changed successfully.`,
-      "You have been signed out everywhere else.",
+      `You have a new password for ${emailConfig.brand}.`,
+      "We logged you out on all other devices.",
       "",
-      "If you made this change, nothing further is needed.",
-      `If you did not, contact us straight away: ${supportUrl}`,
+      "If this was you, there is nothing else to do.",
+      `If it wasn't you, tell us right away: ${supportUrl}`,
     ]),
   };
 }

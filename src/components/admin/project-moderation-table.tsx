@@ -134,7 +134,7 @@ export function ProjectModerationTable({ projects }: { projects: AdminProjectRow
                           </span>
                         )}
                       </div>
-                      <span className="mt-1 block text-[0.6875rem] text-muted-foreground tabular-nums">
+                      <span className="mt-1 block text-[0.8125rem] text-muted-foreground tabular-nums">
                         {project.width} × {project.height}
                       </span>
                     </td>
@@ -161,16 +161,16 @@ export function ProjectModerationTable({ projects }: { projects: AdminProjectRow
 
                     <td data-label="Caption" className="max-w-sm sm:max-w-sm">
                       {project.caption ? (
-                        <span className="line-clamp-3 text-xs whitespace-pre-line text-foreground">{project.caption}</span>
+                        <span className="line-clamp-3 text-[0.8125rem] whitespace-pre-line text-foreground">{project.caption}</span>
                       ) : (
-                        <span className="text-xs text-muted-foreground">No caption</span>
+                        <span className="text-[0.8125rem] text-muted-foreground">No caption</span>
                       )}
                     </td>
 
                     <td data-label="Status">
                       <StatusBadge tone={statusTone(project.status)}>{project.status.toLowerCase()}</StatusBadge>
                       {project.status === "REJECTED" && project.rejectionReason && (
-                        <span className="mt-1 block max-w-56 text-xs whitespace-pre-line text-muted-foreground">
+                        <span className="mt-1 block max-w-56 text-[0.8125rem] whitespace-pre-line text-muted-foreground">
                           {project.rejectionReason}
                         </span>
                       )}
@@ -228,7 +228,7 @@ export function ProjectModerationTable({ projects }: { projects: AdminProjectRow
                           </Button>
                         )}
                         {!project.canApprove && !project.canHide && !project.canReject && (
-                          <span className="text-xs text-muted-foreground">No actions</span>
+                          <span className="text-[0.8125rem] text-muted-foreground">No actions</span>
                         )}
                       </div>
                     </td>
@@ -276,7 +276,7 @@ export function ProjectModerationTable({ projects }: { projects: AdminProjectRow
                 aria-describedby={`${id}-reason-help`}
                 required
               />
-              <div id={`${id}-reason-help`} className="flex justify-between gap-3 text-xs">
+              <div id={`${id}-reason-help`} className="flex justify-between gap-3 text-[0.8125rem]">
                 <span className="text-muted-foreground">{reasonProblem ?? "Plain text, shown to the customer."}</span>
                 <span className="text-muted-foreground tabular-nums">
                   {reason.length}/{PROJECT_REJECTION_REASON_MAX}

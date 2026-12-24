@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
-  ChevronUp,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Share2,
@@ -162,9 +160,6 @@ export function PdpGallery({
     }
   }
 
-  const railButton =
-    "flex size-[52px] items-center justify-center rounded-[8px] bg-pdp-surface text-pdp-price transition-colors hover:bg-pdp-hairline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pdp-price";
-
   const stageControl =
     "inline-flex size-11 items-center justify-center rounded-full border border-pdp-hairline bg-surface/70 text-pdp-price backdrop-blur transition-all duration-200 hover:bg-surface focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pdp-price";
 
@@ -172,7 +167,7 @@ export function PdpGallery({
     /* Capped at the design's 458px while stacked and centred: the 458×610
        portrait scales with the column, and on a tablet a full-width gallery
        would stand 918px tall and push the price and buy buttons off screen. */
-    <div className="mx-auto flex w-full min-w-0 flex-col gap-5 sm:max-w-[458px] lg:mx-0 lg:max-w-none lg:flex-row lg:gap-[35px]">
+    <div className="mx-auto flex w-full min-w-0 flex-col sm:max-w-[560px] lg:mx-0 lg:max-w-none">
       {/* The stage used to be pinned to the drawn 458 at `wide`, which meant it
           stayed 458 no matter how much room the column had — widening the grid
           around it changed nothing. Letting it flex hands the picture every
@@ -196,7 +191,7 @@ export function PdpGallery({
         {/* Plum Studio media well (19:1264): a flat plum-100 tint with a 24px
             radius. The earlier design's blurred colour glow is gone — the
             design has none. */}
-        <div className="group/stage relative aspect-square w-full overflow-hidden rounded-[24px] bg-pl-tint-crochet">
+        <div className="group/stage relative aspect-square w-full overflow-hidden rounded-[24px] bg-pl-tint-crochet lg:rounded-[32px]">
 
           {active.kind === "image" ? (
             <button
@@ -242,7 +237,7 @@ export function PdpGallery({
                   // now measures 537 at 1440, which would have the browser
                   // fetch a source narrower than the space it is painted into
                   // and soften the picture on the one page it matters most.
-                  sizes="(min-width: 1440px) 537px, (min-width: 1024px) 45vw, (min-width: 640px) 458px, 92vw"
+                  sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, (min-width: 640px) 560px, 92vw"
                   onLoad={() => setLoaded(true)}
                   ref={(node) => {
                     // A cached image is already decoded before React attaches
@@ -264,10 +259,11 @@ export function PdpGallery({
                      cannot escape the stage. Both are dropped under reduced
                      motion, where the image simply appears. */
                   className={cn(
-                    // `object-cover`: the photo fills the square frame, centred, instead
-                    // of floating in a tinted band. The full-screen viewer still shows
-                    // the whole picture. Square artwork is unaffected.
-                    "object-cover transition-[opacity,transform] duration-300 ease-out",
+                    // `object-contain`: the whole picture is always visible. A
+                    // landscape upload (Villa Oliva) was cropped to the square
+                    // and lost its title; it now letterboxes on the tinted
+                    // frame. Square artwork fills the frame as before.
+                    "object-contain transition-[opacity,transform] duration-300 ease-out",
                     "group-hover/stage:scale-[1.02]",
                     "motion-reduce:transition-none motion-reduce:group-hover/stage:scale-100 motion-reduce:opacity-100",
                     loaded ? "opacity-100" : "opacity-0",
@@ -325,10 +321,33 @@ export function PdpGallery({
             <div aria-hidden className="pointer-events-none absolute inset-0 animate-pulse bg-pdp-hairline/40" />
           )}
 
-          {/* Counter, top-right. Small, translucent, tabular so it cannot
+          {/* Save and share, on the picture they belong to. */}
+          <div className="absolute top-3 right-3 flex gap-2 sm:top-4 sm:right-4">
+            <WishlistButton
+              productId={productId}
+              productName={productName}
+              initialSaved={isWishlisted}
+              variant="plum"
+              className="size-12"
+            />
+            <button
+              type="button"
+              onClick={share}
+              className="pl-focus inline-flex size-12 items-center justify-center rounded-full bg-pl-surface text-pl-text shadow-pl-sm transition-colors hover:bg-plum-100"
+              aria-label={copied ? "Link copied" : `Share ${productName}`}
+            >
+              {copied ? (
+                <Check className="size-5 text-success" aria-hidden />
+              ) : (
+                <Share2 className="size-5" aria-hidden />
+              )}
+            </button>
+          </div>
+
+          {/* Counter, top-left. Small, translucent, tabular so it cannot
               jitter as the index changes. */}
           {media.length > 1 && (
-            <p className="pointer-events-none absolute top-3 right-3 rounded-full border border-pdp-hairline bg-surface/70 px-2.5 py-1 text-xs text-pdp-meta backdrop-blur tabular-nums">
+            <p className="pointer-events-none absolute top-4 left-4 rounded-full border border-pdp-hairline bg-surface/70 px-2.5 py-1 text-xs text-pdp-meta backdrop-blur tabular-nums">
               {String(index + 1).padStart(2, "0")}
               <span className="text-pdp-subtle"> / {String(media.length).padStart(2, "0")}</span>
             </p>
@@ -400,7 +419,7 @@ export function PdpGallery({
             /* Right-aligned in the design, but only once the strip fits. While
                it scrolls, `justify-end` would push the first thumbnail past the
                scroll origin and make it unreachable. */
-            className="no-scrollbar flex gap-3 overflow-x-auto py-1 sm:gap-4 lg:justify-end"
+            className="no-scrollbar flex gap-3 overflow-x-auto p-1 sm:gap-4"
           >
             {media.map((item, i) => (
               <button
@@ -429,7 +448,7 @@ export function PdpGallery({
                 {/* Cropped to the square exactly as the stage crops it, so a
                     thumbnail previews the frame it selects. */}
                 {item.kind === "image" ? (
-                  <Image src={item.url} alt="" fill sizes="76px" className="object-cover" />
+                  <Image src={item.url} alt="" fill sizes="76px" className="object-contain" />
                 ) : (
                   <>
                     {/* A frame Cloudinary renders from the video itself, in the
@@ -464,51 +483,6 @@ export function PdpGallery({
                   </span>
               </button>
             ))}
-          </div>
-        )}
-      </div>
-
-      {/* Two groups pinned to the ends of the column — `justify-between` over a
-          stretched height rather than the design's literal 362px gap, so the
-          rail still reads as top-and-bottom when the image is not exactly 610
-          tall, which below 1440 it is not. */}
-      <div className="flex shrink-0 flex-row justify-center gap-5 lg:w-[52px] lg:flex-col lg:justify-between">
-        <div className="flex flex-row gap-5 lg:flex-col">
-          <WishlistButton
-            productId={productId}
-            productName={productName}
-            initialSaved={isWishlisted}
-            variant="inline"
-            className="size-[52px] rounded-full border-0 bg-pl-surface text-pl-text shadow-pl-sm hover:bg-plum-100"
-          />
-
-          <button type="button" onClick={share} className={railButton} aria-label={copied ? "Link copied" : `Share ${productName}`}>
-            {copied ? (
-              <Check className="size-5 text-success" aria-hidden />
-            ) : (
-              <Share2 className="size-5" aria-hidden />
-            )}
-          </button>
-        </div>
-
-        {media.length > 1 && (
-          <div className="flex flex-row gap-5 lg:flex-col">
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              className={railButton}
-              aria-label="Previous image"
-            >
-              <ChevronUp className="size-5" aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={() => step(1)}
-              className={railButton}
-              aria-label="Next image"
-            >
-              <ChevronDown className="size-5" aria-hidden />
-            </button>
           </div>
         )}
       </div>

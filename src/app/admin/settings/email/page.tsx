@@ -80,19 +80,19 @@ export default async function EmailTestPage() {
               )
             }
           />
-          <Row label="EMAIL_FROM" value={<span className="font-mono text-xs">{email.from}</span>} />
+          <Row label="EMAIL_FROM" value={<span className="font-mono text-[0.8125rem]">{email.from}</span>} />
           <Row
             label="EMAIL_REPLY_TO"
-            value={<span className="font-mono text-xs">{email.replyTo}</span>}
+            value={<span className="font-mono text-[0.8125rem]">{email.replyTo}</span>}
           />
           <Row
             label="Admin notifications"
-            value={<span className="font-mono text-xs">{email.adminEmail}</span>}
+            value={<span className="font-mono text-[0.8125rem]">{email.adminEmail}</span>}
           />
           <Row label="Brand in subjects" value={email.brand} />
           <Row
             label="Link base"
-            value={<span className="font-mono text-xs">{email.siteUrl}</span>}
+            value={<span className="font-mono text-[0.8125rem]">{email.siteUrl}</span>}
           />
           <Row
             label="Status"
@@ -127,7 +127,7 @@ export default async function EmailTestPage() {
         ) : (
           <ul className="mt-4 space-y-3">
             {log.map((row) => (
-              <li key={row.id} className="rounded-lg border border-border p-3 text-xs">
+              <li key={row.id} className="rounded-lg border border-border p-3 text-[0.8125rem]">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span
                     className={

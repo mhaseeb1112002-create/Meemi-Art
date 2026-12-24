@@ -1,5 +1,6 @@
 "use client";
 
+import { plumButtonClass } from "@/components/ui/plum-button";
 import { useActionState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -69,17 +70,42 @@ export function LoginForm() {
         }
       />
 
-      <button type="submit" className={plumPrimary} disabled={pending} aria-busy={pending}>
+      <button
+        type="submit"
+        className={plumPrimary}
+        disabled={pending}
+        aria-busy={pending}
+      >
         {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
         {pending ? "Logging in…" : "Log in"}
       </button>
 
-      <AuthSwitch
-        prompt="New to Meemi Art?"
-        linkLabel="Create an account"
-        href={registerHref}
-        note="An account keeps every file you buy in your library, ready to download again."
-      />
+      {callbackUrl === "/checkout" ? (
+        // On the way to paying, a new customer is the likelier visitor, so
+        // signing up is a button here rather than a line of small print.
+        <div className="border-t border-pl-line pt-5">
+          <p className="font-figtree mb-3 text-center text-[15px] text-pl-muted">
+            First time buying here?
+          </p>
+          <Link
+            href={registerHref}
+            className={plumButtonClass({
+              style: "secondary",
+              size: "lg",
+              className: "w-full",
+            })}
+          >
+            Create a free account
+          </Link>
+        </div>
+      ) : (
+        <AuthSwitch
+          prompt="New to Meemi Art?"
+          linkLabel="Create an account"
+          href={registerHref}
+          note="It's free, and it keeps your files in one place."
+        />
+      )}
     </form>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo";
+import { ScallopTrim } from "@/components/ui/scallop-trim";
 import { legalNav, siteConfig } from "@/lib/config";
 import { marketplaceProfiles } from "@/lib/social";
 import { FooterProfileLinks } from "@/components/layout/plum/plum-profile-links";
@@ -21,7 +22,7 @@ import { FooterProfileLinks } from "@/components/layout/plum/plum-profile-links"
  */
 
 const SHOP = [
-  { label: "Shop all", href: "/shop" },
+  { label: "Everything", href: "/shop" }, { label: "Crochet patterns", href: "/c/crochet-patterns" },
   { label: "New in", href: "/shop?sort=newest" },
 ] as const;
 
@@ -81,13 +82,17 @@ export function PlumFooter() {
   const profiles = marketplaceProfiles();
 
   return (
-    <footer className="mt-auto w-full bg-plum-900">
-      <div className="mx-auto w-full max-w-[1280px] px-4 pt-10 pb-8 sm:px-6 lg:px-8 lg:pt-16 lg:pb-10">
+    <footer className="relative mt-auto w-full bg-plum-900 pl-stitches">
+      <ScallopTrim side="top" className="bg-plum-900" />
+      <div className="mx-auto w-full max-w-[1280px] px-4 pt-10 pb-8 sm:px-6 lg:px-8 lg:pt-14 lg:pb-10">
+        <p className="pl-footer-line pl-display mb-10 text-[clamp(40px,6.4vw,84px)] leading-[1.03] tracking-[-0.04em] !text-plum-200 lg:mb-14">
+          {siteConfig.brandLine}
+        </p>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[260px_repeat(3,150px)_1fr] lg:gap-8">
           <div className="flex flex-col items-start gap-3 sm:col-span-2 lg:col-span-1">
             <Logo focus="plum" tone="light" size="md" />
             <p className="font-figtree max-w-[260px] text-sm leading-[22px] text-plum-200">
-              {siteConfig.tagline}. Made by hand, delivered as a download.
+              Patterns, templates and guides to download and start today.
             </p>
           </div>
 
@@ -97,10 +102,10 @@ export function PlumFooter() {
 
           <div className="flex min-w-0 flex-col gap-3 sm:col-span-2 lg:col-span-1">
             <p className="font-figtree text-base leading-[22px] font-bold tracking-[-0.005em] text-pl-on-dark">
-              Stay up to date
+              Need a hand?
             </p>
             <p className="font-figtree text-sm leading-[22px] text-plum-200">
-              Questions about a pattern or an order? Write to us.
+              Email us. A real person replies within 2 working days.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}

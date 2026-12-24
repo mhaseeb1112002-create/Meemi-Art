@@ -40,7 +40,7 @@ export type ReviewResult =
 export async function submitReview(input: ReviewInput): Promise<ReviewResult> {
   const user = await getCurrentUser();
   if (!user) {
-    return { ok: false, error: "Sign in to write a review." };
+    return { ok: false, error: "Log in to write a review." };
   }
 
   const parsed = reviewSchema.safeParse(input);
@@ -61,7 +61,7 @@ export async function submitReview(input: ReviewInput): Promise<ReviewResult> {
   if (!purchased) {
     return {
       ok: false,
-      error: "Only customers who have bought this product can review it.",
+      error: "You can review this after you buy it.",
     };
   }
 

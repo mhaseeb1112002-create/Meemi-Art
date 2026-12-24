@@ -57,17 +57,12 @@ export const metadata: Metadata = {
      * policy pages — had no image at all, which meant the `summary_large_image`
      * card declared just below rendered as an empty box wherever the site was
      * linked.
-     *
-     * This is the existing homepage hero asset, not a new one. It is 1200x1124
-     * rather than the 1200x630 the platforms crop to, so they will trim the top
-     * and bottom; that is preferable to inventing artwork for the sake of a
-     * ratio.
      */
     images: [
       {
         url: siteConfig.ogImage,
         width: 1200,
-        height: 1124,
+        height: 630,
         alt: `${siteConfig.name} — ${siteConfig.tagline}`,
       },
     ],
@@ -98,24 +93,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className="h-full"
     >
       <head>
-        {/*
-          Clash Grotesk — the product page's face. It is a Fontshare release,
-          not a Google one, so `next/font/google` cannot fetch it and it is
-          linked from its own CDN instead.
-
-          The trade-off is deliberate: self-hosting via `next/font/local` would
-          drop the third-party request and the flash it can cause, but it means
-          committing font binaries to the repository. Swap to that by
-          downloading the three weights and pointing `--font-clash` at them —
-          nothing else has to change.
-        */}
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap"
-        />
-
         {/*
           Google AdSense site verification.
 

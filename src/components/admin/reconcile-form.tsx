@@ -76,7 +76,7 @@ export function ReconcileForm() {
           <p className="text-sm font-semibold text-foreground">{report.message}</p>
 
           {(report.transaction || report.order) && (
-            <dl className="grid gap-x-6 gap-y-1.5 text-xs sm:grid-cols-2">
+            <dl className="grid gap-x-6 gap-y-1.5 text-[0.8125rem] sm:grid-cols-2">
               {report.transaction && (
                 <>
                   <div className="flex justify-between gap-3">
@@ -124,7 +124,7 @@ export function ReconcileForm() {
           )}
 
           {report.checks.length > 0 && (
-            <ul className="space-y-1 border-t border-border/60 pt-3 text-xs">
+            <ul className="space-y-1 border-t border-border/60 pt-3 text-[0.8125rem]">
               {report.checks.map((check) => (
                 <li key={check.label} className="flex items-start gap-2">
                   {check.ok ? (
@@ -142,7 +142,7 @@ export function ReconcileForm() {
           )}
 
           {!report.ok && (
-            <p className="text-warning flex items-start gap-2 text-xs">
+            <p className="text-warning flex items-start gap-2 text-[0.8125rem]">
               <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
               Nothing was changed. No order was completed and no access was granted.
             </p>

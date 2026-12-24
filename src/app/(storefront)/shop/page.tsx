@@ -14,8 +14,8 @@ export async function generateMetadata({
   const faceted = isFacetedView(raw);
 
   return {
-    title: "Shop All Handmade Crochet",
-    description: `Browse every handmade piece from ${siteConfig.name} — crochet bags, flowers, bouquets, plushies, accessories and gifts, all worked by hand.`,
+    title: "Shop Crochet Patterns and Canva Templates",
+    description: `Shop digital crochet patterns and Canva wedding website templates from ${siteConfig.name}. Pay once, download instantly, and download again any time.`,
     // The canonical is always the clean URL, so filter and sort permutations
     // consolidate here instead of competing with it.
     alternates: { canonical: "/shop" },
@@ -24,8 +24,8 @@ export async function generateMetadata({
     robots: faceted ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
       siteName: siteConfig.name,
-      title: `Shop All Handmade Crochet | ${siteConfig.name}`,
-      description: `Every handmade piece from ${siteConfig.name}.`,
+      title: `Shop Crochet Patterns and Canva Templates | ${siteConfig.name}`,
+      description: `Digital crochet patterns and Canva templates, ready to download.`,
       url: `${siteConfig.url}/shop`,
       images: [siteConfig.ogImage],
     },
@@ -45,8 +45,8 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
     <PlumPage>
       <PlumPageHead
         crumbs={[{ label: "Shop" }]}
-        title="Shop all"
-        lead="Every piece we make, in one place. Filter by category, price or availability to narrow it down."
+        title="Everything in the shop"
+        lead="Pick a project, download it and start today."
       />
 
       <ShopResults

@@ -159,7 +159,7 @@ export function ProductDifficultyField({
         ) : (
           <p className="text-muted-foreground">Choose all six ratings to see the calculated score.</p>
         )}
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-[0.8125rem] text-muted-foreground">
           A preview. The score is calculated again from the saved ratings — it is never typed or stored.
         </p>
       </div>
@@ -244,13 +244,13 @@ export function ProductDifficultyField({
 
       <fieldset className="space-y-3" aria-describedby="pd-techniques-count">
         <legend className="text-[0.8125rem] font-medium text-foreground">Techniques</legend>
-        <p id="pd-techniques-count" className="text-xs text-muted-foreground">
+        <p id="pd-techniques-count" className="text-[0.8125rem] text-muted-foreground">
           {selected.size} of {MAX_TECHNIQUES} chosen
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
           {GROUPS.map((group) => (
             <div key={group.group} className="space-y-2">
-              <p className="text-xs font-semibold text-muted-foreground uppercase">{group.label}</p>
+              <p className="text-[0.8125rem] font-semibold text-muted-foreground ">{group.label}</p>
               {group.techniques.map((technique) => {
                 const id = `pd-technique-${technique.slug}`;
                 const checked = selected.has(technique.slug);
@@ -270,7 +270,7 @@ export function ProductDifficultyField({
           ))}
         </div>
         {techniqueError && (
-          <p role="alert" className="text-xs font-medium text-destructive">
+          <p role="alert" className="text-[0.8125rem] font-medium text-destructive">
             {techniqueError}
           </p>
         )}

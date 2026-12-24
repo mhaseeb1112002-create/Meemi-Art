@@ -50,14 +50,16 @@ export function AskMeemiLauncher() {
           onClick={() => useAskMeemi.getState().openPanel()}
           aria-haspopup="dialog"
           className={cn(
-            "pl-focus font-figtree fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 sm:right-6 sm:bottom-6",
-            "inline-flex items-center gap-2.5 rounded-full bg-pl-inverse py-2 pr-5 pl-2 text-left",
+            "pl-float pl-focus font-figtree fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 sm:right-6 sm:bottom-6",
+            "inline-flex items-center gap-2.5 rounded-full bg-pl-inverse p-1.5 text-left sm:py-2 sm:pr-5 sm:pl-2",
             "shadow-[0_12px_14px_-4px_rgba(36,18,64,0.35)] transition-[transform,filter] duration-200 ease-out",
             "hover:brightness-110 motion-safe:active:scale-[0.98]",
           )}
         >
           <AskMeemiAvatar mood="hello" />
-          <span className="flex flex-col leading-[normal]">
+          {/* On a phone the pill covered product buttons, so it is the face alone;
+              the words stay for screen readers. */}
+          <span className="flex flex-col leading-[normal] max-sm:sr-only">
             <span className="text-[15px] font-bold text-pl-on-dark">Ask Meemi</span>
             <span className="text-xs text-plum-200">Find a pattern</span>
           </span>

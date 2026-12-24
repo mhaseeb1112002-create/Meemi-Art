@@ -76,10 +76,10 @@ export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
           icon={BookOpen}
           tone="plum"
           title="No articles published yet"
-          description="Articles are written and edited before they go live, so this page stays empty until the first one is ready. The reference guides are already available."
+          description="Our first article is on its way. Until then, try the free guides."
           action={
             <Link href="/learn" className={plumButtonClass({ style: "primary", size: "md" })}>
-              Browse the reference guides
+              See the free guides
             </Link>
           }
         />
