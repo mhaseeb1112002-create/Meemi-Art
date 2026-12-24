@@ -19,10 +19,13 @@ export function LatestPatterns({ products }: { products: ProductCardData[] }) {
   return (
     <section
       aria-labelledby="home-latest"
-      className="font-figtree mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-8 lg:py-14"
+      className="font-figtree mx-auto w-full max-w-[1280px] px-4 pt-8 pb-20 sm:px-8 lg:pt-12 lg:pb-28"
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h2 id="home-latest" className="pl-display pl-h2">
+        <h2
+          id="home-latest"
+          className="pl-display pl-h2 lg:!text-[44px] lg:!leading-[48px]"
+        >
           New in the shop
         </h2>
         <Link

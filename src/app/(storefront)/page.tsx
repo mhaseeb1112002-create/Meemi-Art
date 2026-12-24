@@ -40,10 +40,11 @@ export default async function HomePage() {
   // The five category tiles are fixed by the design. CategoryTiles pairs each
   // with its category by slug and counts only products the category page will
   // actually list.
-  const [categories, latest, wedding] = await Promise.all([
+  const [categories, latest, wedding, crochet] = await Promise.all([
     getCategoriesWithListedCounts(),
     getNewArrivals(4),
     getNewestInCategory("wedding-templates"),
+    getNewestInCategory("crochet-patterns"),
   ]);
 
   // The hero's "what should Meemi make?" chips: the newest products, three at
@@ -68,6 +69,14 @@ export default async function HomePage() {
         categories={categories.map((category) => ({
           slug: category.slug,
           productCount: category._count.products,
+          photos: (category.slug === "wedding-templates"
+            ? wedding
+            : category.slug === "crochet-patterns"
+              ? crochet
+              : []
+          ).flatMap((product) =>
+            product.imageUrl ? [{ src: product.imageUrl, alt: product.imageAlt }] : [],
+          ),
         }))}
       />
       <LatestPatterns products={latest} />

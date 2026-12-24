@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -38,10 +39,31 @@ export const metadata = learnMetadata({
  * to a page that exists and is finished — nothing here is a promise of content
  * to come.
  */
+/** The reference's own drawing, shared with the homepage's guide tiles. */
+function GuidePicture({ name }: { name: string }) {
+  return (
+    <span
+      aria-hidden
+      className="relative block size-24 shrink-0 overflow-hidden rounded-[18px] sm:size-40"
+    >
+      <Image
+        src={`/learn/guides/${name}.svg`}
+        alt=""
+        fill
+        unoptimized
+        className="object-cover"
+      />
+    </span>
+  );
+}
+
 export default async function LearnPage() {
   // Articles and tutorials appear here only once something is published — an
   // empty section would be a promise rather than a page.
-  const [articles, tutorials] = await Promise.all([recentArticles(3), recentTutorials(3)]);
+  const [articles, tutorials] = await Promise.all([
+    recentArticles(3),
+    recentTutorials(3),
+  ]);
 
   return (
     <PlumGround>
@@ -71,22 +93,26 @@ export default async function LearnPage() {
         <section aria-labelledby="references" className="scroll-mt-24">
           <PlumSectionHead id="references" title="References" />
 
-          <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-4 sm:gap-6 lg:grid-cols-2">
             {RESOURCES.map((resource) => (
               <li key={resource.slug}>
                 <Link
                   href={resourcePath(resource.slug)}
-                  className="pl-focus group flex h-full flex-col gap-1.5 rounded-[20px] bg-pl-subtle p-5 transition-colors hover:bg-plum-100"
+                  className="pl-focus group flex h-full items-start gap-5 rounded-[24px] bg-pl-surface p-4 shadow-pl-sm transition-shadow hover:shadow-[0_18px_32px_-18px_rgba(36,18,64,0.4)]"
                 >
-                  <span className="pl-eyebrow">{resource.shortTitle}</span>
-                  <span className="pl-h3 block group-hover:underline group-hover:underline-offset-4">
-                    {resource.title}
-                  </span>
-                  <span className="block flex-1 text-sm leading-[22px] text-pl-muted">
-                    {resource.description}
-                  </span>
-                  <span className="mt-2 block text-[13px] leading-[18px] font-medium text-pl-muted">
-                    <span className="font-bold text-pl-text">Useful if:</span> {resource.audience}
+                  <GuidePicture name={resource.slug} />
+                  <span className="flex min-w-0 flex-col gap-1.5 py-1">
+                    <span className="pl-eyebrow">{resource.shortTitle}</span>
+                    <span className="pl-h3 block group-hover:underline group-hover:underline-offset-4">
+                      {resource.title}
+                    </span>
+                    <span className="block flex-1 text-sm leading-[22px] text-pl-muted">
+                      {resource.description}
+                    </span>
+                    <span className="mt-2 block text-[13px] leading-[18px] font-medium text-pl-muted">
+                      <span className="font-bold text-pl-text">Useful if:</span>{" "}
+                      {resource.audience}
+                    </span>
                   </span>
                 </Link>
               </li>
@@ -96,14 +122,17 @@ export default async function LearnPage() {
               <li key={guide.slug}>
                 <Link
                   href={guide.path}
-                  className="pl-focus group flex h-full flex-col gap-1.5 rounded-[20px] bg-pl-subtle p-5 transition-colors hover:bg-plum-100"
+                  className="pl-focus group flex h-full items-start gap-5 rounded-[24px] bg-pl-surface p-4 shadow-pl-sm transition-shadow hover:shadow-[0_18px_32px_-18px_rgba(36,18,64,0.4)]"
                 >
-                  <span className="pl-eyebrow">{guide.eyebrow}</span>
-                  <span className="pl-h3 block group-hover:underline group-hover:underline-offset-4">
-                    {guide.h1}
-                  </span>
-                  <span className="block flex-1 text-sm leading-[22px] text-pl-muted">
-                    {guide.metaDescription}
+                  <GuidePicture name="comparison" />
+                  <span className="flex min-w-0 flex-col gap-1.5 py-1">
+                    <span className="pl-eyebrow">{guide.eyebrow}</span>
+                    <span className="pl-h3 block group-hover:underline group-hover:underline-offset-4">
+                      {guide.h1}
+                    </span>
+                    <span className="block flex-1 text-sm leading-[22px] text-pl-muted">
+                      {guide.metaDescription}
+                    </span>
                   </span>
                 </Link>
               </li>
@@ -148,12 +177,17 @@ export default async function LearnPage() {
         )}
 
         <section className="flex flex-col items-start gap-3 rounded-[20px] bg-plum-900 p-6 text-pl-on-dark sm:p-8">
-          <h2 className="pl-h3 !text-pl-on-dark">Looking for something to make?</h2>
+          <h2 className="pl-h3 !text-pl-on-dark">
+            Looking for something to make?
+          </h2>
           <p className="max-w-2xl text-base leading-[26px] text-plum-200">
-            Our patterns are written PDFs with stitch counts for every round, so the references
-            above are the same language the patterns use.
+            Our patterns are written PDFs with stitch counts for every round, so
+            the references above are the same language the patterns use.
           </p>
-          <Link href="/shop" className={plumButtonClass({ style: "ghost", size: "md" })}>
+          <Link
+            href="/shop"
+            className={plumButtonClass({ style: "ghost", size: "md" })}
+          >
             Browse crochet patterns
             <ArrowRight className="size-5" aria-hidden />
           </Link>

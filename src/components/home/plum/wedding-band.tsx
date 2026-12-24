@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { PlumButtonLink } from "@/components/ui/plum-button";
+import { ScallopTrim } from "@/components/ui/scallop-trim";
 import type { ProductCardData } from "@/lib/queries/products";
 import { cn } from "@/lib/utils";
 
@@ -22,22 +23,28 @@ export function WeddingBand({ products }: { products: ProductCardData[] }) {
   return (
     <section
       aria-labelledby="home-wedding"
-      className="font-figtree mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-8 lg:py-8"
+      className="font-figtree relative bg-pl-tint-templates-deep"
     >
-      <div className="grid items-center gap-8 overflow-hidden rounded-[28px] bg-pl-tint-templates px-6 pt-9 pb-10 sm:px-10 lg:grid-cols-[1fr_1.15fr] lg:gap-10 lg:px-14 lg:py-14">
+      <ScallopTrim className="bg-pl-tint-templates-deep" />
+      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-12 px-4 pt-14 pb-20 sm:px-8 lg:grid-cols-[1fr_1.2fr] lg:gap-10 lg:py-24">
         <div>
           <p className="pl-eyebrow !text-[#7a4b00]">Wedding templates</p>
           <h2
             id="home-wedding"
-            className="pl-display mt-3 text-[34px] leading-[37px] tracking-[-0.03em] sm:text-[46px] sm:leading-[49px]"
+            className="pl-display mt-3 text-[38px] leading-[40px] tracking-[-0.035em] sm:text-[60px] sm:leading-[60px]"
           >
             A wedding website your guests will remember
           </h2>
-          <p className="mt-4 max-w-[430px] text-base leading-[26px] text-pl-muted sm:text-lg sm:leading-7">
-            Painted doors and shutters open to your invitation, schedule and RSVP. Add your own
-            words and photos in Canva, then send one link. A free Canva account works.
+          <p className="mt-4 max-w-[430px] text-base leading-[26px] text-pl-text sm:text-lg sm:leading-7">
+            Painted doors and shutters open to your invitation, schedule and
+            RSVP. Add your own words and photos in Canva, then send one link. A
+            free Canva account works.
           </p>
-          <PlumButtonLink href="/c/wedding-templates" size="lg" className="mt-7">
+          <PlumButtonLink
+            href="/c/wedding-templates"
+            size="lg"
+            className="mt-8"
+          >
             See the templates
           </PlumButtonLink>
         </div>

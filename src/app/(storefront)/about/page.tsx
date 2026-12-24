@@ -4,6 +4,7 @@ import Image from "next/image";
 import { PlumColumn, PlumGround } from "@/components/content/plum";
 import { PlumButtonLink } from "@/components/ui/plum-button";
 import { siteConfig } from "@/lib/config";
+import { ScallopTrim } from "@/components/ui/scallop-trim";
 import { shopCategoryFor } from "@/lib/shop-categories";
 
 export const metadata: Metadata = {
@@ -83,7 +84,8 @@ const PROSE_HEADING = "pl-display text-2xl leading-[30px] font-bold lg:text-[28p
 export default function AboutPage() {
   return (
     <PlumGround>
-      <section aria-labelledby="about-title" className="bg-pl-inverse">
+      <section aria-labelledby="about-title" className="relative mb-4 bg-pl-inverse pl-stitches">
+        <ScallopTrim className="bg-pl-inverse" />
         <PlumColumn className="flex flex-col items-start gap-3 py-8 lg:flex-row lg:items-center lg:gap-10 lg:py-14">
           <Image
             src="/auth/meemi-hello.svg"

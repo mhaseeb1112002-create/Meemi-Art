@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { Breadcrumbs, type Crumb } from "@/components/brand/breadcrumbs";
+import { ScallopTrim } from "@/components/ui/scallop-trim";
 import { cn } from "@/lib/utils";
 
 /**
@@ -57,7 +58,8 @@ export function PlumHero({
   children?: ReactNode;
 }) {
   return (
-    <div className="bg-pl-subtle">
+    <div className="relative mb-4 bg-pl-tint-crochet">
+      <ScallopTrim className="bg-pl-tint-crochet" />
       <PlumColumn className="flex flex-col items-start gap-3.5 pt-6 pb-8 lg:pt-8">
         <Breadcrumbs items={crumbs} variant="plum" />
         <p className="pl-eyebrow mt-4">{eyebrow}</p>

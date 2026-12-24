@@ -374,6 +374,7 @@
      inside the rail (labels, hovers, rules) follows without its own colours. */
   .admin-rail {
     background-color: var(--admin-rail-bg);
+    background-image: url("/home/plum/stitches.svg");
     --foreground: #fbf8ff;
     --muted-foreground: #cbbde4;
     --border: #3b2566;
