@@ -71,7 +71,6 @@ export default async function ProductAnalyticsPage({
         eyebrow="Product analytics"
         title={product.name}
         description={`${product.categoryName} · ${formatMoney(product.priceCents)}${product.isActive ? "" : " · Draft"}`}
-        className="mb-0"
         action={<AnalyticsRangePicker basePath={basePath} range={range} invalid={invalid} />}
       />
 
@@ -103,7 +102,7 @@ export default async function ProductAnalyticsPage({
             <dd className="mt-0.5 text-foreground tabular-nums">
               {formatMoney(product.priceCents)}
               {product.compareAtCents ? (
-                <span className="ml-1.5 text-xs text-muted-foreground line-through">
+                <span className="ml-1.5 text-[0.8125rem] text-muted-foreground line-through">
                   {formatMoney(product.compareAtCents)}
                 </span>
               ) : null}
@@ -283,7 +282,7 @@ export default async function ProductAnalyticsPage({
               <dd className="text-lg font-semibold text-foreground tabular-nums">
                 {access.grants}
                 {access.activeGrants !== access.grants && (
-                  <span className="ml-1 text-xs font-normal text-muted-foreground">({access.activeGrants} active)</span>
+                  <span className="ml-1 text-[0.8125rem] font-normal text-muted-foreground">({access.activeGrants} active)</span>
                 )}
               </dd>
             </div>

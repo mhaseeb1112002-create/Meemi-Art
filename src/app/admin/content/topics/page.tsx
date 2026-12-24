@@ -63,8 +63,8 @@ export default async function AdminTopicsPage({ searchParams }: PageProps<"/admi
                 <tr key={topic.id}>
                   <td data-label="Topic">
                     <span className="block font-medium text-foreground">{topic.name}</span>
-                    <span className="block text-xs text-muted-foreground">/blog/topic/{topic.slug}</span>
-                    <span className="mt-0.5 block text-xs text-muted-foreground">{topic.description}</span>
+                    <span className="block text-[0.8125rem] text-muted-foreground">/blog/topic/{topic.slug}</span>
+                    <span className="mt-0.5 block text-[0.8125rem] text-muted-foreground">{topic.description}</span>
                   </td>
                   <td data-label="Articles" className="text-right tabular-nums text-muted-foreground">
                     {topic.articles}

@@ -35,11 +35,11 @@ import { formatMoneyCompact } from "@/lib/money";
  * Axes and gridlines stay deliberately low-contrast so the data is the only
  * saturated thing on the canvas.
  */
-const BRAND = "#24113f"; // brand purple
-const VIOLET = "#7b5fbf"; // the lit accent, for a series drawn on dark ground
-const LAVENDER = "#c7b6e8";
-const GRID = "#e3daf5";
-const MUTED = "#6f6a75";
+const BRAND = "#6d43c9"; // brand purple
+const VIOLET = "#8f6bd8"; // the lit accent, for a series drawn on dark ground
+const LAVENDER = "#dccdf2";
+const GRID = "#ebe6f3";
+const MUTED = "#5f5275";
 
 /**
  * Blush — MeemiArt's second identity colour, and until now absent from every
@@ -48,12 +48,12 @@ const MUTED = "#6f6a75";
  * the deepened tone, which measures ~3.9:1 against white and clears the 3:1
  * that WCAG asks of non-text graphics. Same hue family, drawn to be read.
  */
-const BLUSH = "#f2afbd";
-const BLUSH_DEEP = "#c26d86";
+const BLUSH = "#f6a9c0";
+const BLUSH_DEEP = "#c2557a";
 
 /** Royal purple — the orders series, so it no longer borrows the revenue
  *  violet or the sapphire that customers used to share. */
-const ROYAL_PURPLE = "#5b3fa0";
+const ROYAL_PURPLE = "#6d43c9";
 
 /**
  * The category ramp: deep purple through violet and lavender into blush.
@@ -66,10 +66,10 @@ const ROYAL_PURPLE = "#5b3fa0";
  * hues.
  */
 const CATEGORY_RAMP = [
-  "#2f1a55", // deep violet
-  "#5b3fa0", // royal purple
+  "#24113f", // plum
+  "#6d43c9", // violet
   VIOLET, //    violet
-  "#a88ad4", // light violet
+  "#bfa6e6", // light violet
   LAVENDER, //  lavender
   BLUSH_DEEP, // rose
   BLUSH, //     blush
@@ -77,7 +77,7 @@ const CATEGORY_RAMP = [
 
 const axisProps = {
   stroke: MUTED,
-  fontSize: 12,
+  fontSize: 13,
   tickLine: false,
   axisLine: false,
 } as const;
@@ -119,15 +119,15 @@ function ChartTooltip({
     <div
       className={
         onDark
-          ? "rounded-md border border-white/15 bg-[#1a0c2e]/95 px-3 py-2 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.6)] backdrop-blur-sm"
-          : "rounded-md border border-border bg-card px-3 py-2 shadow-[0_12px_32px_-14px_rgb(36_17_63/0.35)]"
+          ? "rounded-lg border border-white/15 bg-[#1a0c2e]/95 px-3 py-2 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.6)] backdrop-blur-sm"
+          : "rounded-lg border border-border bg-card px-3 py-2 shadow-[0_12px_32px_-14px_rgb(36_17_63/0.35)]"
       }
     >
       <p
         className={
           onDark
-            ? "text-sm font-semibold text-white tabular-nums"
-            : "text-sm font-semibold text-foreground tabular-nums"
+            ? "text-sm font-bold text-white tabular-nums"
+            : "text-sm font-bold text-foreground tabular-nums"
         }
       >
         {render(value)}
@@ -135,8 +135,8 @@ function ChartTooltip({
       <p
         className={
           onDark
-            ? "mt-0.5 text-[0.6875rem] tracking-wide text-brand-300 uppercase"
-            : "mt-0.5 text-[0.6875rem] tracking-wide text-muted-foreground uppercase"
+            ? "mt-0.5 text-[0.8125rem] text-brand-300"
+            : "mt-0.5 text-[0.8125rem] text-muted-foreground"
         }
       >
         {label}
@@ -211,7 +211,7 @@ export function RevenueChart({
             type="monotone"
             dataKey="revenue"
             stroke={line}
-            strokeWidth={2.25}
+            strokeWidth={3}
             fill={`url(#${fillId})`}
             isAnimationActive={animate}
             animationDuration={900}
@@ -247,7 +247,7 @@ export function OrdersChart({
           <XAxis dataKey="month" {...axisProps} />
           <YAxis {...axisProps} allowDecimals={false} width={40} />
           <Tooltip
-            cursor={{ fill: "rgb(49 87 200 / 0.06)" }}
+            cursor={{ fill: "rgb(109 67 201 / 0.07)" }}
             content={
               <ChartTooltip render={(v) => `${v} ${v === 1 ? "order" : "orders"}`} />
             }
@@ -255,7 +255,7 @@ export function OrdersChart({
           <Bar
             dataKey="orders"
             fill={ROYAL_PURPLE}
-            radius={[4, 4, 0, 0]}
+            radius={[8, 8, 0, 0]}
             maxBarSize={30}
             isAnimationActive={animate}
             animationDuration={700}
@@ -313,7 +313,7 @@ export function SalesByCategoryChart({
           />
           <Bar
             dataKey="revenue"
-            radius={[0, 4, 4, 0]}
+            radius={[0, 8, 8, 0]}
             maxBarSize={20}
             isAnimationActive={animate}
             animationDuration={700}
@@ -432,7 +432,7 @@ export function ProductRevenueChart({
           />
           <Bar
             dataKey="revenue"
-            radius={[0, 4, 4, 0]}
+            radius={[0, 8, 8, 0]}
             maxBarSize={20}
             isAnimationActive={animate}
             animationDuration={700}
@@ -455,7 +455,7 @@ export function ProductRevenueChart({
 
 // ---------------------------------------------------------------- daily trends
 
-const TREND_TONES = { brand: BRAND, royal: ROYAL_PURPLE, blush: BLUSH_DEEP, violet: VIOLET } as const;
+const TREND_TONES = { brand: BRAND, royal: "#24113f", blush: BLUSH_DEEP, violet: "#2f8f6b" } as const;
 
 /** "2026-08-03" → "3 Aug", read as a calendar day (no time zone can shift it). */
 function dayLabel(day: string): string {
@@ -480,8 +480,8 @@ function TrendTooltip({
 }): ReactNode {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-md border border-border bg-card px-3 py-2 shadow-[0_12px_32px_-14px_rgb(36_17_63/0.35)]">
-      <p className="text-[0.6875rem] tracking-wide text-muted-foreground uppercase">{label ? dayLabel(label) : ""}</p>
+    <div className="rounded-lg border border-border bg-card px-3 py-2 shadow-[0_12px_32px_-14px_rgb(36_17_63/0.35)]">
+      <p className="text-[0.8125rem] text-muted-foreground">{label ? dayLabel(label) : ""}</p>
       <ul className="mt-1 space-y-0.5">
         {payload.map((entry) => (
           <li key={entry.name} className="flex items-center gap-2 text-sm text-foreground tabular-nums">
@@ -552,7 +552,7 @@ export function DailyTrendChart({
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground" aria-hidden>
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[0.8125rem] text-muted-foreground" aria-hidden>
         {totals.map((s) => (
           <li key={s.key} className="flex items-center gap-1.5">
             <span className="size-2 rounded-full" style={{ background: TREND_TONES[s.tone] }} />

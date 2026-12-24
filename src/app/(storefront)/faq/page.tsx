@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
-import { Breadcrumbs } from "@/components/brand/breadcrumbs";
+import { PlumColumn, PlumGround, PlumHero } from "@/components/content/plum";
 import {
   Accordion,
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
+import { PlumButtonLink } from "@/components/ui/plum-button";
 import { siteConfig } from "@/lib/config";
 import { safeJsonLd } from "@/lib/json-ld";
 
@@ -95,46 +96,66 @@ export default function FaqPage() {
   };
 
   return (
-    <div className="container-page py-10 lg:py-14">
+    <PlumGround>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
 
-      <Breadcrumbs items={[{ label: "FAQ" }]} />
+      <PlumHero
+        crumbs={[{ label: "FAQ" }]}
+        eyebrow="Help"
+        title="Questions, answered"
+        lead="Ordering, downloads, payment and refunds."
+      />
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <header className="lg:sticky lg:top-28 lg:self-start">
-          <h1 className="heading-section">Questions</h1>
-          <p className="text-body mt-3 max-w-sm">
-            Ordering, downloads, payment and refunds. Anything else — email{" "}
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="text-brand-600 underline underline-offset-2"
-            >
-              {siteConfig.email}
-            </a>
-            .
-          </p>
-        </header>
-
+      <PlumColumn className="grid gap-8 py-10 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-12 lg:py-14">
         {/*
           `hiddenUntilFound` renders every answer into the HTML and hides the
           closed ones with `hidden="until-found"` rather than unmounting them.
           Three things follow: the browser's own find-in-page can locate an
           answer and open the panel around it, a reader with JavaScript off
           still gets the text, and anything reading the page for its content
-          sees all ten answers instead of only the ten questions. The panel
-          behaviour, animation and styling are unchanged.
+          sees all ten answers instead of only the ten questions.
         */}
-        <Accordion hiddenUntilFound>
+        <Accordion hiddenUntilFound defaultValue={[FAQS[0].q]} className="gap-3">
           {FAQS.map((faq) => (
-            <AccordionItem key={faq.q} value={faq.q}>
-              <AccordionTrigger>{faq.q}</AccordionTrigger>
-              <AccordionContent>
-                <p className="text-body">{faq.a}</p>
+            <AccordionItem
+              key={faq.q}
+              value={faq.q}
+              className="rounded-[16px] border border-pl-line bg-pl-surface px-5 transition-colors not-last:border-b hover:border-plum-300 sm:px-6"
+            >
+              <AccordionTrigger className="font-figtree items-center gap-4 py-5 text-[17px] leading-6 font-bold tracking-[-0.005em] hover:no-underline [&_[data-slot=accordion-trigger-icon]]:size-5 [&_[data-slot=accordion-trigger-icon]]:text-plum-500">
+                {faq.q}
+              </AccordionTrigger>
+              <AccordionContent className="pb-5">
+                <p className="max-w-[68ch] text-base leading-[27px] text-pl-muted">{faq.a}</p>
               </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
-      </div>
-    </div>
+
+        <aside className="rounded-[20px] bg-pl-tint-crochet p-6 lg:sticky lg:top-28">
+          <h2 className="pl-h3">Still stuck?</h2>
+          <p className="mt-2 text-[15px] leading-6 text-pl-muted">
+            Write to{" "}
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="font-bold text-pl-text underline underline-offset-4"
+            >
+              {siteConfig.email}
+            </a>
+            . We reply within 2 working days.
+          </p>
+          <PlumButtonLink href="/contact" className="mt-5 w-full">
+            Contact us
+          </PlumButtonLink>
+          <PlumButtonLink
+            href="/account/downloads"
+            style="secondary"
+            className="mt-3 w-full"
+          >
+            Find my downloads
+          </PlumButtonLink>
+        </aside>
+      </PlumColumn>
+    </PlumGround>
   );
 }

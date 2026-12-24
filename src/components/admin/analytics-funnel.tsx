@@ -26,7 +26,7 @@ export function AnalyticsFunnel({ counts }: { counts: FunnelCounts }) {
         {stages.map((stage, index) => (
           <li key={stage.label}>
             {index > 0 && (
-              <p className="flex items-center gap-1.5 py-1 pl-1 text-xs text-muted-foreground">
+              <p className="flex items-center gap-1.5 py-1 pl-1 text-[0.8125rem] text-muted-foreground">
                 <ArrowDown className="size-3 shrink-0" aria-hidden />
                 <span className="font-medium text-foreground tabular-nums">{formatRate(stage.rate ?? null)}</span>
                 <span>· {stage.definition}</span>
@@ -50,7 +50,7 @@ export function AnalyticsFunnel({ counts }: { counts: FunnelCounts }) {
       <p className="mt-4 border-t border-border pt-3 text-sm text-foreground">
         Overall conversion{" "}
         <span className="font-semibold tabular-nums">{formatRate(rates.conversion)}</span>{" "}
-        <span className="text-xs text-muted-foreground">· {CONVERSION_DEFINITIONS.conversion}</span>
+        <span className="text-[0.8125rem] text-muted-foreground">· {CONVERSION_DEFINITIONS.conversion}</span>
       </p>
     </div>
   );

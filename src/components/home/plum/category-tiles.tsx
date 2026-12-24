@@ -111,11 +111,23 @@ const TILES: readonly TileSpec[] = [
  * (140/128, 134/128), applied to the box rather than the artwork so it scales
  * about its own centre, as the design's does.
  */
-function Illustration({ src, placement }: { src: string; placement: Placement }) {
+function Illustration({
+  src,
+  placement,
+  large = false,
+}: {
+  src: string;
+  placement: Placement;
+  /** Fills its parent instead of the drawn 128px box. */
+  large?: boolean;
+}) {
   return (
     <span
       aria-hidden
-      className="relative block size-32 shrink-0 transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.09375] group-focus-visible:-translate-y-2 group-focus-visible:scale-[1.09375] group-active:-translate-y-[3px] group-active:scale-[1.046875] motion-reduce:transition-none"
+      className={cn(
+        "relative block shrink-0 transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.09375] group-focus-visible:-translate-y-2 group-focus-visible:scale-[1.09375] group-active:-translate-y-[3px] group-active:scale-[1.046875] motion-reduce:transition-none",
+        large ? "size-full" : "size-32",
+      )}
     >
       <span className="absolute" style={{ inset: placement.group }}>
         <span className="absolute" style={{ inset: placement.bleed }}>
@@ -138,6 +150,57 @@ function Illustration({ src, placement }: { src: string; placement: Placement })
  * below that the row scrolls sideways with scroll-snap and a 12px gap.
  */
 export function CategoryTiles({ categories }: { categories: ShopCategory[] }) {
+  const countFor = (slug: string) =>
+    categories.find((candidate) => candidate.slug === slug)?.productCount ?? 0;
+  const shown = TILES.filter((spec) => isCategoryShown(spec.slug, countFor(spec.slug)));
+
+  // Five equal columns look unfinished with two categories live, so a short
+  // list is drawn as wide tiles that fill the row.
+  if (shown.length <= 3) {
+    return (
+      <section
+        aria-labelledby="home-categories"
+        className="font-figtree mx-auto w-full max-w-[1280px] px-4 py-10 sm:px-8 lg:py-14"
+      >
+        <h2 id="home-categories" className="pl-display pl-h2">
+          Shop by category
+        </h2>
+        <ul className="mt-6 flex flex-col gap-4 md:flex-row md:gap-6">
+          {shown.map((spec) => {
+            const count = countFor(spec.slug);
+            return (
+              <li key={spec.slug} className="flex min-w-0 flex-1">
+                <Link
+                  href={count > 0 ? `/c/${spec.slug}` : "/shop"}
+                  className={cn(
+                    "pl-focus group flex w-full items-center justify-between gap-4 overflow-hidden rounded-[28px] py-5 pr-4 pl-6 transition-[background-color,box-shadow] duration-200 hover:shadow-[0_14px_28px_-12px_rgba(36,18,64,0.32)] motion-reduce:transition-none sm:pl-8 lg:py-7 lg:pr-8 lg:pl-10",
+                    spec.tint,
+                    spec.tintDeep,
+                  )}
+                >
+                  <span className="min-w-0">
+                    <span className="pl-display block text-[24px] leading-[28px] tracking-[-0.022em] lg:text-[32px] lg:leading-9">
+                      {spec.name}
+                    </span>
+                    <span className="mt-1.5 block text-[15px] leading-[22px] font-medium text-pl-muted">
+                      {count} {count === 1 ? spec.singular : spec.plural} · instant download
+                    </span>
+                    <span className="mt-5 inline-flex h-11 items-center rounded-full bg-pl-surface px-5 text-[15px] font-bold text-pl-text transition-transform group-hover:translate-x-0.5">
+                      Shop now →
+                    </span>
+                  </span>
+                  <span className="relative flex size-[128px] shrink-0 items-center justify-center sm:size-[150px] lg:size-[200px]">
+                    <Illustration large src={spec.art} placement={spec.placement} />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  }
+
   return (
     <section
       aria-labelledby="home-categories"
@@ -151,9 +214,7 @@ export function CategoryTiles({ categories }: { categories: ShopCategory[] }) {
           first snap point is the tile's own edge, which scrolls the row past its
           padding on load and leaves the first tile flush against the screen. */}
       <ul className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:-mx-8 sm:scroll-px-8 sm:px-8 min-[820px]:mx-0 min-[820px]:grid min-[820px]:grid-cols-5 min-[820px]:gap-6 min-[820px]:overflow-visible min-[820px]:px-0 min-[820px]:pb-0">
-        {TILES.filter((spec) =>
-          isCategoryShown(spec.slug, categories.find((candidate) => candidate.slug === spec.slug)?.productCount ?? 0),
-        ).map((spec) => {
+        {shown.map((spec) => {
           const category = categories.find((candidate) => candidate.slug === spec.slug);
           const count = category?.productCount ?? 0;
           const live = count > 0;

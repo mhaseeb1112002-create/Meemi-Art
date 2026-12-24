@@ -40,11 +40,11 @@ export function StatCard({
   const positive = (delta ?? 0) >= 0;
 
   return (
-    <article className="admin-card group relative p-5 transition-colors duration-150 hover:border-brand-200">
+    <article className="admin-card relative min-w-0 p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <p className="admin-eyebrow">{label}</p>
         <Icon
-          className="size-4 shrink-0 text-muted-foreground/50 transition-colors duration-150 group-hover:text-muted-foreground"
+          className="size-5 shrink-0 text-plum-900"
           aria-hidden
         />
       </div>
@@ -52,10 +52,10 @@ export function StatCard({
       <p className="admin-figure mt-3">{value}</p>
 
       {hasDelta ? (
-        <p className="mt-2.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-xs">
+        <p className="mt-2.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-[0.8125rem]">
           <span
             className={cn(
-              "inline-flex items-center gap-0.5 font-medium tabular-nums",
+              "inline-flex items-center gap-0.5 font-bold tabular-nums",
               positive ? "text-success" : "text-destructive",
             )}
           >
@@ -70,12 +70,12 @@ export function StatCard({
           <span className="text-muted-foreground">{deltaLabel}</span>
         </p>
       ) : hint ? (
-        <p className="mt-2.5 text-xs text-muted-foreground">{hint}</p>
+        <p className="mt-2.5 text-[0.8125rem] text-muted-foreground">{hint}</p>
       ) : (
         // Keeps a four-card row on one baseline whether or not each card has a
         // comparison to show. Without it, cards with no trend sit shorter and
         // the row's bottom edge zig-zags.
-        <p aria-hidden className="mt-2.5 text-xs">
+        <p aria-hidden className="mt-2.5 text-[0.8125rem]">
           &nbsp;
         </p>
       )}

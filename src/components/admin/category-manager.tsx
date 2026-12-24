@@ -295,7 +295,7 @@ export function CategoryManager({ categories }: { categories: AdminCategory[] })
                     <span className="block font-medium text-foreground">
                       {category.name}
                     </span>
-                    <span className="block font-mono text-xs text-muted-foreground">
+                    <span className="block font-mono text-[0.8125rem] text-muted-foreground">
                       /{category.slug}
                     </span>
                   </td>
@@ -309,8 +309,8 @@ export function CategoryManager({ categories }: { categories: AdminCategory[] })
                     <span
                       className={
                         category.isActive
-                          ? "inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 ring-1 ring-emerald-200 ring-inset"
-                          : "inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200 ring-inset"
+                          ? "inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-[0.8125rem] font-medium text-emerald-800 ring-1 ring-emerald-200 ring-inset"
+                          : "inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-[0.8125rem] font-medium text-slate-700 ring-1 ring-slate-200 ring-inset"
                       }
                     >
                       {category.isActive ? "Active" : "Hidden"}

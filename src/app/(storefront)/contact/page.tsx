@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, FileText, HelpCircle, RotateCcw } from "lucide-react";
+import { ArrowRight, Download, FileText, HelpCircle, Mail, RotateCcw } from "lucide-react";
 
-import { Breadcrumbs } from "@/components/brand/breadcrumbs";
+import { PlumColumn, PlumGround, PlumHero } from "@/components/content/plum";
+import { plumButtonClass } from "@/components/ui/plum-button";
 import { siteConfig } from "@/lib/config";
 
 // The supplied copy, with the reply time the owner gave on 3 December 2026 in
@@ -41,92 +42,114 @@ const SHORTCUTS = [
     title: "Find your downloads",
     description: "Everything you have bought, ready to download again.",
     Icon: Download,
+    tint: "bg-pl-tint-crochet",
   },
   {
     href: "/refunds",
     title: "Refunds & cancellations",
     description: "How refunds work for digital products.",
     Icon: RotateCcw,
+    tint: "bg-pl-tint-templates",
   },
   {
     href: "/terms",
     title: "Terms & licence",
     description: "What you may do with a file you have bought.",
     Icon: FileText,
+    tint: "bg-pl-tint-printables",
   },
   {
     href: "/faq",
     title: "Read the FAQ",
     description: "Ordering, downloading, formats and payment.",
     Icon: HelpCircle,
+    tint: "bg-pl-tint-assets",
   },
 ] as const;
 
 export default function ContactPage() {
   return (
-    <>
-      <div className="container-page pt-8">
-        <Breadcrumbs items={[{ label: "Contact" }]} />
-      </div>
+    <PlumGround>
+      <PlumHero
+        crumbs={[{ label: "Contact" }]}
+        eyebrow="Help"
+        title="Get in touch"
+        lead="Questions about an order, a download that will not open, or a refund. One person reads this mailbox and answers everything personally."
+      />
 
-      <div className="container-page pt-10 pb-20 lg:pt-14 lg:pb-28">
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
-          <div>
-            <h1 className="heading-section">Get in touch</h1>
-            <p className="text-body mt-4 max-w-md">
-              Questions about an order, a download that will not open, or a refund — one
-              person reads this mailbox and answers everything personally.
-            </p>
+      <PlumColumn className="grid gap-6 py-10 [&>*]:min-w-0 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:py-14">
+        <section className="flex flex-col items-start rounded-[28px] bg-plum-900 p-7 sm:p-10">
+          <span className="flex size-14 items-center justify-center rounded-[16px] bg-plum-800 text-plum-200">
+            <Mail className="size-6" aria-hidden />
+          </span>
+          <h2 className="pl-eyebrow mt-7 !text-plum-200">Email us</h2>
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className="pl-focus pl-display mt-2 rounded-sm text-[26px] leading-[32px] tracking-[-0.02em] break-all !text-pl-on-dark underline-offset-[6px] hover:underline sm:text-[36px] sm:leading-[42px]"
+          >
+            {siteConfig.email}
+          </a>
+          <p className="mt-4 max-w-[440px] text-base leading-[26px] text-plum-200">
+            We reply within 2 working days. Include your order number if you have one. It is on
+            your confirmation email, and it makes everything faster.
+          </p>
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className={plumButtonClass({ style: "secondary", size: "lg", className: "mt-8" })}
+          >
+            Write to us
+          </a>
 
-            <div className="mt-10 border-t border-border pt-6">
-              <h2 className="label-caps text-muted-foreground">Email</h2>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="font-display mt-2 block text-xl text-ink underline-offset-4 hover:underline"
+          <div className="mt-10 w-full border-t border-plum-800 pt-6">
+            <h2 className="text-base leading-[22px] font-bold text-pl-on-dark">
+              A problem with a file?
+            </h2>
+            <p className="mt-1.5 text-[15px] leading-6 text-plum-200">
+              Tell us the product and what you are opening it with. We would rather send you a
+              working file than process a refund, and we will offer that first. See the{" "}
+              <Link
+                href="/refunds"
+                className="font-bold text-pl-on-dark underline underline-offset-4"
               >
-                {siteConfig.email}
-              </a>
-              <p className="text-body mt-2">
-                Include your order number if you have one — it is on your confirmation
-                email, and it makes everything faster.
-              </p>
-            </div>
-
-            <div className="mt-8 border-t border-border pt-6">
-              <h2 className="label-caps text-muted-foreground">A problem with a file</h2>
-              <p className="text-body mt-2">
-                If a download will not open or looks wrong, tell us the product and what
-                you are opening it with. We would rather send you a working file than
-                process a refund, and we will offer that first — see the{" "}
-                <Link href="/refunds" className="underline underline-offset-2">
-                  refund policy
-                </Link>
-                .
-              </p>
-            </div>
+                refund policy
+              </Link>
+              .
+            </p>
           </div>
+        </section>
 
-          <div>
-            <h2 className="label-caps text-muted-foreground">Answers, faster</h2>
-            <ul className="mt-4 grid gap-px overflow-hidden border border-border bg-border">
-              {SHORTCUTS.map(({ href, title, description, Icon }) => (
-                <li key={href} className="bg-surface">
-                  <Link
-                    href={href}
-                    className="flex items-start gap-4 p-6 transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-500"
+        <section aria-labelledby="faster">
+          <h2 id="faster" className="pl-display pl-h2">
+            Answers, faster
+          </h2>
+          <ul className="mt-5 grid gap-4">
+            {SHORTCUTS.map(({ href, title, description, Icon, tint }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="pl-focus group flex items-center gap-4 rounded-[20px] border border-pl-line bg-pl-surface p-5 transition-[border-color,box-shadow] duration-200 hover:border-plum-300 hover:shadow-pl-md"
+                >
+                  <span
+                    className={`flex size-14 shrink-0 items-center justify-center rounded-[16px] text-plum-900 ${tint}`}
                   >
-                    <Icon className="mt-0.5 size-5 shrink-0 text-brand-500" aria-hidden />
-                    <span>
-                      <span className="block font-medium text-ink">{title}</span>
-                      <span className="text-body mt-0.5 block">{description}</span>
+                    <Icon className="size-6" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="pl-strong block">{title}</span>
+                    <span className="mt-0.5 block text-sm leading-[22px] text-pl-muted">
+                      {description}
                     </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </>
+                  </span>
+                  <ArrowRight
+                    className="size-5 shrink-0 text-plum-500 transition-transform group-hover:translate-x-1"
+                    aria-hidden
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </PlumColumn>
+    </PlumGround>
   );
 }

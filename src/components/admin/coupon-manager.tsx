@@ -87,7 +87,7 @@ function CouponForm({ coupon, onDone }: { coupon: AdminCoupon | null; onDone: ()
             placeholder="WELCOME15"
             aria-invalid={Boolean(errors?.code)}
             aria-describedby={describedBy("cp-code", { error: errors?.code })}
-            className={cn(controlInput, "font-mono uppercase")}
+            className={cn(controlInput, "font-mono ")}
           />
         </Field>
 
@@ -339,7 +339,7 @@ export function CouponManager({ coupons }: { coupons: AdminCoupon[] }) {
                         {coupon.code}
                       </span>
                       {coupon.description && (
-                        <span className="block max-w-64 truncate text-xs text-muted-foreground">
+                        <span className="block max-w-64 truncate text-[0.8125rem] text-muted-foreground">
                           {coupon.description}
                         </span>
                       )}
@@ -374,7 +374,7 @@ export function CouponManager({ coupons }: { coupons: AdminCoupon[] }) {
                         <span className="text-muted-foreground">Never</span>
                       )}
                       {exhausted && !expired && (
-                        <span className="block text-xs text-warning">Limit reached</span>
+                        <span className="block text-[0.8125rem] text-warning">Limit reached</span>
                       )}
                     </td>
 

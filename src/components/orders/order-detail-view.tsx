@@ -213,7 +213,7 @@ export function OrderDetailView({
             className={
               variant === "plum"
                 ? plumButtonClass({ style: "primary", size: "md", className: "mt-5" })
-                : "label-caps mt-5 inline-flex h-11 items-center gap-2 rounded-xs bg-brand-700 px-5 text-white transition-colors hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-600"
+                : "text-[0.8125rem] font-bold mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-brand-700 px-5 text-white transition-colors hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-600"
             }
           >
             <Download className="size-4" aria-hidden />
@@ -328,7 +328,7 @@ export function OrderDetailView({
                 className={
                   variant === "plum"
                     ? plumButtonClass({ style: "secondary", size: "md", className: "mt-4" })
-                    : "label-caps mt-4 inline-flex h-10 items-center rounded-xs border border-brand-700/35 px-4 text-brand-700 transition-colors hover:bg-brand-700 hover:text-white"
+                    : "text-[0.8125rem] font-bold mt-4 inline-flex h-10 items-center rounded-full border border-brand-700/35 px-4 text-brand-700 transition-colors hover:bg-brand-700 hover:text-white"
                 }
               >
                 Try payment again

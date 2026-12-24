@@ -111,7 +111,7 @@ export default async function AdminArticlesPage({ searchParams }: PageProps<"/ad
                         >
                           {article.title}
                         </Link>
-                        <span className="block truncate text-xs text-muted-foreground">
+                        <span className="block truncate text-[0.8125rem] text-muted-foreground">
                           /blog/{article.slug}
                           {article.topic && ` · ${article.topic}`}
                         </span>
@@ -119,7 +119,7 @@ export default async function AdminArticlesPage({ searchParams }: PageProps<"/ad
                       <td data-label="Status">
                         <span
                           className={cn(
-                            "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium",
+                            "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[0.8125rem] font-medium",
                             article.status === "PUBLISHED"
                               ? "border-success/20 bg-success/8 text-success"
                               : "border-border bg-[var(--admin-raised)] text-muted-foreground",

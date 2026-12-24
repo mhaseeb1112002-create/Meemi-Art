@@ -132,11 +132,11 @@ export default async function AdminActivityPage({
                         {describeAction(entry.action)}
                       </p>
                       {meta && (
-                        <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                        <p className="mt-0.5 truncate text-[0.8125rem] text-muted-foreground">
                           {meta}
                         </p>
                       )}
-                      <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground/80">
+                      <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[0.8125rem] text-muted-foreground/80">
                         <span className="truncate">
                           {entry.actor.name ?? entry.actor.email}
                         </span>

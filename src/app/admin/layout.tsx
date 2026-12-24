@@ -46,15 +46,15 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     // `admin-root` scopes the admin's quieter hairlines and surface ladder —
     // see the block in globals.css. It is set once, here, so every admin page
     // inherits it and no storefront token is touched.
-    <div className="admin-root min-h-dvh bg-[var(--admin-canvas)]">
+    <div className="admin-root font-figtree min-h-dvh bg-[var(--admin-canvas)]">
       <AdminSidebar />
 
       <div
-        className="transition-[padding] duration-200 ease-out lg:pl-[var(--admin-rail,15rem)]"
+        className="transition-[padding] duration-200 ease-out lg:pl-[var(--admin-rail,16rem)]"
       >
-        {/* 56px to match the sidebar's wordmark block, so the two rules meet
+        {/* 64px to match the sidebar's wordmark block, so the two rules meet
             in one continuous line across the top of the screen. */}
-        <header className="admin-safe-top sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-border bg-card/90 px-3 backdrop-blur-md sm:gap-3 sm:px-6">
+        <header className="admin-safe-top sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-border bg-card/95 px-3 backdrop-blur-md sm:gap-3 sm:px-6">
           <AdminMobileNav />
 
           {/* Breadcrumbs take the slack so the search and profile stay put as
@@ -76,19 +76,16 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
               className="flex items-center gap-2.5 rounded-md py-1 pr-1 pl-1.5 transition-colors duration-150 hover:bg-[var(--admin-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
             >
               <span className="hidden max-w-40 text-right lg:block">
-                <span className="block truncate text-[0.8125rem] leading-tight font-medium text-foreground">
+                <span className="block truncate text-sm leading-tight font-bold text-foreground">
                   {admin.name ?? "Administrator"}
                 </span>
-                <span className="block truncate text-[0.6875rem] leading-tight text-muted-foreground">
+                <span className="block truncate text-[0.8125rem] leading-tight text-muted-foreground">
                   {admin.email}
                 </span>
               </span>
-              {/* Hairline ring rather than a solid brand disc: at 32px a filled
-                  circle is the loudest thing in the bar, which the account
-                  link is not. */}
               <span
                 aria-hidden
-                className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-brand-200 bg-brand-50 text-xs font-semibold text-brand-700"
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-plum-100 text-sm font-bold text-plum-900"
               >
                 {(admin.name ?? admin.email).charAt(0).toUpperCase()}
               </span>

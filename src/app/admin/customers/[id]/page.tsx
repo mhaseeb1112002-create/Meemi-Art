@@ -171,7 +171,7 @@ export default async function AdminCustomerPage({
                         <span className="block truncate text-sm font-medium text-foreground">
                           {grant.product.name}
                         </span>
-                        <span className="mt-0.5 block text-xs text-muted-foreground">
+                        <span className="mt-0.5 block text-[0.8125rem] text-muted-foreground">
                           Granted{" "}
                           {grant.grantedAt.toLocaleDateString("en-US", {
                             dateStyle: "medium",
@@ -180,7 +180,7 @@ export default async function AdminCustomerPage({
                             ` · file v${grant.product.asset.version}`}
                         </span>
                         {revoked && grant.revokedReason && (
-                          <span className="mt-1 block text-xs break-words text-destructive">
+                          <span className="mt-1 block text-[0.8125rem] break-words text-destructive">
                             {grant.revokedReason}
                           </span>
                         )}
@@ -196,13 +196,13 @@ export default async function AdminCustomerPage({
                         <span className="block text-sm font-medium text-foreground tabular-nums">
                           {grant.downloadCount}
                         </span>
-                        <span className="block text-xs text-muted-foreground">
+                        <span className="block text-[0.8125rem] text-muted-foreground">
                           {/* A running count, not an event log — the schema
                               stores no per-download history. */}
                           {grant.downloadCount === 1 ? "download" : "downloads"}
                         </span>
                         {grant.lastDownloadAt && (
-                          <span className="mt-0.5 block text-xs text-muted-foreground/80">
+                          <span className="mt-0.5 block text-[0.8125rem] text-muted-foreground/80">
                             last{" "}
                             {grant.lastDownloadAt.toLocaleDateString("en-US", {
                               dateStyle: "medium",
@@ -256,7 +256,7 @@ export default async function AdminCustomerPage({
                         <td data-label="Access">
                           <span
                             className={cn(
-                              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
+                              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.8125rem] font-medium whitespace-nowrap",
                               product.accessState === "downloaded" &&
                                 "border-success/20 bg-success/8 text-success",
                               product.accessState === "available" &&
@@ -339,7 +339,7 @@ export default async function AdminCustomerPage({
                         >
                           {order.orderNumber}
                         </Link>
-                        <span className="block text-xs text-muted-foreground">
+                        <span className="block text-[0.8125rem] text-muted-foreground">
                           {order._count.items}{" "}
                           {order._count.items === 1 ? "item" : "items"}
                         </span>
@@ -374,7 +374,7 @@ export default async function AdminCustomerPage({
                     <p className="mt-1 font-medium text-foreground">{review.title}</p>
                     <Link
                       href={`/products/${review.product.slug}`}
-                      className="text-xs text-muted-foreground hover:text-brand-600"
+                      className="text-[0.8125rem] text-muted-foreground hover:text-brand-600"
                     >
                       {review.product.name}
                     </Link>

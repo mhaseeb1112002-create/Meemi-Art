@@ -160,7 +160,7 @@ export function AdminCommandPalette() {
       >
         <Search className="size-3.5 shrink-0" aria-hidden />
         <span className="hidden truncate sm:inline">Search…</span>
-        <kbd className="ml-auto hidden shrink-0 rounded-sm border border-border bg-card px-1.5 py-px font-mono text-[0.625rem] text-muted-foreground/80 sm:inline">
+        <kbd className="ml-auto hidden shrink-0 rounded-md border border-border bg-card px-1.5 py-px font-mono text-[0.8125rem] text-muted-foreground/80 sm:inline">
           ⌘K
         </kbd>
         <span className="sr-only">Search products, orders and customers</span>
@@ -233,7 +233,7 @@ export function AdminCommandPalette() {
                             {row.label}
                           </span>
                           {row.hint && (
-                            <span className="block truncate text-xs text-muted-foreground">
+                            <span className="block truncate text-[0.8125rem] text-muted-foreground">
                               {row.hint}
                             </span>
                           )}

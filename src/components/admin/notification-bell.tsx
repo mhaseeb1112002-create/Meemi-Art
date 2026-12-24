@@ -33,7 +33,7 @@ export function NotificationBell({ count, capped }: { count: number; capped: boo
       {count > 0 && (
         <span
           aria-hidden
-          className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-600 px-1 text-[0.625rem] leading-none font-semibold text-white tabular-nums ring-2 ring-card"
+          className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-600 px-1 text-[0.8125rem] leading-none font-semibold text-white tabular-nums ring-2 ring-card"
         >
           {shown}
         </span>

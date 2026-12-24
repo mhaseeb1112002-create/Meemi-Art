@@ -29,7 +29,7 @@ export function TestEmailForm({
       <Label htmlFor="test-email" className="text-sm font-medium text-foreground">
         Send a test email
       </Label>
-      <p className="text-body mt-1 text-xs">
+      <p className="text-body mt-1 text-[0.8125rem]">
         {configured
           ? "Confirms mail leaves under the right sender. Contains no tokens or links."
           : "Available once RESEND_API_KEY and EMAIL_FROM are set."}
@@ -83,7 +83,7 @@ export function TestEmailForm({
 
           {/* Resend's message id, so a send can be found in their dashboard. */}
           {state.ok && state.providerId && (
-            <p className="text-body mt-2 text-xs">
+            <p className="text-body mt-2 text-[0.8125rem]">
               Resend message ID:{" "}
               <span className="font-mono break-all text-foreground">
                 {state.providerId}
@@ -95,7 +95,7 @@ export function TestEmailForm({
               "domain not verified" is a different problem from a bad key, and
               only Resend can tell you which. */}
           {!state.ok && state.providerError && (
-            <p className="text-body mt-2 text-xs">
+            <p className="text-body mt-2 text-[0.8125rem]">
               Resend said:{" "}
               <span className="font-mono break-all text-foreground">
                 {state.providerError}

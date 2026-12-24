@@ -54,7 +54,7 @@ export async function PdpLearn({
               >
                 <span className="flex items-center gap-2 text-brand-600">
                   <Icon className="size-4" aria-hidden />
-                  <span className="label-caps">{item.kind === "tutorial" ? "Tutorial" : "Article"}</span>
+                  <span className="text-[0.8125rem] font-bold">{item.kind === "tutorial" ? "Tutorial" : "Article"}</span>
                 </span>
                 <span className="mt-3 block text-base leading-snug font-medium text-foreground group-hover:text-brand-700">
                   {item.title}

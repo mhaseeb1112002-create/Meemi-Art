@@ -38,8 +38,8 @@
      entirely; overlapping ones silently resolve the wrong way. */
   --breakpoint-wide: 1440px;
 
-  --font-sans: var(--font-dm-sans);
-  --font-display: var(--font-fraunces);
+  --font-sans: "Figtree", var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Hero headline. Segoe Print first so Windows renders the drawn shapes the
@@ -61,24 +61,24 @@
      Like the homepage tokens below, these are additive — they sit alongside
      the purple `brand-*` scale the shop, cart, checkout and admin still use,
      rather than replacing it. */
-  --font-clash: "Clash Grotesk", var(--font-dm-sans), system-ui, sans-serif;
+  --font-clash: "Figtree", var(--font-dm-sans), system-ui, sans-serif;
   --font-raleway: var(--font-raleway), var(--font-dm-sans), system-ui, sans-serif;
 
   /* Type, darkest to lightest. Named for the job, not the value. */
-  --color-pdp-price: #141414;
-  --color-pdp-title: #292929;
-  --color-pdp-body: #666666;
-  --color-pdp-meta: #525252;
-  --color-pdp-subtle: #7a7a7a;
-  --color-pdp-label: #8f8f8f;
+  --color-pdp-price: #24113f;
+  --color-pdp-title: #24113f;
+  --color-pdp-body: #5f5275;
+  --color-pdp-meta: #5f5275;
+  --color-pdp-subtle: #5f5275;
+  --color-pdp-label: #5f5275;
   /* The design's own near-black, used for ratings and bar counts. */
-  --color-pdp-ink: #0b0f0e;
+  --color-pdp-ink: #24113f;
 
   /* Surfaces and rules. */
-  --color-pdp-surface: #f2f2f2;
-  --color-pdp-hairline: #e6e6e6;
-  --color-pdp-border: #b8b8b8;
-  --color-pdp-track: #e4e9ee;
+  --color-pdp-surface: #ffffff;
+  --color-pdp-hairline: #e3e0ea;
+  --color-pdp-border: #c9c4d3;
+  --color-pdp-track: #efe7fb;
 
   /* ---- Editorial grounds --------------------------------------------------
      The page was one flat white sheet from breadcrumbs to footer, which is
@@ -92,12 +92,12 @@
      wall. Blush marks the one transition. All four are close enough in value
      that the type sits on any of them unchanged. */
   --color-pdp-ivory: #faf7f3;
-  --color-pdp-field: #efe9f8;
+  --color-pdp-field: #efe7fb;
   --color-pdp-veil: #f9eef1;
   --color-pdp-chalk: #f5f1ec;
 
   /* The one accent: rating stars. */
-  --color-pdp-star: #ffa439;
+  --color-pdp-star: #f5b02e;
 
   /* ---- Homepage palette (Figma 222:2) ------------------------------------
      A separate, warmer scheme from the purple `brand-*` scale the rest of the
@@ -137,33 +137,33 @@
      Ascending darkness. `700` is the brand purple used for headings and
      primary buttons; `600` is its lighter hover. Tints at 50–300 do the
      quiet work — hover surfaces, hairlines, and type on dark panels. */
-  --color-brand-50: #f7f5fc;
-  --color-brand-100: #f0ecfa;
-  --color-brand-200: #e3daf5;
-  --color-brand-300: #c7b6e8;
-  --color-brand-400: #7b5fbf;
+  --color-brand-50: #f7f3fc;
+  --color-brand-100: #efe7fb;
+  --color-brand-200: #dccdf2;
+  --color-brand-300: #bfa6e6;
+  --color-brand-400: #8f6bd8;
   /* 500–700 are the three brand purples. The old 500 (#7355b4) was a lavender
      that read as decorative next to the primary; these three are one family,
      so a label, a hover and a headline look related rather than adjacent. */
-  --color-brand-500: #3b2a73;
-  --color-brand-600: #2f1a55;
+  --color-brand-500: #6d43c9;
+  --color-brand-600: #5a35ad;
   --color-brand-700: #24113f;
-  --color-brand-800: #1a0c2e;
+  --color-brand-800: #1b0c31;
   --color-brand-900: #120820;
 
   /* ---- Sapphire: the supporting accent ----------------------------------
      Links, focus rings, selected states and secondary actions. Deliberately
      never the primary button, so the two never compete. */
-  --color-royal-50: #eef2fe;
-  --color-royal-100: #dce4fd;
-  --color-royal-200: #bccbfb;
-  --color-royal-300: #8ea2ff;
-  --color-royal-400: #6485ec;
-  --color-royal-500: #4169e1;
-  --color-royal-600: #3157c8;
-  --color-royal-700: #2745a0;
-  --color-royal-800: #1f3780;
-  --color-royal-900: #182b63;
+  --color-royal-50: #f7f3fc;
+  --color-royal-100: #efe7fb;
+  --color-royal-200: #dccdf2;
+  --color-royal-300: #bfa6e6;
+  --color-royal-400: #8f6bd8;
+  --color-royal-500: #7d55d6;
+  --color-royal-600: #6d43c9;
+  --color-royal-700: #5a35ad;
+  --color-royal-800: #301b5c;
+  --color-royal-900: #24113f;
 
   /* ---- Semantic aliases --------------------------------------------------
      Named by role rather than by step, for call sites where the intent
@@ -171,21 +171,21 @@
   --color-brand-purple: #24113f;
   --color-brand-purple-deep: #2f1a55;
   --color-brand-purple-dark: #1a0c2e;
-  --color-brand-blue: #3157c8;
-  --color-brand-blue-light: #4169e1;
+  --color-brand-blue: #6d43c9;
+  --color-brand-blue-light: #7d55d6;
   --color-brand-lavender: #f0ecfa;
   --color-brand-ink: #17131c;
 
   /* Ink — body copy and the deepest panels. */
-  --color-ink: #17131c;
+  --color-ink: #24113f;
   --color-ink-soft: #2a2530;
   /* Footer and campaign panels sit on brand purple rather than neutral black. */
   --color-carbon: #24113f;
 
   /* Surfaces, lightest to deepest. */
   --color-surface: #ffffff;
-  --color-surface-alt: #f7f5fc;
-  --color-surface-deep: #f0ecfa;
+  --color-surface-alt: #f7f3fc;
+  --color-surface-deep: #efe7fb;
 
   /* The one warm note in an otherwise cool palette. Used sparingly, as a
      ground for editorial sections that would look clinical on lilac — it is
@@ -231,61 +231,60 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  /* Tight, editorial radii — corners are crisp, never pill-soft. */
-  --radius-sm: 1px;
-  --radius-md: 2px;
+  /* Plum Studio radii: 6 / 10 / 12 for controls, 16 / 20 / 28 for surfaces. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
   --radius-lg: var(--radius);
-  --radius-xl: 4px;
-  --radius-2xl: 6px;
-  --radius-3xl: 8px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
 
   /* Depth comes from hairlines and space; shadows stay barely-there. */
-  --shadow-card: 0 1px 2px rgb(21 18 26 / 0.04);
+  --shadow-card: 0 1px 2px rgb(36 17 63 / 0.05), 0 6px 20px -14px rgb(36 17 63 / 0.16);
   --shadow-card-hover: 0 2px 12px -4px rgb(36 17 63 / 0.16);
   --shadow-pop: 0 18px 48px -20px rgb(36 17 63 / 0.32);
 }
 
 :root {
-  --background: #faf9fc;
-  --foreground: #17131c;
+  --background: #fbf8ff;
+  --foreground: #24113f;
 
   --card: #ffffff;
-  --card-foreground: #17131c;
+  --card-foreground: #24113f;
   --popover: #ffffff;
-  --popover-foreground: #17131c;
+  --popover-foreground: #24113f;
 
   /* Primary is the brand purple; white on it clears AA comfortably. */
   --primary: #24113f;
   --primary-foreground: #ffffff;
 
-  --secondary: #f0ecfa;
+  --secondary: #efe7fb;
   --secondary-foreground: #24113f;
 
-  --muted: #f7f5fc;
-  --muted-foreground: #6f6878;
+  --muted: #f7f3fc;
+  --muted-foreground: #5f5275;
 
-  --accent: #f0ecfa;
+  --accent: #efe7fb;
   --accent-foreground: #2f1a55;
 
   /* Semantic states keep their conventional hues — they communicate meaning,
      not brand, so the rebrand deliberately leaves them alone. */
-  --destructive: #b3261e;
-  --success: #1f6b45;
+  --destructive: #c2372b;
+  --success: #1f7a4f;
   --warning: #8a5a12;
-  --info: #3157c8;
+  --info: #6d43c9;
 
-  --border: #d8d3e2;
-  --input: #d8d3e2;
-  /* Focus is blue so it never reads as a filled primary button. */
-  --ring: #3157c8;
+  --border: #e3e0ea;
+  --input: #c9c4d3;
+  --ring: #6d43c9;
 
   --chart-1: #24113f;
-  --chart-2: #3157c8;
-  --chart-3: #7355b4;
-  --chart-4: #8ea2ff;
-  --chart-5: #c7b6e8;
+  --chart-2: #6d43c9;
+  --chart-3: #bfa6e6;
+  --chart-4: #f5b02e;
+  --chart-5: #2f8f6b;
 
-  --radius: 3px;
+  --radius: 12px;
 
   --sidebar: #24113f;
   --sidebar-foreground: #e3daf5;
@@ -320,7 +319,7 @@
     text-wrap: balance;
   }
 
-  /* Visible, blue focus ring everywhere — never removed. */
+  /* Visible violet focus ring everywhere — never removed. */
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-royal-600;
   }
@@ -347,108 +346,39 @@
      the admin still reads as part of MeemiArt rather than as a bought-in
      template. */
   .admin-root {
-    /* Hairlines. The storefront's #d8d3e2 is a visible lilac rule; at the
-       density of an admin table that becomes a grid of lines you have to read
-       past. These are the same hue, dialled back. */
-    --border: #e7e3ee;
-    --input: #ded9e8;
-    /* One step stronger, for the few places that genuinely divide sections. */
-    --admin-rule: #d9d4e4;
+    /* The Plum Studio page system, tuned for a dense workspace: white cards on
+       the lilac page ground, quiet hairlines, violet for selection. Marigold
+       is left out on purpose — it means "buy" everywhere in the shop. */
+    --border: #ebe6f3;
+    --input: #d6cfe2;
+    --admin-rule: #dcd4ea;
 
-    /* Grounds, in depth order. The rail is a shade warmer than the canvas so
-       the white content column reads as the working surface and the rail as
-       chrome around it. */
-    --admin-rail-bg: #f9f5fd;
-    --admin-canvas: #f3eff8;
+    --admin-rail-bg: #24113f;
+    --admin-canvas: #f7f3fc;
     --admin-surface: #ffffff;
-    --admin-raised: #f7f2fc;
-    --admin-hover: #ede5f8;
+    --admin-raised: #f7f3fc;
+    --admin-hover: #f1eafb;
 
-    /* ---- Accents, named once ----------------------------------------------
-       The four colours the admin is allowed to be, so a wash, a border and a
-       chart series can all reach for the same violet instead of three hand-
-       mixed approximations. Violet leads, blush is the counterweight,
-       lavender bridges them, plum anchors.
-
-       These are raw channels rather than hex, so a call site can set its own
-       opacity: `rgb(var(--admin-violet-rgb) / 0.08)`. */
-    --admin-violet-rgb: 123 95 191;
-    --admin-blush-rgb: 242 175 189;
-    --admin-lavender-rgb: 199 182 232;
-    --admin-plum-rgb: 59 42 115;
-
-    /* Secondary text sits a touch lighter here than on the storefront: admin
-       screens carry far more metadata, and it should recede. */
-    --muted-foreground: #6b6478;
+    /* Raw channels, so a call site can set its own opacity:
+       `rgb(var(--admin-violet-rgb) / 0.08)`. */
+    --admin-violet-rgb: 109 67 201;
+    --admin-blush-rgb: 246 169 192;
+    --admin-lavender-rgb: 191 166 230;
+    --admin-plum-rgb: 36 17 63;
 
     position: relative;
   }
 
-  /* ---- Ambient ground -----------------------------------------------------
-     Two very wide, very faint radial washes over the canvas: brand violet
-     drifting in from the top left, a warm blush from the top right. At 4% and
-     3% they are below the threshold you would name — the canvas simply stops
-     reading as a flat grey and gains a slight direction of light, which is
-     what keeps a dense screen from feeling like a spreadsheet.
-
-     `fixed` so the light belongs to the viewport rather than the document:
-     it stays put while a long table scrolls under it, the way a room's
-     lighting does not move when you move the paper.
-
-     `z-index: -1` puts it above `.admin-root`'s own background but beneath
-     every in-flow child, so nothing needs a stacking context of its own and
-     no existing z-index (rail 40, header 30) is disturbed. `pointer-events`
-     off — it must never intercept a click. */
-  .admin-root::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(
-        62rem 42rem at 6% -8%,
-        rgb(var(--admin-violet-rgb) / 0.1),
-        transparent 60%
-      ),
-      radial-gradient(
-        52rem 36rem at 98% 0%,
-        rgb(var(--admin-blush-rgb) / 0.09),
-        transparent 58%
-      ),
-      radial-gradient(
-        70rem 50rem at 50% 108%,
-        rgb(var(--admin-lavender-rgb) / 0.07),
-        transparent 62%
-      );
-  }
-
-  /* ---- The rail's atmosphere ----------------------------------------------
-     `--admin-rail-bg` alone is a flat warm grey. This keeps that as the base
-     and lays a single violet wash down the top of the column, so the rail
-     reads as belonging to the brand rather than as a neutral gutter, and the
-     white content beside it stays the working surface.
-
-     3% at the top fading out by two-thirds — enough to tint the wordmark and
-     the first nav group, gone by the time it reaches the storefront link. */
+  /* ---- The rail ------------------------------------------------------------
+     Solid plum with light ink. The tokens are re-pointed here, so everything
+     inside the rail (labels, hovers, rules) follows without its own colours. */
   .admin-rail {
     background-color: var(--admin-rail-bg);
-    /* Violet down the top of the column and blush pooling at the foot, so the
-       rail reads as brand rather than as a neutral gutter — and the two
-       identity colours bracket the navigation between them. Stronger than the
-       page wash because the rail is chrome: it can hold colour that content
-       surfaces cannot. */
-    background-image:
-      linear-gradient(
-        to bottom,
-        rgb(var(--admin-violet-rgb) / 0.13),
-        transparent 55%
-      ),
-      radial-gradient(
-        24rem 20rem at 50% 100%,
-        rgb(var(--admin-blush-rgb) / 0.16),
-        transparent 70%
-      );
+    --foreground: #fbf8ff;
+    --muted-foreground: #cbbde4;
+    --border: #3b2566;
+    --admin-hover: #35205f;
+    color: var(--foreground);
   }
 
   /* ---- Three surface tiers ------------------------------------------------
@@ -464,112 +394,55 @@
      violet panel appears on a screen, both stop meaning anything. */
 
   .admin-hero {
-    @apply relative overflow-hidden rounded-xl;
-    background:
-      radial-gradient(120% 140% at 88% -10%, #3b2a73 0%, transparent 55%),
-      linear-gradient(158deg, #2f1a55 0%, #24113f 46%, #1a0c2e 100%);
-    color: #e3daf5;
-    box-shadow:
-      0 1px 2px rgb(23 19 28 / 0.16),
-      0 24px 48px -28px rgb(36 17 63 / 0.55);
+    @apply relative overflow-hidden rounded-2xl;
+    background: #24113f;
+    color: #dccdf2;
+    box-shadow: 0 24px 48px -30px rgb(36 17 63 / 0.6);
   }
-  /* A single hairline of lavender along the top edge catches the light and
-     keeps the panel from reading as a flat block of colour. */
-  .admin-hero::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgb(199 182 232 / 0.55) 22%,
-      rgb(255 166 30 / 0.35) 52%,
-      transparent 88%
-    );
-  }
-
   .admin-card {
-    @apply relative rounded-lg border bg-card;
-    /* A violet hairline rather than the neutral rule. At 22% it reads as
-       colour on a white card without becoming a drawn box. */
-    border-color: rgb(var(--admin-violet-rgb) / 0.22);
-    /* The card is no longer flat white: a violet bloom sits in the top-left
-       corner and fades by two-thirds, so a grid of cards reads as lit from
-       one direction rather than as a sheet of identical boxes. */
-    background-image: radial-gradient(
-      30rem 20rem at 0% 0%,
-      rgb(var(--admin-violet-rgb) / 0.055),
-      transparent 66%
-    );
-    box-shadow: 0 1px 2px rgb(36 17 63 / 0.05);
+    @apply relative rounded-2xl border bg-card;
+    border-color: var(--border);
+    box-shadow:
+      0 1px 2px rgb(36 17 63 / 0.04),
+      0 10px 28px -22px rgb(36 17 63 / 0.28);
     transition:
       border-color 180ms ease,
       box-shadow 180ms ease,
       transform 180ms ease;
   }
 
-  /* ---- Card accent variants ------------------------------------------------
-     The same surface under different light, so neighbouring panels can be
-     told apart by colour as well as by heading. Blush carries the warm side
-     (customers, reviews), lavender the supporting detail. Deliberately only
-     two variants — a third would start the rainbow this is meant to avoid. */
+  /* Two tinted siblings, for telling neighbouring panels apart. */
   .admin-card--blush {
-    border-color: rgb(var(--admin-blush-rgb) / 0.5);
-    background-image: radial-gradient(
-      30rem 20rem at 0% 0%,
-      rgb(var(--admin-blush-rgb) / 0.12),
-      transparent 66%
-    );
+    background-color: #fff5f7;
+    border-color: #f9dbe4;
   }
   .admin-card--lavender {
-    border-color: rgb(var(--admin-lavender-rgb) / 0.65);
-    background-image: radial-gradient(
-      30rem 20rem at 0% 0%,
-      rgb(var(--admin-lavender-rgb) / 0.16),
-      transparent 66%
-    );
+    background-color: #f7f3fc;
+    border-color: #e6daf7;
   }
 
   /* ---- KPI row -------------------------------------------------------------
-     Four headline figures, each given its own colour by position rather than
-     by prop — the cards are a fixed, ordered set, so `nth-child` does the job
-     without any component learning about colour.
-
-     Two tokens per position, and the split matters. `--kpi` is the display
-     tone: it paints the top rule and the corner wash, where blush and
-     lavender are exactly right. `--kpi-ink` is a deepened sibling of the same
-     hue used for anything that has to be *read* — blush at #f2afbd sits near
-     1.9:1 on white and would fail as an icon. Colour identity from the first
-     set, legibility from the second. */
+     Headline figures, each on one of the shop's own category tints by
+     position. The tint is the whole card, so no rule or icon has to shout. */
   .admin-kpi-row > * {
-    --kpi: var(--admin-violet-rgb);
-    --kpi-ink: 123 95 191;
-    border-top: 2.5px solid rgb(var(--kpi) / 0.95);
-    background-image: radial-gradient(
-      28rem 18rem at 0% 0%,
-      rgb(var(--kpi) / 0.13),
-      transparent 68%
-    );
+    border-color: transparent;
+    background-color: #efe7fb;
+    box-shadow: none;
   }
-  .admin-kpi-row > *:nth-child(2) {
-    --kpi: var(--admin-blush-rgb);
-    --kpi-ink: 194 109 134;
+  .admin-kpi-row > *:nth-child(4n + 2) {
+    background-color: #fff1d6;
   }
-  .admin-kpi-row > *:nth-child(3) {
-    --kpi: var(--admin-lavender-rgb);
-    --kpi-ink: 154 127 208;
+  .admin-kpi-row > *:nth-child(4n + 3) {
+    background-color: #e3f3ea;
   }
-  .admin-kpi-row > *:nth-child(4) {
-    --kpi: var(--admin-plum-rgb);
-    --kpi-ink: 59 42 115;
+  .admin-kpi-row > *:nth-child(4n + 4) {
+    background-color: #e3eefb;
   }
-  /* The icon carries the card's colour; the figure and label stay neutral so
-     the number is still the loudest thing on the card. */
+  .admin-kpi-row > * .admin-eyebrow,
   .admin-kpi-row > * svg {
-    color: rgb(var(--kpi-ink) / 0.9);
+    color: #24113f;
   }
+
   /* Lift is opt-in: only surfaces that actually go somewhere get it. */
   .admin-card-interactive:hover {
     border-color: var(--color-brand-300);
@@ -582,41 +455,40 @@
     background: var(--admin-raised);
   }
 
-  /* ---- Editorial type -----------------------------------------------------
-     Fraunces carries the display sizes. It is the storefront's headline face,
-     so a number set in it reads as MeemiArt rather than as a dashboard widget —
-     which is the whole point of using type as the primary design element. */
+  /* ---- Type ----------------------------------------------------------------
+     Bricolage Grotesque for titles and figures, Figtree for everything else:
+     the same pair as the shop. */
 
-  /* The hero figure. Deliberately enormous. */
+  /* The hero figure. */
   .admin-display {
-    font-family: var(--font-display);
-    @apply text-[3rem] leading-[0.92] font-semibold tracking-[-0.03em] tabular-nums sm:text-[4rem] lg:text-[4.75rem];
+    font-family: var(--font-bricolage);
     font-variant-numeric: tabular-nums lining-nums;
+    @apply text-[2.75rem] leading-none font-extrabold tracking-[-0.035em] sm:text-[3.75rem];
   }
 
-  /* Secondary figures — subordinate to the hero by an order of magnitude. */
-  .admin-figure {
-    @apply text-[1.5rem] leading-[1.1] font-semibold tracking-[-0.02em] tabular-nums;
+  .admin-title {
+    font-family: var(--font-bricolage);
+    @apply text-[1.75rem] leading-[1.1] font-extrabold tracking-[-0.028em] sm:text-[2.25rem];
     color: var(--foreground);
   }
 
-  /* Section labels get real editorial treatment: wide tracking, a hairline
-     rule that runs to the end of the column. */
-  .admin-rubric {
-    @apply flex items-center gap-3 text-[0.625rem] font-semibold tracking-[0.22em] uppercase;
-    color: var(--muted-foreground);
+  /* Card and section titles. */
+  .admin-heading {
+    font-family: var(--font-bricolage);
+    @apply text-[1.125rem] leading-6 font-bold tracking-[-0.012em];
+    color: var(--foreground);
   }
-  .admin-rubric::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--border), transparent);
+
+  /* Group labels in the rail and above lists. */
+  .admin-rubric {
+    @apply text-[0.8125rem] leading-[1.125rem] font-bold;
+    color: var(--muted-foreground);
   }
 
   /* Section label — the small tracked-out caps above a group of fields or a
      table. Restrained on purpose: uppercase at full contrast shouts. */
   .admin-eyebrow {
-    @apply text-[0.6875rem] font-semibold tracking-[0.08em] uppercase;
+    @apply text-[0.8125rem] leading-[1.125rem] font-bold;
     color: var(--muted-foreground);
   }
   /* The page-title eyebrow, which can afford to be brand-coloured because it
@@ -626,43 +498,16 @@
     color: var(--color-brand-500);
   }
 
-  /* ---- Page header ---------------------------------------------------------
-     A wash bled out behind the title block rather than a boxed banner: violet
-     from the left, blush trailing off to the right, both fading to nothing
-     before the content below. It gives every admin screen the same coloured
-     opening note without enclosing it in another card.
-
-     Drawn on a `::before` sized beyond the header's own box so the colour
-     starts above and outside the text, the way a printed page's ink would,
-     and `z-index: -1` keeps it behind the heading. */
+  /* ---- Page header ---- */
   .admin-page-header {
     position: relative;
     isolation: isolate;
   }
-  .admin-page-header::before {
-    content: "";
-    position: absolute;
-    inset: -1.75rem -1.5rem 0.5rem -1.5rem;
-    z-index: -1;
-    pointer-events: none;
-    border-radius: 1rem;
-    background:
-      radial-gradient(
-        26rem 12rem at 0% 0%,
-        rgb(var(--admin-violet-rgb) / 0.16),
-        transparent 68%
-      ),
-      radial-gradient(
-        22rem 11rem at 78% 10%,
-        rgb(var(--admin-blush-rgb) / 0.13),
-        transparent 66%
-      );
-  }
-
   /* Numbers that are the point of the card. Tight tracking, tabular figures,
      so a column of them aligns and a large one does not sprawl. */
   .admin-figure {
-    @apply text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.02em] tabular-nums;
+    font-family: var(--font-bricolage);
+    @apply text-[1.875rem] leading-[1.1] font-extrabold tracking-[-0.025em] tabular-nums;
     color: var(--foreground);
   }
 
@@ -680,16 +525,10 @@
     @apply w-full text-sm;
   }
   .admin-table thead th {
-    @apply px-4 py-2.5 text-left font-medium whitespace-nowrap;
-    font-size: 0.6875rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    /* The header band is where a table can carry colour without touching a
-       single row: violet ground, violet-tinted label text, and a violet rule
-       under it. Everything below stays neutral and readable. */
-    color: rgb(var(--admin-plum-rgb) / 0.95);
-    background: rgb(var(--admin-violet-rgb) / 0.14);
-    border-bottom: 1px solid rgb(var(--admin-violet-rgb) / 0.4);
+    @apply px-4 py-3 text-left text-[0.8125rem] font-bold whitespace-nowrap;
+    color: var(--muted-foreground);
+    background: var(--admin-raised);
+    border-bottom: 1px solid var(--border);
   }
   .admin-table tbody td {
     @apply px-4 py-3.5 align-middle;
@@ -704,12 +543,8 @@
       background-color 150ms ease,
       box-shadow 150ms ease;
   }
-  /* Hover lights the row and runs a violet rule down its leading edge via an
-     inset shadow — no layout shift, and it reads as the row being picked up
-     rather than merely tinted. */
   .admin-table tbody tr:hover {
-    background: rgb(var(--admin-violet-rgb) / 0.07);
-    box-shadow: inset 3px 0 0 var(--color-brand-400);
+    background: var(--admin-raised);
   }
 
   /* ---- Tables on a phone --------------------------------------------------
@@ -740,7 +575,7 @@
     }
     .admin-table-stack tbody tr {
       border: 1px solid var(--border);
-      border-radius: 0.375rem;
+      border-radius: 1rem;
       padding: 0.25rem 0.875rem 0.5rem;
       margin-bottom: 0.625rem;
       background: var(--card);
@@ -761,9 +596,8 @@
     .admin-table-stack tbody td::before {
       content: attr(data-label);
       flex: none;
-      font-size: 0.6875rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 0.8125rem;
+      font-weight: 700;
       color: var(--muted-foreground);
       text-align: left;
     }
@@ -839,13 +673,13 @@
 
   /* The identifying value — product name, order number, customer. */
   .admin-cell-primary {
-    @apply block truncate text-[0.875rem] font-medium;
+    @apply block truncate text-[0.9375rem] font-bold;
     color: var(--foreground);
     letter-spacing: -0.006em;
   }
   /* Everything under it: sku, email, timestamps, counts. */
   .admin-cell-meta {
-    @apply mt-0.5 block truncate text-xs;
+    @apply mt-0.5 block truncate text-[0.8125rem];
     color: var(--muted-foreground);
   }
 
@@ -1110,33 +944,33 @@
 
   /* Campaign scale. Homepage hero and 404 only — one per page, at most. */
   .heading-hero {
-    @apply font-display text-[2.75rem] leading-[0.98] font-semibold tracking-[-0.02em] sm:text-6xl lg:text-[4.5rem];
+    @apply font-display text-[2.75rem] leading-[1] font-extrabold tracking-[-0.035em] sm:text-6xl lg:text-[4.5rem];
   }
 
   /* Editorial statement inside a section, e.g. the craft and story blocks.
      Sits between the hero and a section title. */
   .heading-display {
-    @apply font-display text-[2.25rem] leading-[1.02] font-semibold tracking-[-0.018em] sm:text-[3rem] lg:text-[3.5rem];
+    @apply font-display text-[2.25rem] leading-[1.04] font-extrabold tracking-[-0.03em] sm:text-[3rem] lg:text-[3.5rem];
   }
 
   /* Section titles — display face, quieter than the hero. */
   .heading-section {
-    @apply font-display text-[2rem] leading-[1.05] font-semibold tracking-[-0.015em] sm:text-[2.5rem] lg:text-[2.75rem];
+    @apply font-display text-[2rem] leading-[1.08] font-extrabold tracking-[-0.028em] sm:text-[2.5rem] lg:text-[2.75rem];
   }
 
   /* Sub-section and card headings that still want the display face. */
   .heading-sub {
-    @apply font-display text-xl leading-tight font-semibold tracking-[-0.01em] sm:text-2xl;
+    @apply font-display text-xl leading-tight font-bold tracking-[-0.015em] sm:text-2xl;
   }
 
   /* The small tracked-out label that opens most sections. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-[0.6875rem] font-semibold tracking-[0.18em] text-royal-600 uppercase;
+    @apply inline-flex items-center gap-2 text-[0.8125rem] font-bold tracking-[0.08em] text-brand-500 uppercase;
   }
 
   /* Tracked-out micro type for metadata, nav and buttons. */
   .label-caps {
-    @apply text-[0.6875rem] font-semibold tracking-[0.14em] uppercase;
+    @apply text-[0.8125rem] font-bold tracking-[0.08em] uppercase;
   }
 
   .text-body {

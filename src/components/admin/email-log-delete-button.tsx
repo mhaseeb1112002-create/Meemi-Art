@@ -89,15 +89,15 @@ export function EmailLogDeleteButton({
 
           <dl className="space-y-2.5 rounded-lg border border-border bg-[var(--admin-raised)] px-4 py-3 text-sm">
             <div>
-              <dt className="text-xs text-muted-foreground">Template</dt>
+              <dt className="text-[0.8125rem] text-muted-foreground">Template</dt>
               <dd className="mt-0.5 font-medium text-foreground">{template}</dd>
             </div>
             <div>
-              <dt className="text-xs text-muted-foreground">Recipient</dt>
+              <dt className="text-[0.8125rem] text-muted-foreground">Recipient</dt>
               <dd className="mt-0.5 break-all text-foreground">{to}</dd>
             </div>
             <div>
-              <dt className="text-xs text-muted-foreground">Status</dt>
+              <dt className="text-[0.8125rem] text-muted-foreground">Status</dt>
               <dd className="mt-0.5 font-medium text-foreground">{status}</dd>
             </div>
           </dl>

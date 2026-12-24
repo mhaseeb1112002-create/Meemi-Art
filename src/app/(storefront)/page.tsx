@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import { PlumHero, type HeroProduct } from "@/components/home/plum/plum-hero";
 import { CategoryTiles } from "@/components/home/plum/category-tiles";
 import { LatestPatterns } from "@/components/home/plum/latest-patterns";
+import { WeddingBand } from "@/components/home/plum/wedding-band";
 import { HowItWorks } from "@/components/home/plum/how-it-works";
 import { GuidesBand } from "@/components/home/plum/guides-band";
 import { getCategoriesWithListedCounts } from "@/lib/queries/categories";
-import { getNewArrivals } from "@/lib/queries/products";
+import { getNewArrivals, getNewestInCategory } from "@/lib/queries/products";
 import { isAssistantConfigured } from "@/lib/ai/client";
 
 export const metadata: Metadata = {
@@ -38,9 +39,10 @@ export default async function HomePage() {
   // The five category tiles are fixed by the design. CategoryTiles pairs each
   // with its category by slug and counts only products the category page will
   // actually list.
-  const [categories, latest] = await Promise.all([
+  const [categories, latest, wedding] = await Promise.all([
     getCategoriesWithListedCounts(),
     getNewArrivals(4),
+    getNewestInCategory("wedding-templates"),
   ]);
 
   // The hero's "what should Meemi make?" chips: the newest products, three at
@@ -68,6 +70,7 @@ export default async function HomePage() {
         }))}
       />
       <LatestPatterns products={latest} />
+      <WeddingBand products={wedding} />
       <HowItWorks />
       <GuidesBand />
     </div>

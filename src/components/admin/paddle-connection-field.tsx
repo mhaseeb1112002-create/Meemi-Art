@@ -110,9 +110,9 @@ export function PaddleConnectionField({
       {connected && (
         <dl className="grid gap-2 text-sm sm:grid-cols-[9rem_1fr]">
           <dt className="text-muted-foreground">Paddle product</dt>
-          <dd className="font-mono text-xs break-all text-foreground">{ids.productId}</dd>
+          <dd className="font-mono text-[0.8125rem] break-all text-foreground">{ids.productId}</dd>
           <dt className="text-muted-foreground">Paddle price</dt>
-          <dd className="font-mono text-xs break-all text-foreground">{ids.priceId}</dd>
+          <dd className="font-mono text-[0.8125rem] break-all text-foreground">{ids.priceId}</dd>
         </dl>
       )}
 
@@ -156,13 +156,13 @@ export function PaddleConnectionField({
         </Button>
 
         {connected && !outOfStep && connection?.paddleSyncedAt && (
-          <span className="text-muted-foreground text-xs">
+          <span className="text-muted-foreground text-[0.8125rem]">
             Last synced {new Date(connection.paddleSyncedAt).toLocaleString()}
           </span>
         )}
       </div>
 
-      <p className="text-muted-foreground text-xs">
+      <p className="text-muted-foreground text-[0.8125rem]">
         Creates a Paddle product and a one-time price — never a subscription. Pressing
         this again reuses the ids above rather than creating a duplicate.
       </p>

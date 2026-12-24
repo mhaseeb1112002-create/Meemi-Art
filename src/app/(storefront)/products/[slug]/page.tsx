@@ -274,10 +274,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           />
 
           <PdpProductRail
-            title="Related Product"
+            title="You may also like"
             href={`/c/${product.category.slug}`}
             products={related}
-            soldCounts={soldCounts}
           />
 
           <PdpReviews
@@ -299,7 +298,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             title="Popular this week"
             href="/shop?sort=rating"
             products={popular}
-            soldCounts={soldCounts}
           />
         </div>
       </div>

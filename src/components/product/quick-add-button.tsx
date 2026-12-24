@@ -74,7 +74,7 @@ export function QuickAddButton({
               "hover:brightness-95 disabled:pointer-events-none disabled:opacity-70",
             ]
           : [
-              "label-caps flex h-11 w-full items-center justify-center gap-2 rounded-xs",
+              "text-[0.8125rem] font-bold flex h-11 w-full items-center justify-center gap-2 rounded-full",
               "bg-surface/95 text-brand-700 backdrop-blur-sm transition-colors",
               "hover:bg-brand-700 hover:text-white",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-600",

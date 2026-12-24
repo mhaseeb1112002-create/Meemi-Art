@@ -40,7 +40,7 @@ export function AccountNav() {
                 className={cn(
                   "pl-focus flex min-h-11 items-center gap-2.5 rounded-full px-4 text-[15px] leading-[18px] font-bold whitespace-nowrap transition-colors",
                   active
-                    ? "bg-plum-100 text-pl-text"
+                    ? "bg-plum-900 text-pl-on-dark"
                     : "text-pl-muted hover:bg-plum-100 hover:text-pl-text",
                 )}
               >

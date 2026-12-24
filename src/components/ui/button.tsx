@@ -26,27 +26,27 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
 
         // ---- Meemi Art brand variants ----
-        // Corners stay tight and labels are tracked-out caps: the buttons read
-        // as editorial commerce rather than as soft consumer pills.
+        // Plum Studio buttons: pills with bold sentence-case labels, matching
+        // `plum-button.tsx`.
         //
         // Each storefront variant carries `press`, a 1% lift on hover and a 1%
         // give on press. It is CSS rather than Framer Motion — a two-property
         // transition does not justify a JS animation on every button — and it
         // is scoped to these variants so admin controls stay flat and quick.
         /** Primary action: brand purple. Cards, section CTAs, forms, checkout. */
-        brand: `label-caps rounded-xs bg-brand-700 text-white hover:bg-brand-600 active:bg-brand-800 ${press}`,
+        brand: `rounded-full font-bold bg-brand-700 text-white hover:bg-brand-600 active:bg-brand-800 ${press}`,
         /** Primary on a light campaign surface — same purple, same weight. */
-        hero: `label-caps rounded-xs bg-brand-700 text-white hover:bg-brand-600 ${press}`,
+        hero: `rounded-full font-bold bg-brand-700 text-white hover:bg-brand-600 ${press}`,
         /** Secondary action: sapphire. Never competes with the purple primary. */
-        royal: `label-caps rounded-xs bg-royal-600 text-white hover:bg-royal-500 active:bg-royal-700 ${press}`,
+        royal: `rounded-full font-bold bg-royal-600 text-white hover:bg-royal-500 active:bg-royal-700 ${press}`,
         /** Secondary action: hairline purple outline that fills on hover. */
-        brandOutline: `label-caps rounded-xs border border-brand-700/35 bg-transparent text-brand-700 hover:border-brand-700 hover:bg-brand-700 hover:text-white ${press}`,
+        brandOutline: `rounded-full font-bold border border-brand-700/35 bg-transparent text-brand-700 hover:border-brand-700 hover:bg-brand-700 hover:text-white ${press}`,
         /** For use on dark panels — inverted outline. */
-        onDark: `label-caps rounded-xs border border-white/35 bg-transparent text-white hover:bg-white hover:text-brand-700 ${press}`,
+        onDark: `rounded-full font-bold border border-white/35 bg-transparent text-white hover:bg-white hover:text-brand-700 ${press}`,
         /** High-contrast dark action, e.g. the newsletter submit. */
-        ink: `label-caps rounded-xs bg-brand-700 text-white hover:bg-brand-600 ${press}`,
+        ink: `rounded-full font-bold bg-brand-700 text-white hover:bg-brand-600 ${press}`,
         /** Quiet chip used for filter pills and toolbar toggles. */
-        chip: "rounded-xs border-border bg-background text-muted-foreground hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 data-[active=true]:border-brand-700 data-[active=true]:bg-brand-700 data-[active=true]:text-white",
+        chip: "rounded-full border-border bg-background text-muted-foreground hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 data-[active=true]:border-brand-700 data-[active=true]:bg-brand-700 data-[active=true]:text-white",
       },
       size: {
         default:
@@ -64,13 +64,13 @@ const buttonVariants = cva(
         // ---- Touch-friendly sizes. Names kept from the original scale so
         // every call site stays valid; the shapes are now squared. ----
         /** Product-card actions. */
-        pillSm: "h-9 gap-1.5 px-4 text-[0.6875rem]",
+        pillSm: "h-9 gap-1.5 px-4 text-[0.875rem]",
         /** Default storefront action — forms, drawers, section CTAs. */
-        pill: "h-12 gap-2 px-7",
+        pill: "h-11 gap-2 px-5 text-[0.9375rem]",
         /** Hero and full-width form submits. */
-        pillLg: "h-14 gap-2 px-9 text-xs",
+        pillLg: "h-14 gap-2 px-7 text-[0.9375rem]",
         /** Icon buttons in the header, sized for a 44px touch target. */
-        iconPill: "size-11 rounded-xs",
+        iconPill: "size-11 rounded-full",
       },
     },
     defaultVariants: {

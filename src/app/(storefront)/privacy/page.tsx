@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Breadcrumbs } from "@/components/brand/breadcrumbs";
 import { ContentPage, ContentSection } from "@/components/layout/content-page";
 import { PRIVACY_LAST_UPDATED } from "@/lib/legal";
 import { siteConfig } from "@/lib/config";
@@ -36,11 +35,9 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <div className="container-page max-w-3xl pt-8">
-        <Breadcrumbs items={[{ label: "Privacy Policy" }]} />
-      </div>
 
       <ContentPage
+        crumbs={[{ label: "Privacy Policy" }]}
         title="Privacy Policy"
         intro={`What we collect, why we collect it, who else handles it, and what you can ask us to do with it. Last updated ${PRIVACY_LAST_UPDATED}.`}
       >

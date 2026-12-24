@@ -405,7 +405,7 @@ export function MeemiGuide({ facts, assistantAvailable }: { facts: MeemiFacts; a
             style={{ transformOrigin: "bottom right" }}
             className="pointer-events-auto relative w-[min(19rem,calc(100vw-2rem))] rounded-sm border border-border bg-surface px-4 pt-3.5 pb-4 shadow-pop"
           >
-            <p className="label-caps pr-8 text-[0.625rem] text-brand-600">Meemi · your crochet guide</p>
+            <p className="text-[0.8125rem] font-bold pr-8 text-brand-600">Meemi · your crochet guide</p>
 
             <p className="mt-2 pr-2 text-sm leading-relaxed text-foreground">
               <span aria-hidden className="mr-1.5">

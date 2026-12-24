@@ -99,24 +99,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         {/*
-          Clash Grotesk — the product page's face. It is a Fontshare release,
-          not a Google one, so `next/font/google` cannot fetch it and it is
-          linked from its own CDN instead.
-
-          The trade-off is deliberate: self-hosting via `next/font/local` would
-          drop the third-party request and the flash it can cause, but it means
-          committing font binaries to the repository. Swap to that by
-          downloading the three weights and pointing `--font-clash` at them —
-          nothing else has to change.
-        */}
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap"
-        />
-
-        {/*
           Google AdSense site verification.
 
           Written as a plain tag in the document head rather than through

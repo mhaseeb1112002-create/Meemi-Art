@@ -106,7 +106,6 @@ export default async function ProductPerformancePage({
         eyebrow="Insights"
         title="Product performance"
         description="Which products drive sales, revenue and downloads."
-        className="mb-0"
         action={
           // Real server-side filtering: each choice re-runs the queries with
           // different `placedAt` bounds. Nothing is filtered in the browser.
@@ -145,7 +144,7 @@ export default async function ProductPerformancePage({
             <div className="p-6 sm:p-8">
               <p
                 id="performance-hero"
-                className="text-[0.625rem] font-semibold tracking-[0.22em] text-brand-300 uppercase"
+                className="text-[0.8125rem] font-semibold text-brand-300"
               >
                 {periodLabel} · revenue
               </p>
@@ -170,7 +169,7 @@ export default async function ProductPerformancePage({
                     <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-md border border-white/12 bg-white/[0.06] px-4 py-3">
                       <Crown className="size-4 shrink-0 text-[#ffd479]" aria-hidden />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[0.625rem] font-semibold tracking-[0.18em] text-brand-300 uppercase">
+                        <span className="block text-[0.8125rem] font-semibold text-brand-300">
                           Top performer
                         </span>
                         <span className="mt-0.5 block truncate text-sm font-medium text-white">
@@ -181,7 +180,7 @@ export default async function ProductPerformancePage({
                         <span className="block text-lg font-semibold text-white tabular-nums">
                           {formatMoney(top.revenueCents)}
                         </span>
-                        <span className="block text-xs text-brand-300 tabular-nums">
+                        <span className="block text-[0.8125rem] text-brand-300 tabular-nums">
                           {top.unitsSold} sold
                         </span>
                       </span>
@@ -233,7 +232,7 @@ export default async function ProductPerformancePage({
                 <p className="mt-1.5 text-xl font-semibold text-foreground tabular-nums">
                   {m.value}
                 </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{m.hint}</p>
+                <p className="mt-0.5 text-[0.8125rem] text-muted-foreground">{m.hint}</p>
               </div>
             ))}
           </div>
@@ -286,7 +285,7 @@ export default async function ProductPerformancePage({
                           <span className="flex items-center gap-3">
                             <span
                               aria-hidden
-                              className="w-4 shrink-0 text-xs font-medium text-muted-foreground/70 tabular-nums"
+                              className="w-4 shrink-0 text-[0.8125rem] font-medium text-muted-foreground/70 tabular-nums"
                             >
                               {index + 1}
                             </span>
@@ -323,7 +322,7 @@ export default async function ProductPerformancePage({
                               >
                                 {product.name}
                               </Link>
-                              <span className="block truncate text-xs text-muted-foreground">
+                              <span className="block truncate text-[0.8125rem] text-muted-foreground">
                                 {formatMoney(product.priceCents)}
                                 {product.version && ` · file v${product.version}`}
                               </span>
@@ -356,7 +355,7 @@ export default async function ProductPerformancePage({
                         <td data-label="State">
                           <span
                             className={cn(
-                              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
+                              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.8125rem] font-medium whitespace-nowrap",
                               STATE_STYLE[state],
                             )}
                           >
@@ -426,7 +425,7 @@ export default async function ProductPerformancePage({
                           >
                             {row.name}
                           </Link>
-                          <span className="block truncate text-xs text-muted-foreground">
+                          <span className="block truncate text-[0.8125rem] text-muted-foreground">
                             {row.categoryName}
                             {!row.isActive && " · Draft"}
                           </span>
@@ -522,12 +521,12 @@ export default async function ProductPerformancePage({
                       <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
                         {product.name}
                       </span>
-                      <span className="text-xs text-muted-foreground tabular-nums">
+                      <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
                         {product.grants} {product.grants === 1 ? "grant" : "grants"}
                       </span>
                       <span className="text-sm font-medium text-foreground tabular-nums">
                         {product.downloads}{" "}
-                        <span className="text-xs font-normal text-muted-foreground">
+                        <span className="text-[0.8125rem] font-normal text-muted-foreground">
                           {product.downloads === 1 ? "download" : "downloads"}
                         </span>
                       </span>

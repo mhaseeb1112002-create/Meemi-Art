@@ -121,10 +121,10 @@ export function PdpReviews({
   if (reviews.length === 0) {
     return (
       <section id="reviews" className="w-full scroll-mt-24">
-        <h2 className="font-display text-[1.5rem] leading-[1.1] font-semibold tracking-[-0.02em] text-pdp-price sm:text-[1.875rem]">
+        <h2 className="pl-display pl-h2">
           Product Reviews
         </h2>
-        <div className="mt-6 rounded-[8px] border-[0.8px] border-pdp-hairline bg-pdp-surface/60 px-6 py-14 text-center">
+        <div className="mt-6 rounded-[20px] border border-pdp-hairline bg-pdp-surface/60 px-6 py-14 text-center">
           <p className="font-clash text-base text-pdp-body">
             No reviews yet.
           </p>
@@ -149,13 +149,13 @@ export function PdpReviews({
   return (
     <section id="reviews" className="w-full scroll-mt-24">
       <Reveal>
-        <h2 className="font-display text-[1.5rem] leading-[1.1] font-semibold tracking-[-0.02em] text-pdp-price sm:text-[1.875rem]">
+        <h2 className="pl-display pl-h2">
           Product Reviews
         </h2>
       </Reveal>
 
       <Reveal>
-        <div className="mt-[52px] flex flex-col gap-8 rounded-[8px] border-[0.8px] border-pdp-hairline bg-pdp-surface/60 p-6 sm:p-8 lg:flex-row lg:gap-[100px]">
+        <div className="mt-6 flex flex-col gap-8 rounded-[20px] border border-pdp-hairline bg-pdp-surface/60 p-6 sm:p-8 lg:flex-row lg:gap-[100px]">
           <div className="flex shrink-0 items-center gap-4">
             <RatingGauge average={average} />
             <div className="flex flex-col gap-2">
@@ -210,7 +210,7 @@ export function PdpReviews({
               <Stars value={review.rating} size={18} />
               <span className="sr-only">{review.rating} out of 5</span>
 
-              <h3 className="font-display text-[1.125rem] leading-[1.35] font-semibold tracking-[-0.01em] text-pdp-title">
+              <h3 className="pl-h3">
                 {review.title}
               </h3>
 

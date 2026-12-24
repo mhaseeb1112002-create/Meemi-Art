@@ -160,7 +160,7 @@ export default async function AdminNotificationsPage({ searchParams }: PageProps
                     <div className="min-w-0 flex-1">
                       <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         {!item.read && (
-                          <span className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-brand-700">
+                          <span className="inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-brand-700">
                             <span aria-hidden className="size-1.5 rounded-full bg-brand-600" />
                             Unread
                           </span>
@@ -168,12 +168,12 @@ export default async function AdminNotificationsPage({ searchParams }: PageProps
                         <span className={cn("text-sm text-foreground", item.read ? "font-medium" : "font-semibold")}>
                           {item.title}
                         </span>
-                        <span className="rounded-full border border-border px-2 py-px text-[0.6875rem] text-muted-foreground">
+                        <span className="rounded-full border border-border px-2 py-px text-[0.8125rem] text-muted-foreground">
                           {NOTIFICATION_TYPE_LABELS[item.type]}
                         </span>
                       </p>
                       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.message}</p>
-                      <time dateTime={item.occurredAt.toISOString()} className="mt-1 block text-xs text-muted-foreground/80 tabular-nums">
+                      <time dateTime={item.occurredAt.toISOString()} className="mt-1 block text-[0.8125rem] text-muted-foreground/80 tabular-nums">
                         {item.occurredAt.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}
                       </time>
                     </div>
@@ -204,7 +204,7 @@ export default async function AdminNotificationsPage({ searchParams }: PageProps
             </ul>
           </AdminTableCard>
 
-          <p className="mt-3 text-xs text-muted-foreground tabular-nums">
+          <p className="mt-3 text-[0.8125rem] text-muted-foreground tabular-nums">
             {total.toLocaleString("en-US")} {filter === "unread" ? "unread" : ""} {total === 1 ? "notification" : "notifications"}
           </p>
 

@@ -47,7 +47,7 @@ export function OrderStatusForm({
 
   return (
     <div className="space-y-3">
-      <p className="text-body text-xs">
+      <p className="text-body text-[0.8125rem]">
         Payment status is set by the provider&apos;s webhook and cannot be changed here.
         Refunds must be issued in the provider&apos;s dashboard; this order updates itself
         when the refund is confirmed.
@@ -69,7 +69,7 @@ export function OrderStatusForm({
           Cancel this unpaid order
         </Button>
       ) : (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-[0.8125rem] text-muted-foreground">
           No manual action is available for a {currentStatus.toLowerCase()} order.
         </p>
       )}

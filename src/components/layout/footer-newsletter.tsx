@@ -57,13 +57,13 @@ export function FooterNewsletter() {
                   ? "footer-email-error"
                   : undefined
               }
-              className="h-12 flex-1 rounded-xs border-white/25 bg-white/5 text-white placeholder:text-white/50"
+              className="h-12 flex-1 rounded-full border-white/25 bg-white/5 text-white placeholder:text-white/50"
             />
             <Button
               type="submit"
               size="pill"
               disabled={pending}
-              className="label-caps rounded-xs bg-white text-brand-700 hover:bg-royal-300 hover:text-brand-800"
+              className="text-[0.8125rem] font-bold rounded-full bg-white text-brand-700 hover:bg-royal-300 hover:text-brand-800"
             >
               {pending && <Loader2 className="animate-spin" aria-hidden />}
               Join Meemi Art

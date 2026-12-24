@@ -82,7 +82,7 @@ export function EmailLogBulkDelete({ ids }: { ids: string[] }) {
 
           {/* Said plainly, because the button's label cannot carry it: this
               deletes what is on screen now, not a category. */}
-          <p className="rounded-lg border border-border bg-[var(--admin-raised)] px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+          <p className="rounded-lg border border-border bg-[var(--admin-raised)] px-4 py-3 text-[0.8125rem] leading-relaxed text-muted-foreground">
             Only the {count === 1 ? "record" : `${count} records`} currently
             listed{" "}
             {count === 1 ? "is" : "are"} affected. Accepted emails are never

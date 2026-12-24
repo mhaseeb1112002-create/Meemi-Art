@@ -7,8 +7,7 @@ import { cn } from "@/lib/utils";
  *
  * One hierarchy, used everywhere: an optional eyebrow, a confident but not
  * enormous title, a subdued single line of description, and the page's actions
- * pushed to the far edge. Titles are 20/24px rather than the 30px+ a marketing
- * page would use — an operator reads this once and then works below it.
+ * pushed to the far edge.
  */
 export function AdminPageHeader({
   eyebrow,
@@ -33,11 +32,11 @@ export function AdminPageHeader({
     >
       <div className="min-w-0">
         {eyebrow && <p className="admin-eyebrow admin-eyebrow--accent mb-1.5">{eyebrow}</p>}
-        <h1 className="text-xl font-semibold tracking-[-0.015em] text-foreground sm:text-2xl">
+        <h1 className="admin-title">
           {title}
         </h1>
         {description && (
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-2xl text-base leading-[26px] text-muted-foreground">
             {description}
           </p>
         )}
@@ -45,7 +44,7 @@ export function AdminPageHeader({
 
       {/* Actions wrap under the title on a narrow screen rather than squeezing
           it, and stay right-aligned from `sm` up. */}
-      {action && <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div>}
+      {action && <div className="flex max-w-full flex-wrap items-center gap-2">{action}</div>}
     </header>
   );
 }
@@ -100,17 +99,17 @@ export function AdminSection({
   return (
     <section className={cn("admin-card", className)} style={style}>
       {title && (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 pt-5 pb-4">
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+            <h2 className="admin-heading">{title}</h2>
             {description && (
-              <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>
             )}
           </div>
           {action}
         </div>
       )}
-      <div className={cn("p-5", bodyClassName)}>{children}</div>
+      <div className={cn("px-6 pb-6", !title && "pt-6", bodyClassName)}>{children}</div>
     </section>
   );
 }

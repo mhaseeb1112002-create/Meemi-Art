@@ -91,13 +91,13 @@ export function Field({
       {children}
 
       {hint && (
-        <p id={`${id}-hint`} className="text-xs leading-relaxed text-muted-foreground">
+        <p id={`${id}-hint`} className="text-[0.8125rem] leading-relaxed text-muted-foreground">
           {hint}
         </p>
       )}
 
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs font-medium text-destructive">
+        <p id={`${id}-error`} role="alert" className="text-[0.8125rem] font-medium text-destructive">
           {error}
         </p>
       )}
@@ -136,9 +136,9 @@ export function FormSection({
       )}
     >
       <div className="lg:sticky lg:top-20 lg:self-start">
-        <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+        <h2 className="admin-heading">{title}</h2>
         {description && (
-          <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-muted-foreground">
             {description}
           </p>
         )}
@@ -217,7 +217,7 @@ export function ToggleRow({
           {label}
         </Label>
         {description && (
-          <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+          <span className="mt-0.5 block text-[0.8125rem] leading-relaxed text-muted-foreground">
             {description}
           </span>
         )}

@@ -28,51 +28,39 @@ const TONE_ICON: Record<AlertTone, typeof TriangleAlert> = {
   info: Info,
 };
 
-function AlertRow({ alert, index }: { alert: OperationalAlert; index: number }) {
+function AlertRow({ alert }: { alert: OperationalAlert }) {
   const Icon = TONE_ICON[alert.tone];
 
   return (
     <Link
       href={alert.href}
-      className={cn(
-        "admin-rise group flex items-start gap-3.5 px-5 py-4 transition-colors duration-150",
-        "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600",
-        "hover:bg-[var(--admin-hover)]",
-      )}
-      style={{ "--admin-i": index } as CSSProperties}
+      className="pl-focus group flex items-start gap-4 rounded-xl p-3 transition-colors duration-150 hover:bg-[var(--admin-raised)]"
     >
       <span
         aria-hidden
         className={cn(
-          "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border",
-          alert.tone === "critical" && "border-destructive/25 bg-destructive/8 text-destructive",
-          alert.tone === "warning" && "border-warning/25 bg-warning/8 text-warning",
-          alert.tone === "info" && "border-border bg-[var(--admin-raised)] text-muted-foreground",
+          "flex size-11 shrink-0 items-center justify-center rounded-lg",
+          alert.tone === "critical" && "bg-[#fde8e5] text-[#a42c22]",
+          alert.tone === "warning" && "bg-pl-tint-templates text-[#7a4b00]",
+          alert.tone === "info" && "bg-plum-100 text-plum-800",
         )}
       >
-        {/* Only genuinely urgent states pulse, and only one class of them —
-            a section where everything pulses communicates nothing. */}
-        <Icon className={cn("size-4", alert.tone === "critical" && "admin-pulse")} />
+        <Icon className="size-5" />
       </span>
 
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium text-foreground">
-          {/* The count carries the weight; the label is the sentence around it.
-              Not colour alone — the number, the wording and the icon all say
-              the same thing, so the row survives being read in greyscale. */}
+        {/* The count carries the weight and the wording repeats what the icon
+            says, so the row survives being read in greyscale. */}
+        <span className="block text-[0.9375rem] leading-[22px] font-bold text-foreground">
           <span className="tabular-nums">{alert.count}</span> {alert.label}
         </span>
-        <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+        <span className="mt-0.5 block text-sm leading-[21px] text-muted-foreground">
           {alert.detail}
         </span>
-      </span>
-
-      <span className="mt-0.5 hidden shrink-0 items-center gap-1 text-xs font-medium text-muted-foreground transition-colors duration-150 group-hover:text-brand-700 sm:flex">
-        {alert.action}
-        <ArrowRight
-          className="size-3 transition-transform duration-150 group-hover:translate-x-0.5"
-          aria-hidden
-        />
+        <span className="mt-1.5 inline-flex items-center gap-1 text-sm font-bold text-plum-500 underline-offset-4 group-hover:underline">
+          {alert.action}
+          <ArrowRight className="size-4" aria-hidden />
+        </span>
       </span>
     </Link>
   );
@@ -88,15 +76,15 @@ export function ActionCenter({
   const critical = alerts.filter((a) => a.tone === "critical").length;
 
   return (
-    <section className="admin-card overflow-hidden" style={style} aria-labelledby="needs-attention">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border px-5 py-3.5">
-        <h2 id="needs-attention" className="admin-rubric">
+    <section className="admin-card admin-rise overflow-hidden" style={style} aria-labelledby="needs-attention">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 pt-5">
+        <h2 id="needs-attention" className="admin-heading">
           Needs attention
         </h2>
         {alerts.length > 0 && (
-          <span className="text-xs text-muted-foreground tabular-nums">
+          <span className="rounded-full bg-plum-100 px-2.5 py-1 text-[0.8125rem] leading-4 font-bold text-plum-800 tabular-nums">
             {critical > 0 && (
-              <span className="font-medium text-destructive">{critical} urgent · </span>
+              <span className="text-[#a42c22]">{critical} urgent · </span>
             )}
             {alerts.length} {alerts.length === 1 ? "item" : "items"}
           </span>
@@ -104,27 +92,27 @@ export function ActionCenter({
       </div>
 
       {alerts.length === 0 ? (
-        <div className="flex items-center gap-3.5 px-5 py-6">
+        <div className="flex items-center gap-4 px-6 py-6">
           <span
             aria-hidden
-            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-success/25 bg-success/8 text-success"
+            className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-pl-tint-printables text-[#17613e]"
           >
             <ShieldCheck className="size-4" />
           </span>
           <span className="min-w-0">
-            <span className="block text-sm font-medium text-foreground">
+            <span className="block text-[0.9375rem] font-bold text-foreground">
               Everything looks healthy
             </span>
-            <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+            <span className="mt-0.5 block text-sm leading-[21px] text-muted-foreground">
               No stuck payments, undelivered orders, failed emails or unsellable
               products. Checked live against the database.
             </span>
           </span>
         </div>
       ) : (
-        <div className="divide-y divide-border">
-          {alerts.map((alert, index) => (
-            <AlertRow key={alert.id} alert={alert} index={index} />
+        <div className="p-3">
+          {alerts.map((alert) => (
+            <AlertRow key={alert.id} alert={alert} />
           ))}
         </div>
       )}

@@ -103,7 +103,7 @@ export default async function AdminPaymentsPage({
 
                     <td data-label="Amount" className="font-medium tabular-nums">
                       {formatMoney(payment.amountCents)}
-                      <span className="ml-1 text-xs font-normal text-muted-foreground">
+                      <span className="ml-1 text-[0.8125rem] font-normal text-muted-foreground">
                         {payment.currency}
                       </span>
                     </td>
@@ -111,7 +111,7 @@ export default async function AdminPaymentsPage({
                     <td data-label="Method" className="text-muted-foreground">
                       <span className="capitalize">{payment.provider.toLowerCase()}</span>
                       {payment.cardLast4 && (
-                        <span className="block text-xs">
+                        <span className="block text-[0.8125rem]">
                           {payment.cardBrand} ···· {payment.cardLast4}
                         </span>
                       )}
@@ -122,7 +122,7 @@ export default async function AdminPaymentsPage({
                         {payment.status.toLowerCase()}
                       </StatusBadge>
                       {payment.failureReason && (
-                        <span className="mt-1 block max-w-48 truncate text-xs text-destructive">
+                        <span className="mt-1 block max-w-48 truncate text-[0.8125rem] text-destructive">
                           {payment.failureReason}
                         </span>
                       )}

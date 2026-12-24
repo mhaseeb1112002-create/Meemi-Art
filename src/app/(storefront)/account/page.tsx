@@ -24,10 +24,10 @@ export default async function AccountPage() {
   ]);
 
   const stats = [
-    { label: "Orders placed", value: String(summary.orderCount), Icon: Package },
-    { label: "In progress", value: String(summary.activeOrders), Icon: Clock },
-    { label: "Total spent", value: formatMoney(summary.totalSpentCents), Icon: Wallet },
-    { label: "Saved items", value: String(summary.wishlistCount), Icon: Heart },
+    { label: "Orders placed", value: String(summary.orderCount), Icon: Package, tint: "bg-pl-tint-crochet" },
+    { label: "In progress", value: String(summary.activeOrders), Icon: Clock, tint: "bg-pl-tint-templates" },
+    { label: "Total spent", value: formatMoney(summary.totalSpentCents), Icon: Wallet, tint: "bg-pl-tint-printables" },
+    { label: "Saved items", value: String(summary.wishlistCount), Icon: Heart, tint: "bg-pl-tint-assets" },
   ];
 
   return (
@@ -38,16 +38,16 @@ export default async function AccountPage() {
         </h2>
 
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {stats.map(({ label, value, Icon }) => (
+          {stats.map(({ label, value, Icon, tint }) => (
             <div
               key={label}
-              className="rounded-2xl border border-border bg-card p-4 shadow-card"
+              className={`flex flex-col rounded-[20px] p-5 ${tint}`}
             >
-              <dt className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Icon className="size-4 text-brand-600" aria-hidden />
+              <dt className="flex items-center gap-2 text-sm leading-[22px] font-bold text-pl-text">
+                <Icon className="size-[18px]" aria-hidden />
                 {label}
               </dt>
-              <dd className="mt-2 text-2xl font-semibold text-foreground tabular-nums">
+              <dd className="pl-display mt-3 text-[30px] leading-9 tracking-[-0.02em] tabular-nums">
                 {value}
               </dd>
             </div>
@@ -57,7 +57,7 @@ export default async function AccountPage() {
 
       <section aria-labelledby="recent-heading">
         <div className="mb-4 flex items-center justify-between gap-4">
-          <h2 id="recent-heading" className="text-lg font-semibold text-foreground">
+          <h2 id="recent-heading" className="pl-h3">
             Recent orders
           </h2>
           {orders.length > 0 && (
@@ -97,23 +97,23 @@ export default async function AccountPage() {
                     {order.items.slice(0, 3).map((item) => (
                       <li
                         key={item.id}
-                        className="relative size-12 overflow-hidden rounded-lg bg-surface-alt ring-2 ring-card"
+                        className="relative size-14 overflow-hidden rounded-[12px] bg-pl-tint-crochet ring-2 ring-card"
                       >
                         {item.imageUrl && (
                           <Image
                             src={item.imageUrl}
                             alt=""
                             fill
-                            sizes="48px"
-                            className="object-contain"
+                            sizes="56px"
+                            className="object-cover"
                           />
                         )}
                       </li>
                     ))}
                   </ul>
 
-                  <div className="min-w-0 flex-1">
-                    <p className="font-mono text-sm font-medium text-foreground">
+                  <div className="min-w-[9.5rem] flex-1">
+                    <p className="text-base font-bold text-foreground">
                       {order.orderNumber}
                     </p>
                     <p className="text-sm text-muted-foreground">

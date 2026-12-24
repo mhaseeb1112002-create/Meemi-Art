@@ -70,7 +70,7 @@ export default async function EditTutorialPage({ params }: PageProps<"/admin/con
       />
 
       {tutorial.status === "PUBLISHED" && (
-        <p className="text-body mt-6 text-xs">
+        <p className="text-body mt-6 text-[0.8125rem]">
           Live at{" "}
           <Link href={`/tutorials/${tutorial.slug}`} className="text-royal-600 underline underline-offset-4">
             /tutorials/{tutorial.slug}

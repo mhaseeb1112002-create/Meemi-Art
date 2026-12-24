@@ -72,7 +72,7 @@ export default async function PreviewTutorialPage({ params }: PageProps<"/admin/
       )}
 
       <div className="admin-card p-6 sm:p-8">
-        <p className="label-caps flex items-center gap-1.5 text-muted-foreground">
+        <p className="text-[0.8125rem] font-bold flex items-center gap-1.5 text-muted-foreground">
           <Eye className="size-3.5" aria-hidden />
           As a reader sees it
         </p>
@@ -80,7 +80,7 @@ export default async function PreviewTutorialPage({ params }: PageProps<"/admin/
         <article className="mt-5">
           <h1 className="heading-section">{tutorial.title}</h1>
           <p className="text-body mt-3 text-base leading-relaxed">{tutorial.excerpt}</p>
-          <p className="text-body mt-4 text-xs">
+          <p className="text-body mt-4 text-[0.8125rem]">
             {siteConfig.name} · {tutorial.difficulty.charAt(0) + tutorial.difficulty.slice(1).toLowerCase()} ·{" "}
             {tutorial.readingMinutes} min read
           </p>
@@ -107,7 +107,7 @@ export default async function PreviewTutorialPage({ params }: PageProps<"/admin/
         </article>
       </div>
 
-      <p className="text-body mt-6 text-xs">
+      <p className="text-body mt-6 text-[0.8125rem]">
         {tutorial.status === "PUBLISHED" ? (
           <>
             Live at{" "}

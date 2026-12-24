@@ -76,7 +76,7 @@ export function AnalyticsRangePicker({
             className="h-8 w-[9.5rem] rounded-md border-border text-[0.8125rem]"
           />
         </div>
-        <span aria-hidden className="pb-1.5 text-xs text-muted-foreground">
+        <span aria-hidden className="pb-1.5 text-[0.8125rem] text-muted-foreground">
           –
         </span>
         <div>
@@ -104,7 +104,7 @@ export function AnalyticsRangePicker({
         </Button>
       </form>
 
-      <p className="text-xs text-muted-foreground">
+      <p className="text-[0.8125rem] text-muted-foreground">
         {range.label}
         {range.fromDate && range.fromDate !== range.toDate && range.preset !== "custom" && (
           <> · {range.fromDate} to {range.toDate}</>
@@ -112,7 +112,7 @@ export function AnalyticsRangePicker({
         · Pakistan time
       </p>
       {invalid && (
-        <p role="alert" className="text-xs text-destructive">
+        <p role="alert" className="text-[0.8125rem] text-destructive">
           {invalid} Showing the last 30 days instead.
         </p>
       )}

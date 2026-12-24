@@ -74,7 +74,7 @@ export default async function PreviewArticlePage({ params }: PageProps<"/admin/c
       )}
 
       <div className="admin-card p-6 sm:p-8">
-        <p className="label-caps flex items-center gap-1.5 text-muted-foreground">
+        <p className="text-[0.8125rem] font-bold flex items-center gap-1.5 text-muted-foreground">
           <Eye className="size-3.5" aria-hidden />
           As a reader sees it
         </p>
@@ -82,7 +82,7 @@ export default async function PreviewArticlePage({ params }: PageProps<"/admin/c
         <article className="mt-5">
           <h1 className="heading-section">{article.title}</h1>
           <p className="text-body mt-3 text-base leading-relaxed">{article.excerpt}</p>
-          <p className="text-body mt-4 text-xs">
+          <p className="text-body mt-4 text-[0.8125rem]">
             {siteConfig.name} · {article.readingMinutes} min read
           </p>
 
@@ -92,7 +92,7 @@ export default async function PreviewArticlePage({ params }: PageProps<"/admin/c
         </article>
       </div>
 
-      <p className="text-body mt-6 text-xs">
+      <p className="text-body mt-6 text-[0.8125rem]">
         {article.status === "PUBLISHED" ? (
           <>
             Live at{" "}

@@ -9,7 +9,7 @@ import type { ProductCardData } from "@/lib/queries/products";
  *
  * The design says "Bestsellers this month". The shop has no sales ranking worth
  * printing as a claim (`getBestSellers` falls back to ratings when nothing has
- * sold, and counts unpaid orders), so this is "New patterns": the newest
+ * sold, and counts unpaid orders), so this is "New in the shop": the newest
  * products, which is simply true. The cards are the same ones the shop uses,
  * with their real photographs, prices, save hearts and Add buttons.
  */
@@ -23,7 +23,7 @@ export function LatestPatterns({ products }: { products: ProductCardData[] }) {
     >
       <div className="flex items-baseline justify-between gap-4">
         <h2 id="home-latest" className="pl-display pl-h2">
-          New patterns
+          New in the shop
         </h2>
         <Link
           href="/shop"

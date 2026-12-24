@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Breadcrumbs } from "@/components/brand/breadcrumbs";
 import { ContentPage, ContentSection } from "@/components/layout/content-page";
 import { LAST_UPDATED } from "@/lib/legal";
 import { siteConfig } from "@/lib/config";
@@ -33,11 +32,9 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
-      <div className="container-page max-w-3xl pt-8">
-        <Breadcrumbs items={[{ label: "Terms & Conditions" }]} />
-      </div>
 
       <ContentPage
+        crumbs={[{ label: "Terms & Conditions" }]}
         title="Terms & Conditions"
         intro={`These terms apply to every purchase made through ${siteConfig.name}. Last updated ${LAST_UPDATED}.`}
       >

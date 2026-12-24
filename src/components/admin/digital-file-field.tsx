@@ -162,7 +162,7 @@ export function DigitalFileField({
               <p className="truncate text-sm font-medium text-foreground">
                 {current.filename}
               </p>
-              <p className="text-body mt-0.5 text-xs">
+              <p className="text-body mt-0.5 text-[0.8125rem]">
                 {current.contentType} · {formatBytes(current.bytes)}
                 {current.version && <> · v{current.version}</>}
               </p>
@@ -209,7 +209,7 @@ export function DigitalFileField({
         </p>
       )}
 
-      <p className="text-body text-xs">
+      <p className="text-body text-[0.8125rem]">
         PDF, ZIP, PNG, JPEG, SVG, MP4, MP3 or TXT, up to {MAX_MB}MB. Stored privately —
         customers reach it through a signed link that expires, never a public URL.
       </p>

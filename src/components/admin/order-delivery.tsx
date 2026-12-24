@@ -84,7 +84,7 @@ export function OrderDelivery({
                 ? "Delivered"
                 : "Not yet paid"}
           </span>
-          <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+          <span className="mt-0.5 block text-[0.8125rem] leading-relaxed text-muted-foreground">
             {broken
               ? "This order was paid for but the customer cannot download everything they bought."
               : paid
@@ -111,10 +111,10 @@ export function OrderDelivery({
               {stage.ok ? <Check className="size-3" /> : <Minus className="size-3" />}
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-xs font-medium text-foreground">
+              <span className="block truncate text-[0.8125rem] font-medium text-foreground">
                 {stage.label}
               </span>
-              <span className="block truncate text-[0.6875rem] text-muted-foreground">
+              <span className="block truncate text-[0.8125rem] text-muted-foreground">
                 {stage.note}
               </span>
             </span>
@@ -141,7 +141,7 @@ export function OrderDelivery({
               </Link>
 
               {grant && !revoked && (
-                <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
                   <Download className="size-3 shrink-0" aria-hidden />
                   <span className="tabular-nums">
                     {grant.downloadCount}{" "}
@@ -152,7 +152,7 @@ export function OrderDelivery({
 
               <span
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium",
+                  "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[0.8125rem] font-medium",
                   revoked
                     ? "border-destructive/20 bg-destructive/8 text-destructive"
                     : grant

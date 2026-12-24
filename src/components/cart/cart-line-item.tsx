@@ -44,15 +44,15 @@ export function CartLineItem({ line }: { line: CartLineView }) {
     >
       <Link
         href={`/products/${line.slug}`}
-        className="relative size-24 shrink-0 overflow-hidden rounded-lg bg-surface-alt sm:size-28"
+        className="relative size-24 shrink-0 overflow-hidden rounded-[16px] bg-pl-tint-crochet sm:size-[120px]"
       >
         {line.imageUrl && (
           <Image
             src={line.imageUrl}
             alt={line.name}
             fill
-            sizes="112px"
-            className="object-contain"
+            sizes="120px"
+            className="object-cover"
           />
         )}
       </Link>
@@ -60,10 +60,10 @@ export function CartLineItem({ line }: { line: CartLineView }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs tracking-wide text-muted-foreground uppercase">
-              {line.brand}
+            <p className="text-[13px] leading-[18px] font-medium text-muted-foreground">
+              Digital download
             </p>
-            <h3 className="mt-0.5 font-medium text-foreground">
+            <h3 className="mt-0.5 text-[17px] leading-6 font-bold tracking-[-0.005em] text-foreground">
               <Link href={`/products/${line.slug}`} className="hover:text-brand-600">
                 {line.name}
               </Link>
@@ -101,7 +101,7 @@ export function CartLineItem({ line }: { line: CartLineView }) {
           />
 
           <div className="text-right">
-            <p className="font-semibold text-foreground tabular-nums">
+            <p className="font-display text-xl font-extrabold tracking-[-0.015em] text-foreground tabular-nums">
               {formatMoney(line.lineTotalCents)}
             </p>
             {line.quantity > 1 && (

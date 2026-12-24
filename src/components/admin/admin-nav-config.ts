@@ -118,5 +118,12 @@ export const ADMIN_NAV_FLAT: AdminNavItem[] = ADMIN_NAV.flatMap((g) => g.items);
  */
 export function isActiveRoute(pathname: string, item: AdminNavItem): boolean {
   if (item.exact) return pathname === item.href;
-  return pathname === item.href || pathname.startsWith(`${item.href}/`);
+  const matches = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  if (!matches(item.href)) return false;
+
+  // Only the most specific entry lights up: on /admin/products/performance that
+  // is "Performance", not "Products" as well.
+  return !ADMIN_NAV.some((group) =>
+    group.items.some((other) => other.href.startsWith(`${item.href}/`) && matches(other.href)),
+  );
 }

@@ -98,7 +98,7 @@ export async function SiteHeader() {
     <>
       <a
         href="#main"
-        className="label-caps sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white"
+        className="text-[0.8125rem] font-bold sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
