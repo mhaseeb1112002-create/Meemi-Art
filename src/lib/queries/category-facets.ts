@@ -1,6 +1,7 @@
 import "server-only";
 
 import { PRICE_CHIPS } from "@/components/category/price-chips";
+import { cachedRead } from "@/lib/catalogue-cache";
 import { prisma } from "@/lib/prisma";
 import {
   DIFFICULTY_LEVELS,
@@ -37,7 +38,7 @@ export const SKILL_VALUES: readonly string[] = DIFFICULTY_LEVELS.map(({ level })
  * for that, and it keeps one definition of "Beginner". Products with no
  * (enabled) rating are simply not part of this facet.
  */
-export async function getSkillIndex(categorySlugs: string[]): Promise<SkillIndex> {
+export const getSkillIndex = cachedRead("skill-index", async (categorySlugs: string[]): Promise<SkillIndex> => {
   const rows = await prisma.productDifficulty.findMany({
     where: {
       enabled: true,
@@ -76,7 +77,7 @@ export async function getSkillIndex(categorySlugs: string[]): Promise<SkillIndex
   });
 
   return { facets, idsByLevel };
-}
+});
 
 /**
  * The `skill` URL parameter — a comma-separated list — reduced to known
@@ -94,7 +95,7 @@ export function parseSkill(raw: string | string[] | undefined): string[] {
  * all when every product falls in the same one, since the filter would then
  * change nothing.
  */
-export async function getPriceChipKeys(categorySlugs: string[]): Promise<string[]> {
+export const getPriceChipKeys = cachedRead("price-chips", async (categorySlugs: string[]): Promise<string[]> => {
   const rows = await prisma.product.findMany({
     where: { isActive: true, asset: { isNot: null }, category: { slug: { in: categorySlugs } } },
     select: { priceCents: true },
@@ -107,4 +108,4 @@ export async function getPriceChipKeys(categorySlugs: string[]): Promise<string[
     ),
   ).map((chip) => chip.key as string);
   return keys.length > 1 ? keys : [];
-}
+});

@@ -2,6 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 
+import { cachedRead, refreshCatalogue } from "@/lib/catalogue-cache";
 import { prisma } from "@/lib/prisma";
 import { PUBLIC_REVIEW } from "@/lib/queries/review-visibility";
 
@@ -73,6 +74,8 @@ export async function syncProductRating(productId: string): Promise<void> {
       reviewCount: agg._count,
     },
   });
+  // The product page, its cards and the review list all quote this.
+  refreshCatalogue();
 }
 
 /**
@@ -228,7 +231,7 @@ export async function getVerifiedReviewerIds(
  * The newest approved reviews with something written in them, whatever their
  * rating, for the homepage. Never filtered to the good ones.
  */
-export async function getLatestReviews(limit: number) {
+export const getLatestReviews = cachedRead("latest-reviews", async (limit: number) => {
   const rows = await prisma.review.findMany({
     where: { status: "APPROVED", body: { not: "" }, product: { isActive: true } },
     orderBy: { createdAt: "desc" },
@@ -260,6 +263,6 @@ export async function getLatestReviews(limit: number) {
     productSlug: row.product.slug,
     imageUrl: row.product.images[0]?.url ?? null,
   }));
-}
+});
 
 export type HomeReview = Awaited<ReturnType<typeof getLatestReviews>>[number];

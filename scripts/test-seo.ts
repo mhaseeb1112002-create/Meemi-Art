@@ -102,6 +102,8 @@ check("four removed pages and three renamed categories", REMOVED_PATHS.length ==
 check("every one has a destination", REMOVED_PATHS.every((p) => { const to = removedPageDestination(p); return to === "/shop" || Boolean(to?.startsWith("/c/")); }));
 check("the old crochet address goes to the new one", removedPageDestination("/c/crochetpatterns") === "/c/crochet-patterns");
 check("a group reveals as soon as any of it is on screen, however tall it is", readFileSync("src/lib/motion.ts", "utf8").includes('amount: "some"') && readFileSync("src/components/motion/reveal.tsx", "utf8").includes("viewport: groupViewport"));
+check("the first product photo and the first row do not wait for scripts", readFileSync("src/components/product/pdp/pdp-gallery.tsx", "utf8").includes("useState(images.length > 0)") && readFileSync("src/components/product/product-grid.tsx", "utf8").includes("return index < priorityCount ?"));
+check("admin product, category and review changes refresh the cached shop", ["products", "catalog", "reviews"].every((f) => readFileSync(`src/lib/actions/admin/${f}.ts`, "utf8").includes("refreshCatalogue();")));
 check("a reveal group is keyed by its items, so filtered products are never left hidden", readFileSync("src/components/motion/reveal.tsx", "utf8").includes("key={itemsKey}"));
 check("unknown path has none", removedPageDestination("/products/anything-else") === null);
 

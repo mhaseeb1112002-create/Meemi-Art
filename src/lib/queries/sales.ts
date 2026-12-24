@@ -1,6 +1,18 @@
 import "server-only";
 
+import { cachedRead } from "@/lib/catalogue-cache";
 import { prisma } from "@/lib/prisma";
+
+const readSold = cachedRead("sold", (productIds: string[]) =>
+  prisma.orderItem.groupBy({
+    by: ["productId"],
+    where: {
+      productId: { in: productIds },
+      order: { status: "COMPLETED" },
+    },
+    _sum: { quantity: true },
+  }),
+);
 
 /**
  * How many of each product have actually been sold.
@@ -18,14 +30,7 @@ import { prisma } from "@/lib/prisma";
 export async function getSoldCounts(productIds: string[]): Promise<Map<string, number>> {
   if (productIds.length === 0) return new Map();
 
-  const rows = await prisma.orderItem.groupBy({
-    by: ["productId"],
-    where: {
-      productId: { in: productIds },
-      order: { status: "COMPLETED" },
-    },
-    _sum: { quantity: true },
-  });
+  const rows = await readSold([...new Set(productIds)].sort());
 
   const counts = new Map<string, number>();
   for (const row of rows) {

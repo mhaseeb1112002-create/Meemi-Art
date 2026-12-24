@@ -41,15 +41,26 @@ export function ProductGrid({
           className,
         )}
       >
-        {products.map((product, index) => (
-          <RevealItem key={product.id} as="li" className="flex">
+        {products.map((product, index) => {
+          const card = (
             <PlumProductCard
               product={product}
               priority={index < priorityCount}
               className="w-full"
             />
-          </RevealItem>
-        ))}
+          );
+          // The first row is what the shopper came for, so it does not wait
+          // for scripts to reveal it. The page's own CSS fade still plays.
+          return index < priorityCount ? (
+            <li key={product.id} className="flex">
+              {card}
+            </li>
+          ) : (
+            <RevealItem key={product.id} as="li" className="flex">
+              {card}
+            </RevealItem>
+          );
+        })}
       </RevealGroup>
     );
   }

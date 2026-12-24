@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 
+import { refreshCatalogue } from "@/lib/catalogue-cache";
+
 import { prisma } from "@/lib/prisma";
 import { recordActivity } from "@/lib/admin/activity";
 import { adminOrDenied, type AdminResult } from "@/lib/actions/admin/guard";
@@ -89,6 +91,7 @@ export async function saveCategory(
     meta: { name: data.name, slug: data.slug, visible: data.isActive },
   });
 
+  refreshCatalogue();
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
   revalidatePath("/");
@@ -131,6 +134,7 @@ export async function deleteCategory(id: string): Promise<AdminResult> {
     meta: { name: category.name, slug: category.slug },
   });
 
+  refreshCatalogue();
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
   return { ok: true, message: "Category deleted." };
@@ -209,6 +213,7 @@ export async function saveCoupon(
     meta: { code: data.code, type: data.type, value: data.value, active: data.isActive },
   });
 
+  refreshCatalogue();
   revalidatePath("/admin/coupons");
   return { ok: true, message: couponId ? "Coupon updated." : "Coupon created." };
 }
@@ -235,6 +240,7 @@ export async function deleteCoupon(id: string): Promise<AdminResult> {
       meta: { code: coupon.code, reason: "used by existing orders" },
     });
 
+    refreshCatalogue();
     revalidatePath("/admin/coupons");
     return {
       ok: true,
@@ -252,6 +258,7 @@ export async function deleteCoupon(id: string): Promise<AdminResult> {
     meta: { code: coupon.code },
   });
 
+  refreshCatalogue();
   revalidatePath("/admin/coupons");
   return { ok: true, message: "Coupon deleted." };
 }
@@ -276,6 +283,7 @@ export async function toggleCoupon(id: string, isActive: boolean): Promise<Admin
     meta: { code: coupon.code },
   });
 
+  refreshCatalogue();
   revalidatePath("/admin/coupons");
   return { ok: true };
 }
@@ -346,6 +354,7 @@ export async function cancelUnpaidOrder(orderId: string): Promise<AdminResult> {
       meta: { orderNumber: order.orderNumber, from: order.status },
     });
 
+    refreshCatalogue();
     revalidatePath("/admin/orders");
     revalidatePath(`/admin/orders/${order.orderNumber}`);
     revalidatePath("/account/orders");

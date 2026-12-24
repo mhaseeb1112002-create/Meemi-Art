@@ -2,20 +2,21 @@ import "server-only";
 
 import { cache } from "react";
 
+import { cachedRead } from "@/lib/catalogue-cache";
 import { prisma } from "@/lib/prisma";
 import {
   SHOP_CATEGORY_SLUGS,
   type ShopMenuCategory,
 } from "@/lib/shop-categories";
 
-export const getFeaturedCategories = cache(async () => {
+export const getFeaturedCategories = cache(cachedRead("featured-categories", async () => {
   return prisma.category.findMany({
     where: { isActive: true, parentId: null },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     select: { id: true, name: true, slug: true, icon: true, image: true },
     take: 4,
   });
-});
+}));
 
 export const getCategoryBySlug = cache(async (slug: string) => {
   return prisma.category.findUnique({
@@ -33,7 +34,7 @@ export const getCategoryBySlug = cache(async (slug: string) => {
 });
 
 /** Every active category, for filter sidebars and admin selects. */
-export const getAllCategories = cache(async () => {
+export const getAllCategories = cache(cachedRead("all-categories", async () => {
   return prisma.category.findMany({
     where: { isActive: true },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
@@ -49,7 +50,7 @@ export const getAllCategories = cache(async () => {
       },
     },
   });
-});
+}));
 
 /**
  * Every active category with the number of products a customer can open in it.
@@ -61,7 +62,7 @@ export const getAllCategories = cache(async () => {
  * with the same two conditions keeps a homepage tile and the page it links to
  * telling the same story. If the listing's rule changes, change it here too.
  */
-export const getCategoriesWithListedCounts = cache(async () => {
+export const getCategoriesWithListedCounts = cache(cachedRead("category-counts", async () => {
   return prisma.category.findMany({
     where: { isActive: true },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
@@ -72,7 +73,7 @@ export const getCategoriesWithListedCounts = cache(async () => {
       },
     },
   });
-});
+}));
 
 /**
  * The five menu categories with what is listed in each, and their listed
@@ -83,7 +84,7 @@ export const getCategoriesWithListedCounts = cache(async () => {
  * in the CMS, and a category that is missing or empty simply is not returned
  * with a count — the menus draw it as "Soon".
  */
-export const getShopMenuCategories = cache(async (): Promise<ShopMenuCategory[]> => {
+export const getShopMenuCategories = cache(cachedRead("menu-categories", async (): Promise<ShopMenuCategory[]> => {
   const listed = { isActive: true, asset: { isNot: null } } as const;
   const rows = await prisma.category.findMany({
     where: { isActive: true, slug: { in: SHOP_CATEGORY_SLUGS } },
@@ -111,7 +112,7 @@ export const getShopMenuCategories = cache(async (): Promise<ShopMenuCategory[]>
       .map((child) => ({ name: child.name, slug: child.slug, count: child._count.products }))
       .filter((child) => child.count > 0),
   }));
-});
+}));
 
 export type CategoryPageData = {
   category: { id: string; name: string; slug: string; description: string | null; image: string | null };
@@ -143,7 +144,7 @@ export type CategoryPageLookup =
  * the page it really lives on rather than shown twice.
  */
 export const getCategoryPage = cache(
-  async (slug: string, subSlug?: string): Promise<CategoryPageLookup> => {
+  cachedRead("category-page", async (slug: string, subSlug?: string): Promise<CategoryPageLookup> => {
     const listed = { isActive: true, asset: { isNot: null } } as const;
     const category = await prisma.category.findUnique({
       where: { slug },
@@ -203,7 +204,7 @@ export const getCategoryPage = cache(
         listingSlugs: sub ? [sub.slug] : [category.slug, ...category.children.map((c) => c.slug)],
       },
     };
-  },
+  }),
 );
 
 /**

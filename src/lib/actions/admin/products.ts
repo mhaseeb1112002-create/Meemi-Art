@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 
+import { refreshCatalogue } from "@/lib/catalogue-cache";
+
 import { prisma } from "@/lib/prisma";
 import { getStorageProvider, productVideoStorage } from "@/lib/storage";
 import { recordActivity } from "@/lib/admin/activity";
@@ -194,6 +196,7 @@ export async function createProduct(input: ProductInput): Promise<AdminResult<{ 
       meta: { name: data.name, sku: data.sku, published: data.isActive },
     });
 
+    refreshCatalogue();
     revalidatePath("/admin/products");
     revalidatePath("/shop");
     return { ok: true, message: "Product created.", data: { id: product.id } };
@@ -361,6 +364,7 @@ export async function updateProduct(
       },
     });
 
+    refreshCatalogue();
     revalidatePath("/admin/products");
     revalidatePath(`/products/${data.slug}`);
     revalidatePath("/shop");
@@ -409,6 +413,7 @@ export async function deleteProduct(id: string): Promise<AdminResult> {
         },
       });
 
+      refreshCatalogue();
       revalidatePath("/admin/products");
       revalidatePath("/shop");
       return {
@@ -436,6 +441,7 @@ export async function deleteProduct(id: string): Promise<AdminResult> {
     );
     if (product.videoStorageKey) await productVideoStorage.remove(product.videoStorageKey);
 
+    refreshCatalogue();
     revalidatePath("/admin/products");
     revalidatePath("/shop");
     return { ok: true, message: "Product deleted." };
@@ -527,6 +533,7 @@ export async function duplicateProduct(
       meta: { from: source.name, slug },
     });
 
+    refreshCatalogue();
     revalidatePath("/admin/products");
     return {
       ok: true,
@@ -572,6 +579,7 @@ export async function toggleProductFlag(
     meta: { name: product.name },
   });
 
+  refreshCatalogue();
   revalidatePath("/admin/products");
   revalidatePath("/shop");
   revalidatePath("/");
