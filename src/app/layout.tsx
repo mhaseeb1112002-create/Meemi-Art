@@ -57,17 +57,12 @@ export const metadata: Metadata = {
      * policy pages — had no image at all, which meant the `summary_large_image`
      * card declared just below rendered as an empty box wherever the site was
      * linked.
-     *
-     * This is the existing homepage hero asset, not a new one. It is 1200x1124
-     * rather than the 1200x630 the platforms crop to, so they will trim the top
-     * and bottom; that is preferable to inventing artwork for the sake of a
-     * ratio.
      */
     images: [
       {
         url: siteConfig.ogImage,
         width: 1200,
-        height: 1124,
+        height: 630,
         alt: `${siteConfig.name} — ${siteConfig.tagline}`,
       },
     ],

@@ -11,7 +11,7 @@ import { parseFilters, buildBaseQuery } from "@/lib/shop-params";
 
 export const metadata: Metadata = {
   title: "Search",
-  description: "Search the Meemi Art collection of handmade crochet.",
+  description: "Search Meemi Art crochet patterns, templates and guides.",
   // Search result pages should not be indexed.
   robots: { index: false, follow: true },
 };

@@ -209,21 +209,17 @@ export function CrochetTopGuidePage({ guide }: { guide: CrochetTopGuide }) {
           <p>
             <Inline text={guide.byline} />
           </p>
-          <p className="mt-1">
-            Last updated:{" "}
-            {guide.updated ? (
+          {guide.updated && (
+            <p className="mt-1">
+              Last updated:{" "}
               <time dateTime={guide.updated}>{formatPageDate(guide.updated)}</time>
-            ) : (
-              <mark className="rounded-sm bg-amber-100 px-1 font-medium text-amber-950 dark:bg-amber-900/40 dark:text-amber-100">
-                [DATE]
-              </mark>
-            )}
-          </p>
+            </p>
+          )}
           {guide.linkToPatternAtTop && !draftPaths().has(PATTERN_PATH) && (
             <p className="mt-3">
-              Want the free pattern?{" "}
+              New to crochet tops?{" "}
               <Link href={PATTERN_PATH} className="text-plum-500 underline underline-offset-4">
-                Easy crochet top pattern (free)
+                Get ready to make an easy one
               </Link>
             </p>
           )}
@@ -311,7 +307,7 @@ export function CrochetTopGuidePage({ guide }: { guide: CrochetTopGuide }) {
 export function CrochetTopHubPage({ hub }: { hub: CrochetTopHub }) {
   return (
     <LearnPage
-      eyebrow="Free patterns"
+      eyebrow="Free guides"
       title={hub.h1}
       intro={<Inline text={hub.intro} />}
       crumbs={[{ label: hub.h1 }]}

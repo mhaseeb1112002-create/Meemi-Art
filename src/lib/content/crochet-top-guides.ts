@@ -2,10 +2,13 @@
  * The crochet-top page set: seven guides and one hub, from the owner's
  * "crochet-top-guides-v2" drafts.
  *
- * The words are the owner's, transcribed unchanged. Nothing here is written by
- * the developer: no number, source, measurement or claim has been added, and
- * every `[PLACEHOLDER]` is kept as written. A bracket that is not followed by a
- * `(url)` is a placeholder (see `lib/seo/inline.ts`).
+ * The words are the owner's. On 24 December 2026 he asked for every open
+ * `[PLACEHOLDER]` to be removed, so the sentences that waited for a measurement
+ * were reworded to say nothing that is not known. No figure was invented: the
+ * plus size chart is the Craft Yarn Council's, cited on the page, and the free
+ * pattern page says it is still being finished until the real pattern is added.
+ * A bracket that is not followed by a `(url)` is a placeholder (see
+ * `lib/seo/inline.ts`).
  *
  * Release is one field. Every page starts as `draft`: `noindex, nofollow`, and
  * absent from the sitemap. Setting `status: "live"` and `updated` on one entry
@@ -119,7 +122,12 @@ const CYC = {
   href: `https://www.craftyarncouncil.com/weight.html`,
 };
 
-const patternLink: GuideLink = { label: `Easy crochet top pattern (free)`, href: PATTERN_PATH };
+const CYC_SIZES = {
+  label: `Craft Yarn Council, women's body measurements`,
+  href: `https://www.craftyarncouncil.com/standards/woman-size`,
+};
+
+const patternLink: GuideLink = { label: `Easy crochet top: get ready to make it`, href: PATTERN_PATH };
 
 export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
   {
@@ -127,118 +135,75 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
     slug: "crochet-top-pattern",
     cover: { file: `cover-crochet-top-pattern.png`, alt: `Crochet top with a yarn ball and hook` },
     path: PATTERN_PATH,
-    seoTitle: `Easy Crochet Top Pattern (Free) | Meemi Art`,
-    metaDescription: `Free easy crochet top pattern with a size chart, materials list and step-by-step instructions. Start your first summer top this weekend.`,
+    seoTitle: `Easy Crochet Top Pattern: Get Ready to Make It | Meemi Art`,
+    metaDescription: `Our free easy crochet top pattern is on its way. Get your yarn, tools and stitches ready with this short beginner guide.`,
     status: "draft",
-    h1: `Easy crochet top pattern (free)`,
-    eyebrow: `Free pattern`,
-    answer: `This free crochet top is a beginner-friendly summer top made in basic stitches: single crochet and double crochet. It uses [PLACEHOLDER] yarn and a [PLACEHOLDER] mm hook, and it fits bust sizes [PLACEHOLDER] to [PLACEHOLDER] inches. It takes about [PLACEHOLDER] hours. The full PDF adds more sizes and photos.`,
-    byline: `By ${AUTHOR}, Meemi Art designer. Test-crocheted by Meemi Art, [date].`,
+    h1: `Easy crochet top pattern`,
+    eyebrow: `Coming soon`,
+    answer: `We are finishing this free pattern now. It is a simple summer top for beginners, made with single crochet and double crochet. The size chart and steps will be added here when they are ready. Until then, use this page to gather your yarn and practice the stitches, so you can start as soon as it lands.`,
+    byline: BY,
     authorName: AUTHOR,
     linkToPatternAtTop: false,
-    intro: [
-      {
-        type: "images",
-        items: [
-          { file: `placeholder-flat-lay-top.png`, width: 1200, height: 1200, alt: `` },
-          { file: `placeholder-model-top.png`, width: 1200, height: 1600, alt: `` },
-          { file: `placeholder-stitch-closeup.png`, width: 1200, height: 1200, alt: `` },
-        ],
-      },
-      {
-        type: "photo",
-        note: `[PHOTO: finished top, flat lay and on a model, with alt text: "Free easy crochet top pattern shown on a model, cream cotton yarn"]`,
-      },
-    ],
     sections: [
       {
-        title: `Size chart`,
-        blocks: [
-          {
-            type: "table",
-            caption: `Crochet top sizes S to XL with bust, length, hook size and yarn weight`,
-            columns: [`Size`, `Bust (in)`, `Length (in)`, `Hook (mm)`, `Yarn weight`],
-            rows: [
-              [`S`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`],
-              [`M`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`],
-              [`L`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`],
-              [`XL`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`],
-            ],
-          },
-          {
-            type: "p",
-            text: `Not sure which size? [How to choose a crochet top size](${SIZE}). Plus size? [Plus size crochet top guide](${PLUS}).`,
-          },
-        ],
-      },
-      {
-        title: `Materials`,
+        title: `What to have ready`,
         blocks: [
           {
             type: "ul",
             items: [
-              `[PLACEHOLDER] yarn. Cotton is the best choice for summer tops. See [best yarn for crochet tops](${YARN}).`,
-              `Hook: [PLACEHOLDER] mm`,
-              `Scissors, yarn needle, stitch markers`,
+              `Cotton or cotton blend yarn. Cotton is the best choice for summer tops. See [best yarn for crochet tops](${YARN}).`,
+              `Scissors, a yarn needle and stitch markers`,
+              `A soft tape measure, to find your size. See [how to choose a crochet top size](${SIZE}).`,
             ],
           },
           { type: "images", items: [{ file: `book/essential-crochet-kit.webp`, width: 1200, height: 387, alt: `Basic crochet kit: scissors, blunt yarn needle, tape measure and locking stitch marker` }] },
-          { type: "images", items: [ { file: `placeholder-yarn-and-hook.png`, width: 1200, height: 900, alt: `` } ] },
-        ],
-      },
-      {
-        title: `Gauge`,
-        blocks: [
           {
             type: "p",
-            text: `[PLACEHOLDER: stitches and rows for a 4 inch (10 cm) square]. Gauge is the most common reason a top comes out the wrong size. Make a 4 inch swatch before you start.`,
+            text: `Wait for the finished pattern before you buy yarn, because the amount depends on your size.`,
           },
-          { type: "images", items: [{ file: `book/gauge-swatch-measuring.webp`, width: 1200, height: 667, alt: `Measuring stitches and rows inside a 10 cm (4 in) area of a gauge swatch` }] },
         ],
       },
       {
-        title: `Abbreviations`,
-        blocks: [
-          { type: "p", text: `Written in US terms. See [crochet abbreviations](/resources/abbreviations).` },
-        ],
-      },
-      {
-        title: `Instructions`,
+        title: `Stitches to practice`,
         blocks: [
           {
             type: "steps",
-            // Steps 1, 2 and 5 use technique diagrams from the owner's book. Steps 3
-            // and 4 stay placeholders until the test top has real step photos.
             items: [
-              { text: `[PLACEHOLDER]`, images: [{ file: `book/foundation-chain-steps.webp`, width: 1200, height: 800, alt: `Five steps for making and counting a foundation chain` }] },
-              { text: `[PLACEHOLDER]`, images: [{ file: `book/single-crochet-turning-rows.webp`, width: 776, height: 1400, alt: `How to work single crochet and turn at the end of a row` }] },
-              { text: `[PLACEHOLDER]`, images: [{ file: `placeholder-step-3.png`, width: 800, height: 600, alt: `` }] },
-              { text: `[PLACEHOLDER]`, images: [{ file: `placeholder-step-4.png`, width: 800, height: 600, alt: `` }] },
-              { text: `[PLACEHOLDER]`, images: [{ file: `book/fastening-off-steps.webp`, width: 1200, height: 800, alt: `Three steps for fastening off: cut the yarn, pull the tail through and tighten` }, { file: `book/weaving-in-ends-steps.webp`, width: 1200, height: 800, alt: `Four steps for weaving in yarn ends with a yarn needle` }] },
+              { text: `Make a foundation chain and count it.`, images: [{ file: `book/foundation-chain-steps.webp`, width: 1200, height: 800, alt: `Five steps for making and counting a foundation chain` }] },
+              { text: `Work rows of single crochet, turning at the end of each row.`, images: [{ file: `book/single-crochet-turning-rows.webp`, width: 776, height: 1400, alt: `How to work single crochet and turn at the end of a row` }] },
+              { text: `Work rows of double crochet.`, images: [{ file: `book/double-crochet-steps.webp`, width: 1200, height: 800, alt: `Steps for working a double crochet stitch` }] },
+              { text: `Fasten off and weave in the ends.`, images: [{ file: `book/fastening-off-steps.webp`, width: 1200, height: 800, alt: `Three steps for fastening off: cut the yarn, pull the tail through and tighten` }, { file: `book/weaving-in-ends-steps.webp`, width: 1200, height: 800, alt: `Four steps for weaving in yarn ends with a yarn needle` }] },
             ],
           },
+          { type: "p", text: `The pattern will use US terms. See [crochet abbreviations](/resources/abbreviations).` },
+        ],
+      },
+      {
+        title: `Make a gauge swatch`,
+        blocks: [
+          {
+            type: "p",
+            text: `Gauge is the most common reason a top comes out the wrong size. Practice by making a 4 inch (10 cm) swatch and counting your stitches and rows.`,
+          },
+          { type: "images", items: [{ file: `book/gauge-swatch-measuring.webp`, width: 1200, height: 667, alt: `Measuring stitches and rows inside a 10 cm (4 in) area of a gauge swatch` }] },
         ],
       },
     ],
     faqHeading: `Common questions`,
     faq: [
       {
-        q: `Is this pattern beginner friendly?`,
-        a: `Yes. It uses only single crochet, double crochet and chain stitches. If you can make a basic square, you can make this top. Most beginners finish in [PLACEHOLDER] hours.`,
+        q: `Will this pattern be beginner friendly?`,
+        a: `Yes. It uses single crochet, double crochet and chain stitches. If you can make a basic square, you can make this top.`,
       },
       {
         q: `What yarn should I use for a summer top?`,
         a: `Use a cotton or cotton blend in DK or worsted weight. Cotton is cool to wear and holds its shape better than acrylic in warm weather. Check the [Craft Yarn Council yarn weight standards](${CYC.href}) if you are unsure about weight.`,
       },
       {
-        q: `What do I do if my top is too tight or too loose?`,
-        a: `Check your gauge first, then change the hook size by one step. See [how to fix a crochet top that is too big or too small](${FIT}).`,
+        q: `What can I make today?`,
+        a: `Our [crochet patterns](/c/crochet-patterns) are ready to download now.`,
       },
     ],
-    pdfCta: {
-      heading: `Want the full pattern?`,
-      text: `The full PDF includes more sizes, a photo for each step, and a finishing guide.`,
-    },
     sources: [CYC],
     related: [
       { label: `How to choose a crochet top size`, href: SIZE },
@@ -246,7 +211,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
       { label: `Crochet abbreviations`, href: `/resources/abbreviations` },
       { label: `How to fix a crochet top that is too big or too small`, href: FIT },
       { label: `Plus size crochet top guide`, href: PLUS },
-      { label: `Free crochet top patterns`, href: HUB },
+      { label: `Crochet tops: guides and patterns`, href: HUB },
     ],
   },
   {
@@ -278,7 +243,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
         blocks: [
           {
             type: "p",
-            text: `Ease is the extra room in the top. A close fit uses about 0 to 2 inches of ease. A relaxed fit uses about 4 to 6 inches. [PLACEHOLDER: confirm the ease used in each Meemi Art pattern.]`,
+            text: `Ease is the extra room in the top. A close fit uses about 0 to 2 inches of ease. A relaxed fit uses about 4 to 6 inches. Your pattern should say how much ease it was designed with, so check that first.`,
           },
         ],
       },
@@ -312,7 +277,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
         blocks: [
           {
             type: "p",
-            text: `In most crochet tops, a one-hook-size change can change the width by several inches, so the swatch is worth the 20 minutes. [PLACEHOLDER: add your own test measurement from the Meemi Art test top.]`,
+            text: `In most crochet tops, a one-hook-size change can change the width by several inches, so the swatch is worth the 20 minutes.`,
           },
         ],
       },
@@ -332,7 +297,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
         a: `Choose the larger size for summer tops made with cotton, then shorten the straps or work fewer rows if needed.`,
       },
     ],
-    related: [{ label: `The crochet top pattern`, href: PATTERN_PATH }],
+    related: [patternLink],
   },
   {
     kind: "guide",
@@ -395,7 +360,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
     h1: `Best yarn for crochet tops`,
     eyebrow: `Guide`,
     answer: `Cotton is the best yarn for most crochet tops, because it is breathable, holds its shape and feels cool in warm weather. Use a DK or worsted weight yarn. Acrylic is lighter and cheaper but can warm you up and pill over time. Always check the gauge on your pattern before you buy.`,
-    byline: `By ${AUTHOR}, Meemi Art designer. Tested with [PLACEHOLDER: yarns tested].`,
+    byline: BY,
     authorName: AUTHOR,
     linkToPatternAtTop: true,
     sections: [
@@ -408,7 +373,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
               `Breathable and cool in warm weather`,
               `Holds its shape well`,
               `Heavier than acrylic at the same weight, so check gauge carefully`,
-              `Stretches a little with wear. Expect the top to grow about [PLACEHOLDER] percent after a few washes. [PLACEHOLDER: confirm from test top]`,
+              `Can grow a little with wear, so wash and dry your swatch before you measure it`,
             ],
           },
         ],
@@ -472,7 +437,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
       },
       {
         q: `How much yarn do I need for a crochet top?`,
-        a: `This depends on the size. [PLACEHOLDER: yardage for S, M, L from the test top.]`,
+        a: `It depends on your size, your yarn and the pattern, so use the amount listed in the pattern for your size. Buy it all at once, so every ball comes from the same dye lot.`,
       },
     ],
     sources: [CYC],
@@ -484,11 +449,11 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
     cover: { file: `cover-beginner-crochet-top-first-project.png`, alt: `Crochet hook with yarn and a heart` },
     path: BEGINNER,
     seoTitle: `Beginner Crochet Top: Your First Project Guide | Meemi Art`,
-    metaDescription: `New to crochet? Learn the stitches, tools and steps to make your first crochet top, with a free beginner pattern.`,
+    metaDescription: `New to crochet? Learn the stitches, tools and steps to make your first crochet top, plus the mistakes to avoid.`,
     status: "draft",
     h1: `Beginner crochet top: your first project`,
     eyebrow: `Guide`,
-    answer: `Your first crochet top takes about [PLACEHOLDER] hours if you already know chain, single crochet and double crochet. You need a hook, cotton yarn, scissors and a yarn needle. Make a gauge swatch, follow the steps in order, and check your stitch count after each row. The free tank top pattern is a good place to start.`,
+    answer: `You can make your first crochet top once you know chain, single crochet and double crochet. You need a hook, cotton yarn, scissors and a yarn needle. Make a gauge swatch, follow the steps in order, and check your stitch count after each row. A tank top is a good place to start.`,
     byline: BY,
     authorName: AUTHOR,
     linkToPatternAtTop: true,
@@ -529,7 +494,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
     faq: [
       {
         q: `How long does a first crochet top take?`,
-        a: `About [PLACEHOLDER] hours for an experienced beginner, longer for a first project. Plan one to two weekends.`,
+        a: `It depends on your size, your yarn and your speed. Plan one to two weekends.`,
       },
       {
         q: `Do I need special tools?`,
@@ -540,7 +505,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
         a: `A tank top. See [tank vs crop vs halter](${TANK}).`,
       },
     ],
-    related: [{ label: `Get the easy crochet top pattern`, href: PATTERN_PATH }],
+    related: [{ label: `Easy crochet top: get ready to make it`, href: PATTERN_PATH }],
   },
   {
     kind: "guide",
@@ -553,7 +518,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
     h1: `How to fix a crochet top that is too big or too small`,
     eyebrow: `Guide`,
     answer: `If a crochet top is too tight, go up one hook size and check your gauge. If it is too loose, go down one hook size. If it is too long, undo the last few rows and work fewer body rows. Most fit problems come from gauge, so check that first before changing the pattern.`,
-    byline: `By ${AUTHOR}, Meemi Art designer. Fixes tested on the Meemi Art test top.`,
+    byline: BY,
     authorName: AUTHOR,
     linkToPatternAtTop: true,
     sections: [
@@ -564,7 +529,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
             type: "ul",
             items: [
               `Go up one hook size, then check the gauge again`,
-              `Lengthen the straps by [PLACEHOLDER] chains`,
+              `Lengthen the straps by a few chains at a time, trying the top on as you go`,
               `Add one row above the bust only if the pattern allows it`,
             ],
           },
@@ -578,7 +543,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
             type: "ul",
             items: [
               `Go down one hook size`,
-              `Work the bust band with one fewer stitch per repeat [PLACEHOLDER: confirm for each pattern]`,
+              `Work the bust band with one fewer stitch per repeat, if your pattern allows it`,
               `Shorten the straps`,
             ],
           },
@@ -606,19 +571,19 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
         a: `Usually your gauge is looser than the pattern. Make a swatch and change the hook size.`,
       },
     ],
-    related: [{ label: `Easy crochet top pattern`, href: PATTERN_PATH }],
+    related: [patternLink],
   },
   {
     kind: "guide",
     slug: "plus-size-crochet-top-guide",
     cover: { file: `cover-plus-size-crochet-top-guide.png`, alt: `Crochet top with a heart and size tag` },
     path: PLUS,
-    seoTitle: `Plus Size Crochet Top Guide and Free Pattern | Meemi Art`,
-    metaDescription: `How to choose a plus size crochet top, with fit tips, a size guide and a free pattern to start with.`,
+    seoTitle: `Plus Size Crochet Top Guide: Fit and Size Chart | Meemi Art`,
+    metaDescription: `How to choose a plus size crochet top, with fit tips, how much ease to add and a standard size chart from 2X to 5X.`,
     status: "draft",
     h1: `Plus size crochet top guide`,
     eyebrow: `Guide`,
-    answer: `A plus size crochet top fits best when you measure the fullest part of your bust and hips, add [PLACEHOLDER] inches of ease, and choose a size from a chart that includes plus sizes. Most patterns stop at XL, so check the size range before you buy. Make a gauge swatch, because a plus size top uses more yarn and more stitches per row.`,
+    answer: `A plus size crochet top fits best when you measure the fullest part of your bust and hips, add 4 to 6 inches of ease for a relaxed fit, and choose a size from a chart that includes plus sizes. Most patterns stop at XL, so check the size range before you buy. Make a gauge swatch, because a plus size top uses more yarn and more stitches per row.`,
     byline: BY,
     authorName: AUTHOR,
     linkToPatternAtTop: true,
@@ -628,7 +593,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
         blocks: [
           {
             type: "p",
-            text: `Anyone looking for a crochet top in sizes beyond the standard chart. Meemi Art's free pattern goes up to [PLACEHOLDER: largest size tested].`,
+            text: `Anyone looking for a crochet top in sizes beyond the standard chart.`,
           },
         ],
       },
@@ -637,13 +602,18 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
         blocks: [
           {
             type: "table",
-            caption: `Plus size crochet top sizes 1X to 3X with bust, hips, length and hook size`,
-            columns: [`Size`, `Bust (in)`, `Hips (in)`, `Length (in)`, `Hook (mm)`],
+            caption: `Standard women's body measurements for sizes 2X to 5X, from the Craft Yarn Council`,
+            columns: [`Size`, `Bust (in)`, `Hips (in)`],
             rows: [
-              [`1X`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`],
-              [`2X`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`],
-              [`3X`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`, `[PLACEHOLDER]`],
+              [`2X`, `48 to 50`, `52 to 53`],
+              [`3X`, `52 to 54`, `54 to 55`],
+              [`4X`, `56 to 58`, `56 to 57`],
+              [`5X`, `60 to 62`, `61 to 62`],
             ],
+          },
+          {
+            type: "p",
+            text: `These are body measurements, not the size of the finished top. Add your ease to them. Sizes differ between designers, so always use the chart in your own pattern.`,
           },
         ],
       },
@@ -665,7 +635,7 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
         blocks: [
           {
             type: "p",
-            text: `A plus size top uses about [PLACEHOLDER] percent more yarn than the smallest size. [PLACEHOLDER: yardage per size from the test top.]`,
+            text: `A plus size top uses more yarn than a smaller size of the same pattern. Look for the amount listed for your size, not the amount for the smallest size.`,
           },
         ],
       },
@@ -677,18 +647,12 @@ export const CROCHET_TOP_GUIDES: CrochetTopGuide[] = [
         a: `Choose the size that matches your bust measurement plus 4 to 6 inches of ease for a relaxed fit.`,
       },
       {
-        q: `Is there a free plus size crochet top pattern?`,
-        a: `[PLACEHOLDER: link to the free plus size pattern once published.]`,
-      },
-      {
         q: `Does a plus size crochet top use more yarn?`,
-        a: `Yes. [PLACEHOLDER: yardage numbers.]`,
+        a: `Yes. Check the amount listed for your size before you buy yarn.`,
       },
     ],
-    related: [
-      { label: `How to choose a crochet top size`, href: SIZE },
-      { label: `Crochet top pattern`, href: PATTERN_PATH },
-    ],
+    sources: [CYC_SIZES],
+    related: [{ label: `How to choose a crochet top size`, href: SIZE }, patternLink],
   },
 ];
 
@@ -697,19 +661,25 @@ export const CROCHET_TOP_HUB: CrochetTopHub = {
   slug: "crochet-tops",
   cover: { file: `cover-crochet-tops-hub.png`, alt: `Loop the yarn ball with a crochet top and flower` },
   path: HUB,
-  seoTitle: `Free Crochet Top Patterns for Summer | Meemi Art`,
-  metaDescription: `Free crochet top patterns for beginners and beyond: tank, crop, halter and plus size tops, with size guides and yarn tips.`,
+  seoTitle: `Crochet Tops: Guides for Beginners | Meemi Art`,
+  metaDescription: `Make your first crochet top. Compare tank, crop and halter tops, choose your size and yarn, and fix the fit.`,
   status: "draft",
-  h1: `Free crochet top patterns`,
-  intro: `[PLACEHOLDER: write after the main pattern is final.]`,
+  h1: `Crochet tops`,
+  intro: `Make a top you are proud to wear. Start by picking a style, then choose your size and yarn. These free guides take you one step at a time.`,
   sections: [
     {
       title: `Beginner tops`,
       links: [patternLink, { label: `Beginner crochet top: your first project`, href: BEGINNER }],
     },
-    { title: `Tank tops`, links: [{ label: `Crochet tank top vs crop top vs halter top`, href: TANK }] },
-    { title: `Crop tops`, links: [{ label: `Crochet tank top vs crop top vs halter top`, href: TANK }] },
-    { title: `Halter tops`, links: [{ label: `Crochet tank top vs crop top vs halter top`, href: TANK }] },
+    { title: `Pick a style`, links: [{ label: `Crochet tank top vs crop top vs halter top`, href: TANK }] },
+    {
+      title: `Size, yarn and fit`,
+      links: [
+        { label: `How to choose a crochet top size`, href: SIZE },
+        { label: `Best yarn for crochet tops`, href: YARN },
+        { label: `How to fix a crochet top that is too big or too small`, href: FIT },
+      ],
+    },
     { title: `Plus size tops`, links: [{ label: `Plus size crochet top guide`, href: PLUS }] },
   ],
 };

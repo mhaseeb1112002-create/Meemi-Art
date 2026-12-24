@@ -170,7 +170,9 @@ check("a live page must have an updated date", CROCHET_TOP_PAGES.every((p) => p.
 check("titles end in the brand", CROCHET_TOP_PAGES.every((p) => p.seoTitle.endsWith("| Meemi Art")));
 const plus = CROCHET_TOP_GUIDES.find((g) => g.slug === "plus-size-crochet-top-guide")!;
 const plusLd = guideJsonLd(plus);
-check("FAQ schema holds back answers with a placeholder", plusLd.faq?.mainEntity.length === 1, String(plusLd.faq?.mainEntity.length));
+const plusHeld = guideJsonLd({ ...plus, faq: [{ q: "Done?", a: "Yes." }, { q: "Open?", a: "[PLACEHOLDER]" }] });
+check("FAQ schema holds back answers with a placeholder", plusHeld.faq?.mainEntity.length === 1, String(plusHeld.faq?.mainEntity.length));
+check("no crochet top page shows a placeholder", CROCHET_TOP_PAGES.every((p) => openPlaceholders(p).length === 0), CROCHET_TOP_PAGES.flatMap((p) => openPlaceholders(p)).join());
 check("every guide names Mina Hart as author", CROCHET_TOP_GUIDES.every((g) => g.authorName === "Mina Hart" && g.byline.startsWith("By Mina Hart, Meemi Art designer.")));
 check("Article has no dateModified until the page has a date", !("dateModified" in plusLd.article));
 const dated = guideJsonLd({ ...plus, updated: "2026-12-03" });

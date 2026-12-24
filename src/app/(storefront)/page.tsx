@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   // are the SEO copy as supplied, used verbatim.
   title: { absolute: "Crochet Patterns for Beginners | Meemi Art" },
   description:
-    "Easy crochet patterns with photos for every round, test-crocheted before they go live. Christmas, dog and beginner patterns with instant PDF download.",
+    "Easy crochet patterns for beginners, test-crocheted before they go live, plus Canva wedding website templates. Instant download.",
   alternates: { canonical: "/" },
 };
 
