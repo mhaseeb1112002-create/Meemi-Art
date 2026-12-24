@@ -4,6 +4,7 @@ import { PUBLIC_REVIEW } from "@/lib/queries/review-visibility";
 
 import { cache } from "react";
 
+import { cachedRead } from "@/lib/catalogue-cache";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth-guards";
 import { commerceConfig } from "@/lib/config";
@@ -65,6 +66,14 @@ const cardSelect = {
 } satisfies Prisma.ProductSelect;
 
 type RawCardProduct = Prisma.ProductGetPayload<{ select: typeof cardSelect }>;
+
+/** Cards for a rail or a page of the listing. Same for every visitor; the
+ *  wishlist mark is added afterwards, per request. */
+const readCards = cachedRead(
+  "cards",
+  (query: Omit<Prisma.ProductFindManyArgs, "select" | "include">): Promise<RawCardProduct[]> =>
+    prisma.product.findMany({ ...query, select: cardSelect }),
+);
 
 /** Ids of the current user's wishlisted products, or an empty set when signed out. */
 const getWishlistedIds = cache(async (): Promise<Set<string>> => {
@@ -141,6 +150,28 @@ function buildOrderBy(sort: ProductFilters["sort"]): Prisma.ProductOrderByWithRe
   }
 }
 
+/** The numbers around a listing: how many, which brands, what price range. */
+const readListingFacts = cachedRead(
+  "listing-facts",
+  async (where: Prisma.ProductWhereInput, categoryWhere: Prisma.ProductWhereInput) => {
+    const [total, brandGroups, priceAgg] = await Promise.all([
+      prisma.product.count({ where }),
+      prisma.product.groupBy({
+        by: ["brand"],
+        where: { ...where, brand: undefined },
+        _count: { brand: true },
+        orderBy: { brand: "asc" },
+      }),
+      prisma.product.aggregate({
+        where: { isActive: true, ...categoryWhere },
+        _min: { priceCents: true },
+        _max: { priceCents: true },
+      }),
+    ]);
+    return { total, brandGroups, priceAgg };
+  },
+);
+
 /**
  * Server-side product search and filtering.
  *
@@ -207,28 +238,12 @@ export async function listProducts(
   const take = commerceConfig.productsPerPage;
   const skip = (filters.page - 1) * take;
 
-  const [rows, total, brandGroups, priceAgg, wishlisted] = await Promise.all([
-    prisma.product.findMany({
-      where,
-      select: cardSelect,
-      orderBy: buildOrderBy(filters.sort),
-      take,
-      skip,
-    }),
-    prisma.product.count({ where }),
-    prisma.product.groupBy({
-      by: ["brand"],
-      where: { ...where, brand: undefined },
-      _count: { brand: true },
-      orderBy: { brand: "asc" },
-    }),
-    prisma.product.aggregate({
-      where: { isActive: true, ...categoryWhere },
-      _min: { priceCents: true },
-      _max: { priceCents: true },
-    }),
+  const [rows, facts, wishlisted] = await Promise.all([
+    readCards({ where, orderBy: buildOrderBy(filters.sort), take, skip }),
+    readListingFacts(where, categoryWhere),
     getWishlistedIds(),
   ]);
+  const { total, brandGroups, priceAgg } = facts;
 
   return {
     products: rows.map((row) => toCard(row, wishlisted)),
@@ -249,9 +264,8 @@ export async function listProducts(
 /** Most recently added pieces, for the New Arrivals rail. */
 export async function getNewArrivals(limit = 4): Promise<ProductCardData[]> {
   const [rows, wishlisted] = await Promise.all([
-    prisma.product.findMany({
+    readCards({
       where: { isActive: true, asset: { isNot: null } },
-      select: cardSelect,
       orderBy: { createdAt: "desc" },
       take: limit,
     }),
@@ -261,11 +275,7 @@ export async function getNewArrivals(limit = 4): Promise<ProductCardData[]> {
   return rows.map((row) => toCard(row, wishlisted));
 }
 
-/**
- * Best sellers by units actually sold, excluding cancelled orders. Falls back
- * to top-rated products when there is no order history yet.
- */
-export async function getBestSellers(limit = 4): Promise<ProductCardData[]> {
+const readBestSellerIds = cachedRead("best-seller-ids", async (limit: number) => {
   const grouped = await prisma.orderItem.groupBy({
     by: ["productId"],
     where: { order: { status: { not: "CANCELLED" } }, productId: { not: null } },
@@ -273,14 +283,20 @@ export async function getBestSellers(limit = 4): Promise<ProductCardData[]> {
     orderBy: { _sum: { quantity: "desc" } },
     take: limit,
   });
+  return grouped.map((row) => row.productId).filter((id): id is string => Boolean(id));
+});
 
-  const ids = grouped.map((row) => row.productId).filter((id): id is string => Boolean(id));
+/**
+ * Best sellers by units actually sold, excluding cancelled orders. Falls back
+ * to top-rated products when there is no order history yet.
+ */
+export async function getBestSellers(limit = 4): Promise<ProductCardData[]> {
+  const ids = await readBestSellerIds(limit);
 
   if (ids.length === 0) {
     const [rows, wishlisted] = await Promise.all([
-      prisma.product.findMany({
+      readCards({
         where: { isActive: true },
-        select: cardSelect,
         orderBy: [{ ratingAvg: "desc" }, { reviewCount: "desc" }],
         take: limit,
       }),
@@ -290,9 +306,8 @@ export async function getBestSellers(limit = 4): Promise<ProductCardData[]> {
   }
 
   const [rows, wishlisted] = await Promise.all([
-    prisma.product.findMany({
+    readCards({
       where: { isActive: true, id: { in: ids } },
-      select: cardSelect,
     }),
     getWishlistedIds(),
   ]);
@@ -315,7 +330,7 @@ const SHOP_MENU_NEW_DAYS = 30;
  * active product with a downloadable file — so the menu never promises a
  * product the shopper cannot open.
  */
-export const getShopMenuHighlights = cache(async () => {
+export const getShopMenuHighlights = cache(cachedRead("menu-highlights", async () => {
   const listed = { isActive: true, asset: { isNot: null } } satisfies Prisma.ProductWhereInput;
   const since = new Date(Date.now() - SHOP_MENU_NEW_DAYS * 24 * 60 * 60 * 1000);
 
@@ -346,13 +361,12 @@ export const getShopMenuHighlights = cache(async () => {
         }
       : null,
   };
-});
+}));
 
 export async function getFeaturedProducts(limit = 4): Promise<ProductCardData[]> {
   const [rows, wishlisted] = await Promise.all([
-    prisma.product.findMany({
+    readCards({
       where: { isActive: true, featured: true },
-      select: cardSelect,
       orderBy: { createdAt: "desc" },
       take: limit,
     }),
@@ -368,9 +382,8 @@ export async function getNewestInCategory(
   limit = 3,
 ): Promise<ProductCardData[]> {
   const [rows, wishlisted] = await Promise.all([
-    prisma.product.findMany({
+    readCards({
       where: { isActive: true, category: { slug: categorySlug } },
-      select: cardSelect,
       orderBy: { createdAt: "desc" },
       take: limit,
     }),
@@ -386,9 +399,8 @@ export async function getRelatedProducts(
   limit = 4,
 ): Promise<ProductCardData[]> {
   const [rows, wishlisted] = await Promise.all([
-    prisma.product.findMany({
+    readCards({
       where: { isActive: true, categoryId, id: { not: productId } },
-      select: cardSelect,
       orderBy: [{ ratingAvg: "desc" }, { reviewCount: "desc" }],
       take: limit,
     }),
@@ -402,9 +414,8 @@ export async function getProductsBySlugs(slugs: string[]): Promise<ProductCardDa
   if (slugs.length === 0) return [];
 
   const [rows, wishlisted] = await Promise.all([
-    prisma.product.findMany({
+    readCards({
       where: { isActive: true, slug: { in: slugs } },
-      select: cardSelect,
     }),
     getWishlistedIds(),
   ]);
@@ -462,8 +473,8 @@ export async function searchSuggestions(query: string, limit = 6) {
 
 // --------------------------------------------------------------- detail
 
-export const getProductBySlug = cache(async (slug: string) => {
-  const product = await prisma.product.findUnique({
+const readProduct = cachedRead("product", (slug: string) =>
+  prisma.product.findUnique({
     where: { slug },
     include: {
       category: { select: { id: true, name: true, slug: true } },
@@ -483,7 +494,11 @@ export const getProductBySlug = cache(async (slug: string) => {
         include: { user: { select: { name: true, image: true } } },
       },
     },
-  });
+  }),
+);
+
+export const getProductBySlug = cache(async (slug: string) => {
+  const product = await readProduct(slug);
 
   if (!product || !product.isActive) return null;
 

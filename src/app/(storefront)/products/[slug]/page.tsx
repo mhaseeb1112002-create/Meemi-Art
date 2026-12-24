@@ -13,7 +13,6 @@ import { MeemiGuideLoader } from "@/components/product/meemi/meemi-guide-loader"
 import { ProductViewBeacon } from "@/components/product/product-view-beacon";
 import { isAssistantConfigured } from "@/lib/ai/client";
 import { meemiFactsFor } from "@/lib/meemi/facts";
-import { Reveal } from "@/components/motion/reveal";
 import {
   getProductBySlug,
   getRelatedProducts,
@@ -108,20 +107,20 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
   // One query for every card on the page plus the product itself, rather than
   // one per card.
-  const soldCounts = await getSoldCounts([
-    product.id,
-    ...related.map((item) => item.id),
-    ...popular.map((item) => item.id),
+  const [soldCounts, viewer, verifiedReviewerIds] = await Promise.all([
+    getSoldCounts([
+      product.id,
+      ...related.map((item) => item.id),
+      ...popular.map((item) => item.id),
+    ]),
+    getCurrentUser(),
+    // Which of the reviewers actually bought this product. Read-only.
+    getVerifiedReviewerIds(
+      product.id,
+      product.reviews.map((review) => review.userId),
+    ),
   ]);
   const soldCount = soldCounts.get(product.id) ?? 0;
-
-  // Who wrote each review, and which of them actually bought this product.
-  // Both read-only; nothing here grants anything.
-  const viewer = await getCurrentUser();
-  const verifiedReviewerIds = await getVerifiedReviewerIds(
-    product.id,
-    product.reviews.map((review) => review.userId),
-  );
 
   /**
    * May the reader review this, and have they already?
@@ -216,9 +215,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         />
 
         <div className="mt-4 grid items-start gap-7 [&>*]:min-w-0 lg:mt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-x-14">
-          {/* Above the fold, so it animates on mount rather than paying for a
-              viewport observer that would fire immediately. */}
-          <Reveal variant="in" onMount className="lg:sticky lg:top-24">
+          {/* Not a Reveal: that hides the photo until every script has loaded. */}
+          <div className="lg:sticky lg:top-24">
             <PdpGallery
               images={product.images}
               // Gallery-only. The video never feeds the JSON-LD `image`, the
@@ -229,7 +227,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               productName={displayName}
               isWishlisted={product.isWishlisted}
             />
-          </Reveal>
+          </div>
 
           <div className="flex flex-col gap-6 lg:gap-7">
             <PdpHead

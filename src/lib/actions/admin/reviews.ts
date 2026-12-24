@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 
+import { refreshCatalogue } from "@/lib/catalogue-cache";
+
 import { prisma } from "@/lib/prisma";
 import { syncProductRating } from "@/lib/queries/reviews";
 import { getAdminOrNull, type SessionUser } from "@/lib/auth-guards";
@@ -37,6 +39,7 @@ async function adminOrDenied(): Promise<
 
 /** Paths that show review content, revalidated together after any decision. */
 function revalidateReview(productSlug: string) {
+  refreshCatalogue();
   revalidatePath("/admin/reviews");
   revalidatePath(`/products/${productSlug}`);
   revalidatePath("/");
@@ -206,9 +209,11 @@ export async function moderateReviews(
       meta: { count: result.count, status },
     });
 
+    refreshCatalogue();
     revalidatePath("/admin/reviews");
     revalidatePath("/");
     for (const slug of new Set(reviews.map((review) => review.product.slug))) {
+      refreshCatalogue();
       revalidatePath(`/products/${slug}`);
     }
 
@@ -288,6 +293,7 @@ export async function resyncAllRatings(): Promise<AdminResult<{ updated: number 
       meta: { products: products.length },
     });
 
+    refreshCatalogue();
     revalidatePath("/admin/reviews");
     revalidatePath("/shop");
     return {

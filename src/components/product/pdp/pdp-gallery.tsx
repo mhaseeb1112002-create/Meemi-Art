@@ -71,7 +71,9 @@ export function PdpGallery({
   const [index, setIndex] = useState(0);
   const [copied, setCopied] = useState(false);
   const [zoomed, setZoomed] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  // The first picture starts visible. Hidden, it could only appear once every
+  // script had loaded, long after a phone had the picture itself.
+  const [loaded, setLoaded] = useState(images.length > 0);
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 

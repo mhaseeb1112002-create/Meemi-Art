@@ -93,6 +93,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className="h-full"
     >
       <head>
+        {/* The two faces every page uses, fetched beside the stylesheet
+            instead of after it. */}
+        <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/*
           Google AdSense site verification.
 
