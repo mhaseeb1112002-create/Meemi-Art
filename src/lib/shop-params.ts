@@ -34,12 +34,47 @@ export function parseFilters(raw: RawSearchParams): ProductFilters {
 }
 
 /**
+ * The page number when the URL is plain pagination, otherwise null.
+ *
+ * Page 2 of a list holds products that page 1 does not, so search engines have
+ * to be able to read it. Filters and sorts only rearrange the same products and
+ * stay out of the index; a page number combined with one of those does too.
+ */
+export function plainPageNumber(raw: RawSearchParams): number | null {
+  const { page, ...rest } = raw;
+  const value = first(page);
+  if (!value || !/^[1-9]\d{0,3}$/.test(value)) return null;
+  if (isFacetedView(rest) || first(rest.category)) return null;
+  return Number(value);
+}
+
+/**
+ * What a list page tells search engines: its own address, and whether to index.
+ *
+ * Google asks for a separate canonical on each page of a sequence rather than
+ * pointing them all at page 1. A page past the end of the list is empty, so it
+ * is kept out.
+ */
+export function listingSeo(
+  raw: RawSearchParams,
+  path: string,
+  pageCount: number,
+): { canonical: string; index: boolean; page: number } {
+  const page = plainPageNumber(raw);
+  if (page === null) return { canonical: path, index: !isFacetedView(raw), page: 1 };
+  if (page === 1) return { canonical: path, index: true, page: 1 };
+  if (page > pageCount) return { canonical: path, index: false, page: 1 };
+  return { canonical: `${path}?page=${page}`, index: true, page };
+}
+
+/**
  * True when the URL carries filter, sort or page state.
  *
  * Faceted combinations multiply fast — colour × price × rating × sort would
  * generate thousands of near-duplicate URLs. Views like this keep their
  * canonical pointed at the clean category or shop page rather than competing
- * with it, and are excluded from the sitemap.
+ * with it, and are excluded from the sitemap. Plain page numbers are the
+ * exception: see `listingSeo`.
  */
 export function isFacetedView(raw: RawSearchParams): boolean {
   const facets = ["q", "brand", "minPrice", "maxPrice", "rating", "skill", "sort", "page"];

@@ -118,6 +118,8 @@ const GUIDE_PICKS = [
   "crochet-dog-coat-pattern-pdf",
   "crochet-paw-scarf-pattern-pdf-knit-plaid-scarf-with-crochet-paw-ends-cat-dog",
   "winter-woodland-reindeer-crochet-pattern",
+  "pumpkin-pet-beret-crochet-pattern-pdf",
+  "crochet-christmas-ornament-pattern-bundle-pdf-meemi-art",
 ];
 
 /**
@@ -125,8 +127,11 @@ const GUIDE_PICKS = [
  *
  * Used by pages whose subject is general — hook sizes, yarn weights — so the
  * reader still has somewhere to go, without pretending the match is targeted.
+ *
+ * `from` starts further down the list and wraps round, so two guides can offer
+ * different patterns and every pick is linked from somewhere.
  */
-export async function featuredProducts(take = 3): Promise<LinkedProduct[]> {
+export async function featuredProducts(take = 3, from = 0): Promise<LinkedProduct[]> {
   const picked = await prisma.product.findMany({
     where: { isActive: true, asset: { isNot: null }, slug: { in: GUIDE_PICKS } },
     select: {
@@ -138,8 +143,10 @@ export async function featuredProducts(take = 3): Promise<LinkedProduct[]> {
       difficulty: { select: { techniques: true } },
     },
   });
+  const turn = (slug: string) =>
+    (GUIDE_PICKS.indexOf(slug) - from + GUIDE_PICKS.length) % GUIDE_PICKS.length;
   const products = picked
-    .sort((a, b) => GUIDE_PICKS.indexOf(a.slug) - GUIDE_PICKS.indexOf(b.slug))
+    .sort((a, b) => turn(a.slug) - turn(b.slug))
     .slice(0, take);
 
   return products.map((product) => ({

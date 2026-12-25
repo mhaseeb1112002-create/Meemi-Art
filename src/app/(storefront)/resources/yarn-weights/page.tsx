@@ -32,7 +32,7 @@ export const metadata = learnMetadata({
  * shops.
  */
 export default async function YarnWeightsPage() {
-  const patterns = await featuredProducts();
+  const patterns = await featuredProducts(3, 3);
 
   return (
     <LearnPage

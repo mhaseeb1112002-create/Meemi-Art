@@ -25,7 +25,8 @@ import { getPriceChipKeys, getSkillIndex, parseSkill } from "@/lib/queries/categ
 import { listProducts } from "@/lib/queries/products";
 import {
   buildBaseQuery,
-  isFacetedView,
+  listingSeo,
+  plainPageNumber,
   parseFilters,
   type RawSearchParams,
 } from "@/lib/shop-params";
@@ -98,8 +99,8 @@ function leadFor(data: CategoryPageData) {
 /**
  * Metadata for `/c/[category]` and `/c/[category]/[sub]`.
  *
- * The canonical is always the clean path, so filter, sort and page variants
- * consolidate there rather than competing with it. Those variants, and a
+ * Filter and sort variants consolidate on the clean path rather than competing
+ * with it; each further page keeps its own address. Those variants, and a
  * category with nothing listed — an under-construction page, however politely
  * worded — are kept out of the index; `follow` stays on so a crawler still
  * reaches the header and footer from them. The empty rule reads the live
@@ -118,21 +119,37 @@ export async function categoryMetadata(
   }
 
   const { data } = lookup;
-  const title = data.sub
-    ? `${data.sub.name} — ${data.category.name}`
-    : data.category.name;
   const path = pathFor({ slug: data.category.slug, sub: data.sub?.slug });
+  // Same slugs the listing below reads, so "past the end" means the same thing.
+  const pageCount =
+    (plainPageNumber(raw) ?? 1) > 1
+      ? (
+          await listProducts(
+            { ...parseFilters(raw), category: undefined },
+            { categorySlugs: data.listingSlugs },
+          )
+        ).pageCount
+      : 1;
+  const seo = listingSeo(raw, path, pageCount);
+  const name = data.sub
+    ? `${data.sub.name} — ${data.category.name}`
+    : (shopCategoryFor(data.category.slug)?.searchTitle ?? data.category.name);
+  const title = seo.page > 1 ? `${name}, page ${seo.page}` : name;
   const description =
     (data.sub?.description ?? data.category.description)?.trim() ||
     (data.currentCount > 0
       ? `${countLabel(data.currentCount, data.category.slug)} from ${siteConfig.name}. Download right away.`
       : `${title} from ${siteConfig.name} — coming soon.`);
-  const indexable = !isFacetedView(raw) && data.currentCount > 0;
+  const indexable = seo.index && data.currentCount > 0;
+  // A category without its own picture shares the shop's card, not nothing.
+  const image = data.category.image
+    ? { url: data.category.image, alt: data.category.name }
+    : { url: siteConfig.ogImage, alt: siteConfig.name };
 
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: seo.canonical },
     robots: indexable
       ? { index: true, follow: true }
       : { index: false, follow: true },
@@ -141,16 +158,14 @@ export async function categoryMetadata(
       siteName: siteConfig.name,
       title: `${title} | ${siteConfig.name}`,
       description,
-      url: `${siteConfig.url}${path}`,
-      images: data.category.image
-        ? [{ url: data.category.image, alt: data.category.name }]
-        : undefined,
+      url: `${siteConfig.url}${seo.canonical}`,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${siteConfig.name}`,
       description,
-      images: data.category.image ? [data.category.image] : undefined,
+      images: [image.url],
     },
   };
 }

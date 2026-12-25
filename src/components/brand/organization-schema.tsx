@@ -51,6 +51,12 @@ export function OrganizationSchema() {
     },
     image: { "@id": `${siteConfig.url}/#logo` },
     email: siteConfig.email,
+    // The page itself, not a summary: refunds here depend on what went wrong,
+    // which the fixed policy types cannot say.
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      merchantReturnLink: `${siteConfig.url}/refunds`,
+    },
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 

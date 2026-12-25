@@ -18,6 +18,7 @@ import { isCategoryHidden, isCategoryShown } from "../src/lib/shop-categories";
 import { PAGE_DATES, formatPageDate } from "../src/lib/content/page-dates";
 
 import { firstText, plainText, productMetaDescription, stripBrandSuffix, truncate } from "../src/lib/seo/text";
+import { listingSeo } from "../src/lib/shop-params";
 import { MERGED_PAGES, REMOVED_PATHS, isMergedAway, MERGED_TUTORIAL_SLUGS, withCurrentLinks, removedPageDestination } from "../src/lib/seo/redirects";
 import { marketplaceProfiles } from "../src/lib/social";
 import { parseInline, placeholdersIn } from "../src/lib/seo/inline";
@@ -284,6 +285,21 @@ const etsyLink = readFileSync("src/components/content/etsy-pdf-link.tsx", "utf8"
 check("the Etsy button sends pattern_get_click with button etsy", etsyLink.includes("pattern_get_click") && etsyLink.includes("button: \"etsy\"") && !etsyLink.includes("etsy_pdf_click"));
 const demoLink = readFileSync("src/components/product/pdp/pdp-demo-link.tsx", "utf8");
 check("the demo button opens a new tab safely and sends demo_click", demoLink.includes("target=\"_blank\"") && demoLink.includes("noopener noreferrer") && demoLink.includes("demo_click"));
+
+console.log("list pages");
+const seoOf = (raw: Record<string, string>, pages = 2) => {
+  const s = listingSeo(raw, "/shop", pages);
+  return `${s.canonical} ${s.index ? "index" : "noindex"}`;
+};
+check("page 1 is the clean address", seoOf({}) === "/shop index" && seoOf({ page: "1" }) === "/shop index");
+check("page 2 keeps its own address and is indexed", seoOf({ page: "2" }) === "/shop?page=2 index");
+check("a page past the end is not indexed", seoOf({ page: "9" }) === "/shop noindex");
+check("a nonsense page is not indexed", seoOf({ page: "abc" }) === "/shop noindex");
+check("a sort or filter is not indexed", seoOf({ sort: "price-asc" }) === "/shop noindex");
+check("a filtered page 2 is not indexed", seoOf({ sort: "price-asc", page: "2" }) === "/shop noindex");
+check("a category filter with page 2 is not indexed", seoOf({ category: "x", page: "2" }) === "/shop noindex");
+const orgSrc = readFileSync("src/components/brand/organization-schema.tsx", "utf8");
+check("the refund policy page is named in the shop's details", orgSrc.includes("merchantReturnLink: `${siteConfig.url}/refunds`"));
 
 console.log("source checks");
 const hero = readFileSync("src/components/home/plum/plum-hero.tsx", "utf8");
