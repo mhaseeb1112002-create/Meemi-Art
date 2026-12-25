@@ -18,6 +18,7 @@ import { isCategoryHidden, isCategoryShown } from "../src/lib/shop-categories";
 import { PAGE_DATES, formatPageDate } from "../src/lib/content/page-dates";
 
 import { firstText, plainText, productMetaDescription, stripBrandSuffix, truncate } from "../src/lib/seo/text";
+import { HOME_PICKS, picksFirst } from "../src/lib/home-picks";
 import { listingSeo } from "../src/lib/shop-params";
 import { MERGED_PAGES, REMOVED_PATHS, isMergedAway, MERGED_TUTORIAL_SLUGS, withCurrentLinks, removedPageDestination } from "../src/lib/seo/redirects";
 import { marketplaceProfiles } from "../src/lib/social";
@@ -300,6 +301,15 @@ check("a filtered page 2 is not indexed", seoOf({ sort: "price-asc", page: "2" }
 check("a category filter with page 2 is not indexed", seoOf({ category: "x", page: "2" }) === "/shop noindex");
 const orgSrc = readFileSync("src/components/brand/organization-schema.tsx", "utf8");
 check("the refund policy page is named in the shop's details", orgSrc.includes("merchantReturnLink: `${siteConfig.url}/refunds`"));
+
+console.log("homepage picks");
+const pick = (id: string) => ({ id });
+check("the homepage leads with four different products", HOME_PICKS.length === 4 && new Set(HOME_PICKS).size === 4);
+check(
+  "picks come first and nothing is shown twice",
+  picksFirst([pick("b"), pick("c")], [pick("a"), pick("b"), pick("d")]).map((p) => p.id).join("") === "bcad",
+);
+check("with no picks the newest products show", picksFirst([], [pick("a")]).length === 1);
 
 console.log("source checks");
 const hero = readFileSync("src/components/home/plum/plum-hero.tsx", "utf8");
