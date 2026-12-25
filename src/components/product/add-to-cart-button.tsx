@@ -7,6 +7,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { addToCart } from "@/lib/actions/cart";
+import { trackShop } from "@/lib/gtag";
 import { useCartUI } from "@/lib/stores/cart-ui";
 import { cn } from "@/lib/utils";
 import type { VariantProps } from "class-variance-authority";
@@ -55,6 +56,7 @@ export function AddToCartButton({
       }
 
       setCount(result.data.itemCount);
+      if (result.data.added) trackShop("add_to_cart", [result.data.added]);
       setJustAdded(true);
       window.setTimeout(() => setJustAdded(false), 1600);
 

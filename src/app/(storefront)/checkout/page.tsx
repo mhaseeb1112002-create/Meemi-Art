@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Lock } from "lucide-react";
 
+import { TrackShopView } from "@/components/analytics/track-shop-view";
 import { CheckoutSteps } from "@/components/checkout/checkout-steps";
 import { CheckoutForm } from "@/components/checkout/checkout-form";
 import { getCartWithCoupon } from "@/lib/cart/cart-service";
@@ -45,6 +46,16 @@ export default async function CheckoutPage() {
 
   return (
     <div data-fill data-quiet-footer className="font-figtree flex min-h-full flex-col bg-pl-page text-pl-text">
+      <TrackShopView
+        name="begin_checkout"
+        items={cart.lines.map((line) => ({
+          slug: line.slug,
+          name: line.name,
+          priceCents: line.unitPriceCents,
+          quantity: line.quantity,
+        }))}
+        valueCents={cart.totals.totalCents}
+      />
       {/* Context bar. The header above says "Meemi Art"; this says "you are
           paying now, and here is the way back". */}
       <div className="border-b border-pl-line bg-pl-surface">

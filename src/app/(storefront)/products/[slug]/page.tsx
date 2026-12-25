@@ -10,6 +10,7 @@ import { PdpProjects } from "@/components/product/pdp/pdp-projects";
 import { PdpLearn } from "@/components/product/pdp/pdp-learn";
 import { RecentlyViewed } from "@/components/product/recently-viewed";
 import { MeemiGuideLoader } from "@/components/product/meemi/meemi-guide-loader";
+import { TrackShopView } from "@/components/analytics/track-shop-view";
 import { ProductViewBeacon } from "@/components/product/product-view-beacon";
 import { isAssistantConfigured } from "@/lib/ai/client";
 import { meemiFactsFor } from "@/lib/meemi/facts";
@@ -320,6 +321,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       {/* Counts the view once the page is really seen. Renders nothing, sets no
           cookie; see `lib/analytics/product-views.ts`. */}
+      <TrackShopView
+        name="view_item"
+        items={[{ slug: product.slug, name: product.name, priceCents: product.priceCents }]}
+      />
       <ProductViewBeacon productId={product.id} />
     </>
   );

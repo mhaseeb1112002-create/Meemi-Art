@@ -15,6 +15,22 @@ export function isAdminPath(pathname: string | null): boolean {
 }
 
 /**
+ * Pages whose address carries something private: the shopper's email, or a
+ * one-time token. GA4 records page addresses, and Google's own rules forbid
+ * sending it personal details, so these are never measured.
+ */
+export function isPrivatePath(pathname: string | null): boolean {
+  return ["/verify-email", "/reset-password"].some(
+    (path) => pathname === path || (pathname?.startsWith(`${path}/`) ?? false),
+  );
+}
+
+/** The live shop. Previews and a developer's own machine are not visitors. */
+export function isLiveHost(hostname: string): boolean {
+  return hostname === "meemiart.com" || hostname.endsWith(".meemiart.com");
+}
+
+/**
  * The Google Analytics 4 tag, for customer-facing pages only.
  *
  * Rendered once, from the root layout. It is the standard gtag snippet loaded
@@ -34,13 +50,13 @@ export function isAdminPath(pathname: string | null): boolean {
  */
 export function GoogleAnalytics() {
   const pathname = usePathname();
-  const admin = isAdminPath(pathname);
+  const unmeasured = isAdminPath(pathname) || isPrivatePath(pathname);
 
   if (typeof window !== "undefined") {
-    setAnalyticsDisabled(admin);
+    setAnalyticsDisabled(unmeasured || !isLiveHost(window.location.hostname));
   }
 
-  if (admin) return null;
+  if (unmeasured) return null;
 
   return (
     <>

@@ -7,7 +7,7 @@ import { Loader2, Check, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 
 import { addToCart } from "@/lib/actions/cart";
-import { trackEvent } from "@/lib/gtag";
+import { trackEvent, trackShop } from "@/lib/gtag";
 import { emitProductEvent } from "@/lib/product-events";
 import { useCartUI } from "@/lib/stores/cart-ui";
 import { formatMoney } from "@/lib/money";
@@ -84,6 +84,7 @@ export function PdpBuyActions({
       }
 
       setCount(result.data.itemCount);
+      if (result.data.added) trackShop("add_to_cart", [result.data.added]);
       // Announced only after the add succeeded; nothing depends on a listener.
       emitProductEvent({ type: "cart-added", productId });
 
