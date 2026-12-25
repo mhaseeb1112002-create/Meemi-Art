@@ -487,7 +487,7 @@ export function PlumHero({
               <p className="text-[13px] leading-4 font-bold tracking-[0.01em] text-pl-on-dark">
                 What should Meemi make?
               </p>
-              <div className="flex flex-wrap justify-center gap-2 lg:flex-nowrap">
+              <div className="flex flex-wrap justify-center gap-2">
                 {products.map((item, index) => {
                   const active = picked === index && phase !== "hello";
                   return (
@@ -504,7 +504,7 @@ export function PlumHero({
                           : pick(index)
                       }
                       className={cn(
-                        "pl-focus font-figtree inline-flex items-center gap-2 rounded-full border-2 py-[7px] pr-3.5 pl-[7px] text-sm leading-[18px] font-bold whitespace-nowrap transition-colors lg:max-w-[160px]",
+                        "pl-focus font-figtree inline-flex items-center gap-2 rounded-full border-2 py-[7px] pr-3.5 pl-[7px] text-sm leading-[18px] font-bold whitespace-nowrap transition-colors max-w-full",
                         active
                           ? "border-plum-900 bg-plum-900 text-pl-on-dark"
                           : "border-transparent bg-pl-surface text-pl-text hover:border-plum-500",
