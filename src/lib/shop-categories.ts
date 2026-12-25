@@ -33,6 +33,8 @@ export type ShopCategorySpec = {
    * tile and no "Soon" label to take down afterwards.
    */
   onlyWhenListed?: boolean;
+  /** Title for search results, when the plain name is too general on its own. */
+  searchTitle?: string;
 };
 
 /**
@@ -84,6 +86,7 @@ export const SHOP_CATEGORIES: readonly ShopCategorySpec[] = [
     art: "/home/plum/cat-templates.svg",
     placement: { group: "15% 18.35% 15% 18.65%", bleed: "-1.43% -1.59% -1.43% -1.98%" },
     onlyWhenListed: true,
+    searchTitle: "Wedding Website Templates for Canva",
   },
   {
     name: "Templates",

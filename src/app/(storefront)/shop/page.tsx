@@ -4,29 +4,32 @@ import { PlumPage, PlumPageHead } from "@/components/shop/plum-page-head";
 import { ShopResults } from "@/components/shop/shop-results";
 import { listProducts } from "@/lib/queries/products";
 import { getAllCategories } from "@/lib/queries/categories";
-import { parseFilters, buildBaseQuery, isFacetedView } from "@/lib/shop-params";
+import { parseFilters, buildBaseQuery, listingSeo, plainPageNumber } from "@/lib/shop-params";
 import { siteConfig } from "@/lib/config";
 
 export async function generateMetadata({
   searchParams,
 }: PageProps<"/shop">): Promise<Metadata> {
   const raw = await searchParams;
-  const faceted = isFacetedView(raw);
+  // Only a page-two address needs the length of the list.
+  const pageCount = (plainPageNumber(raw) ?? 1) > 1 ? (await listProducts(parseFilters(raw))).pageCount : 1;
+  const seo = listingSeo(raw, "/shop", pageCount);
+  const title = `Shop Crochet Patterns and Canva Templates${seo.page > 1 ? `, page ${seo.page}` : ""}`;
 
   return {
-    title: "Shop Crochet Patterns and Canva Templates",
+    title,
     description: `Shop digital crochet patterns and Canva wedding website templates from ${siteConfig.name}. Pay once, download instantly, and download again any time.`,
-    // The canonical is always the clean URL, so filter and sort permutations
-    // consolidate here instead of competing with it.
-    alternates: { canonical: "/shop" },
+    // Filter and sort permutations consolidate on the clean URL. Each further
+    // page of the list keeps its own address, because its products are its own.
+    alternates: { canonical: seo.canonical },
     // Faceted permutations add no crawlable value of their own; links out of
     // them are still followed.
-    robots: faceted ? { index: false, follow: true } : { index: true, follow: true },
+    robots: { index: seo.index, follow: true },
     openGraph: {
       siteName: siteConfig.name,
-      title: `Shop Crochet Patterns and Canva Templates | ${siteConfig.name}`,
+      title: `${title} | ${siteConfig.name}`,
       description: `Digital crochet patterns and Canva templates, ready to download.`,
-      url: `${siteConfig.url}/shop`,
+      url: `${siteConfig.url}${seo.canonical}`,
       images: [siteConfig.ogImage],
     },
   };
