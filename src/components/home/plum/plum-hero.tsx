@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
  *
  * Meemi, the mascot, offers to make something; picking a chip has her crochet it
  * and hand over a product card. The design uses three sample products (fox,
- * bear, whale). Here the chips and the card are the shop's own newest products,
+ * bear, whale). Here the chips and the card are the shop's own products,
  * with their real photographs, names and prices, and the card is a real link to
  * the product page. With no products the picker and card are simply not drawn.
  *
@@ -59,9 +59,11 @@ type Hover = "shop" | "free" | null;
 
 /** "No-Sew Succulent Crochet Pattern" → "No-Sew Succulent". For a chip. */
 function shortName(name: string): string {
-  const base = name.split(/\s[—–-]\s/)[0];
+  // Everything after a dash, bar, comma or colon is detail for the product page.
+  const base = name.split(/\s[—–-]\s|\s*[|,:]\s*/)[0];
   const trimmed = base
     .replace(/\b(crochet|pattern|pdf|digital|amigurumi)\b/gi, " ")
+    .replace(/\(\s*\)/g, " ")
     .replace(/\s+/g, " ")
     .trim();
   const result = trimmed.length >= 3 ? trimmed : base;

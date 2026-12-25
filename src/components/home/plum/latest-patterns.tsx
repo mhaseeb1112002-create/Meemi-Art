@@ -9,8 +9,8 @@ import type { ProductCardData } from "@/lib/queries/products";
  *
  * The design says "Bestsellers this month". The shop has no sales ranking worth
  * printing as a claim (`getBestSellers` falls back to ratings when nothing has
- * sold, and counts unpaid orders), so this is "New in the shop": the newest
- * products, which is simply true. The cards are the same ones the shop uses,
+ * sold, and counts unpaid orders), so this is "Good places to start": four
+ * products chosen by hand in `lib/home-picks.ts`. The cards are the same ones the shop uses,
  * with their real photographs, prices, save hearts and Add buttons.
  */
 export function LatestPatterns({ products }: { products: ProductCardData[] }) {
@@ -26,7 +26,7 @@ export function LatestPatterns({ products }: { products: ProductCardData[] }) {
           id="home-latest"
           className="pl-display pl-h2 lg:!text-[44px] lg:!leading-[48px]"
         >
-          New in the shop
+          Good places to start
         </h2>
         <Link
           href="/shop"
