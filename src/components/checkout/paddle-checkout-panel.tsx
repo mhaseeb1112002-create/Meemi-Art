@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { Loader2, Lock, ShieldCheck, X, AlertCircle, CheckCircle2 } from "lucide-react";
 
+import { trackShop } from "@/lib/gtag";
 import { formatMoney } from "@/lib/money";
 import { plumButtonClass } from "@/components/ui/plum-button";
 import {
@@ -41,7 +42,7 @@ import {
  * says the payment is being confirmed rather than claiming it succeeded.
  */
 
-type Line = { name: string; imageUrl: string | null; quantity: number };
+type Line = { slug: string; name: string; imageUrl: string | null; unitPriceCents: number; quantity: number };
 
 type Phase = "loading" | "ready" | "submitted" | "failed";
 
@@ -62,6 +63,12 @@ export function PaddleCheckoutPanel({
   const [phase, setPhase] = useState<Phase>("loading");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const mounted = useRef(false);
+  /**
+   * The order as it was when payment opened. The webhook empties the cart, so
+   * by the time Paddle reports completion the live props may already be bare.
+   */
+  const [sale] = useState({ orderNumber, totalCents, lines });
+  const saleReported = useRef(false);
   const closeButton = useRef<HTMLButtonElement>(null);
   const surface = useRef<HTMLDivElement>(null);
 
@@ -134,6 +141,21 @@ export function PaddleCheckoutPanel({
         case "checkout.completed":
           // Submitted, not confirmed. The webhook decides.
           setPhase("submitted");
+          // For the visitor reports only; nothing is granted here. The order
+          // number lets GA4 drop a repeat of the same sale.
+          if (!saleReported.current) {
+            saleReported.current = true;
+            trackShop(
+              "purchase",
+              sale.lines.map((line) => ({
+                slug: line.slug,
+                name: line.name,
+                priceCents: line.unitPriceCents,
+                quantity: line.quantity,
+              })),
+              { valueCents: sale.totalCents, transactionId: sale.orderNumber },
+            );
+          }
           break;
         case "checkout.payment.failed":
         case "checkout.error":
@@ -147,7 +169,7 @@ export function PaddleCheckoutPanel({
       }
     });
     return unsubscribe;
-  }, []);
+  }, [sale]);
 
   useEffect(() => {
     if (mounted.current) return;

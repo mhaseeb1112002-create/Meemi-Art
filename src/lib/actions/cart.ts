@@ -25,14 +25,24 @@ function fail(error: string): { ok: false; error: string } {
  * can go wrong is a product that has been unpublished, or one whose digital
  * asset is missing, which would leave the buyer with nothing to download.
  */
-async function isSellable(productId: string): Promise<boolean> {
+async function findSellable(productId: string): Promise<AddedItem | null> {
   const product = await prisma.product.findUnique({
     where: { id: productId },
-    select: { isActive: true, asset: { select: { id: true } } },
+    select: {
+      isActive: true,
+      slug: true,
+      name: true,
+      priceCents: true,
+      asset: { select: { id: true } },
+    },
   });
 
-  return Boolean(product?.isActive && product.asset);
+  if (!product?.isActive || !product.asset) return null;
+  return { slug: product.slug, name: product.name, priceCents: product.priceCents };
 }
+
+/** What went into the bag, for the browser's `add_to_cart` event. */
+export type AddedItem = { slug: string; name: string; priceCents: number };
 
 /**
  * Add one of a product to the bag, named by its slug.
@@ -44,7 +54,7 @@ async function isSellable(productId: string): Promise<boolean> {
  */
 export async function addToCartBySlug(input: {
   slug: string;
-}): Promise<ActionResult<{ itemCount: number }>> {
+}): Promise<ActionResult<{ itemCount: number; added?: AddedItem }>> {
   const slug = typeof input?.slug === "string" ? input.slug.slice(0, 200) : "";
   if (!slug) return fail("That item is no longer available.");
 
@@ -57,7 +67,7 @@ export async function addToCartBySlug(input: {
 export async function addToCart(input: {
   productId: string;
   quantity: number;
-}): Promise<ActionResult<{ itemCount: number; alreadyInCart?: boolean }>> {
+}): Promise<ActionResult<{ itemCount: number; alreadyInCart?: boolean; added?: AddedItem }>> {
   const parsed = addToCartSchema.safeParse(input);
   if (!parsed.success) {
     return fail(parsed.error.issues[0]?.message ?? "That selection isn't valid.");
@@ -65,7 +75,8 @@ export async function addToCart(input: {
 
   const { productId, quantity } = parsed.data;
 
-  if (!(await isSellable(productId))) {
+  const item = await findSellable(productId);
+  if (!item) {
     return fail("That item is no longer available.");
   }
 
@@ -110,7 +121,7 @@ export async function addToCart(input: {
     _sum: { quantity: true },
   });
 
-  return { ok: true, data: { itemCount: cart._sum.quantity ?? 0 } };
+  return { ok: true, data: { itemCount: cart._sum.quantity ?? 0, added: item } };
 }
 
 export async function updateCartItem(input: {
@@ -139,7 +150,7 @@ export async function updateCartItem(input: {
     return { ok: true };
   }
 
-  if (!(await isSellable(item.productId))) {
+  if (!(await findSellable(item.productId))) {
     await prisma.cartItem.delete({ where: { id: item.id } });
     revalidatePath("/cart");
     return fail("That item is no longer available and has been removed from your cart.");

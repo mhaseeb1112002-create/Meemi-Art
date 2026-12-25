@@ -384,8 +384,10 @@ export function CheckoutForm({
           orderNumber={checkout.orderNumber}
           totalCents={cart.totals.totalCents}
           lines={cart.lines.map((item) => ({
+            slug: item.slug,
             name: item.name,
             imageUrl: item.imageUrl,
+            unitPriceCents: item.unitPriceCents,
             quantity: item.quantity,
           }))}
           onClose={() => setCheckout(null)}

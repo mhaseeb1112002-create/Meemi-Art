@@ -5,6 +5,7 @@ import { Loader2, Check, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 
 import { addToCart } from "@/lib/actions/cart";
+import { trackShop } from "@/lib/gtag";
 import { useCartUI } from "@/lib/stores/cart-ui";
 import { cn } from "@/lib/utils";
 
@@ -52,6 +53,7 @@ export function QuickAddButton({
       }
 
       setCount(result.data.itemCount);
+      if (result.data.added) trackShop("add_to_cart", [result.data.added]);
       setJustAdded(true);
       window.setTimeout(() => setJustAdded(false), 1600);
       open();

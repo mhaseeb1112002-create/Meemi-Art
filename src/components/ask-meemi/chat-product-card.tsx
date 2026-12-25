@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Check, Loader2 } from "lucide-react";
 
 import { addToCartBySlug } from "@/lib/actions/cart";
+import { trackShop } from "@/lib/gtag";
 import { formatMoney } from "@/lib/money";
 import { useCartUI } from "@/lib/stores/cart-ui";
 import type { AssistantProduct } from "@/lib/assistant/types";
@@ -49,6 +50,7 @@ export function ChatProductCard({
         return;
       }
       setCount(result.data.itemCount);
+      if (result.data.added) trackShop("add_to_cart", [result.data.added]);
       setAdded(true);
       onAdded?.();
       window.setTimeout(() => setAdded(false), 2400);
