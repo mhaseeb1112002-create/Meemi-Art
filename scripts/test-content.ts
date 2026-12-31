@@ -992,6 +992,59 @@ async function main() {
     const allSeeds = [...seeds.SEED_ARTICLES, ...guideSeeds.SEED_GUIDES];
     check("seed slugs are unique", new Set(allSeeds.map((a) => a.slug)).size === allSeeds.length);
 
+    // ---------------------------------------------------- stitch guide layout
+    // The layout finds its sections by heading. These catch a renamed heading or
+    // a changed step before a reader meets a player that has quietly gone.
+    console.log("\nThe stitch guide layout");
+    const layout = await import("../src/lib/content/stitch-guides");
+    const cut = await import("../src/lib/content/guide-sections");
+    const publicFile = (file: string) => existsSync(path.join(process.cwd(), "public", file));
+    check(
+      "every seeded guide has a layout",
+      guideSeeds.SEED_GUIDES.every((seed) => layout.stitchGuide(seed.slug)),
+    );
+    check(
+      "the first path and the problem pictures point at known guides",
+      [...layout.FIRST_FIVE, ...layout.PROBLEMS.map((problem) => problem.slug)].every((slug) => layout.stitchGuide(slug)),
+    );
+    check(
+      "every problem and mistake picture has a file",
+      [...layout.PROBLEMS.map((problem) => problem.picture), ...Object.values(layout.MISTAKE_PICTURES)].every(publicFile),
+    );
+    for (const guide of layout.STITCH_GUIDES) {
+      const files = [guide.picture, guide.moves?.clip, guide.moves?.poster, ...(guide.moves?.steps.map((step) => step.picture) ?? [])];
+      check(`${guide.slug}: every layout picture and clip has a file`, files.every((file) => !file || publicFile(file)));
+      const seed = guideSeeds.SEED_GUIDES.find((entry) => entry.slug === guide.slug);
+      if (!seed) continue;
+      const { sections } = cut.guideSections(authoring.parseAuthoringText(seed.body));
+      const section = (heading: string) => sections.find((entry) => entry.heading === heading);
+      if (guide.moves) {
+        const found = section(guide.moves.heading);
+        check(
+          `${guide.slug}: the player has one clip for each move`,
+          Boolean(found) && cut.splitAtSteps(found!.blocks)?.steps.length === guide.moves.steps.length,
+        );
+      }
+      if (guide.practice) {
+        const found = section(guide.practice.heading);
+        check(`${guide.slug}: the practice steps become a checklist`, Boolean(found) && cut.splitAtSteps(found!.blocks) !== null);
+        check(
+          `${guide.slug}: the counter's target is a number the guide gives`,
+          new RegExp(`\\b${guide.practice.count}\\b`).test(blocks.blocksToPlainText(found?.blocks ?? [])),
+        );
+      }
+      if (guide.heights) check(`${guide.slug}: the heights section is there`, Boolean(section(guide.heights.heading)));
+      const mistakes = section(layout.MISTAKES_HEADING);
+      if (mistakes) check(`${guide.slug}: mistakes become cards`, cut.openingTable(mistakes.blocks, 3) !== null);
+      const asked = section("Questions people ask");
+      check(`${guide.slug}: questions fold away`, Boolean(asked) && cut.questions(asked!.blocks) !== null);
+    }
+    const learnSource = read("src/app/(storefront)/learn/page.tsx");
+    check(
+      "the Learn page lists a guide only when it is published",
+      learnSource.includes("getPublishedArticleSlugs") && learnSource.includes("published.has(guide.slug)"),
+    );
+
     // -------------------------------------------------------- stitch guides
     console.log("\nThe stitch guides");
     const liveBlogPages = ["how-to-crochet-magic-ring", "how-to-read-a-crochet-pattern"];

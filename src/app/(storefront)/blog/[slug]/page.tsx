@@ -15,14 +15,16 @@ import {
 import { plumButtonClass } from "@/components/ui/plum-button";
 import { ContentBlocks } from "@/components/content/content-blocks";
 import { RelatedPatterns } from "@/components/content/related-patterns";
+import { GuideView } from "@/components/guides/guide-view";
 import { articleFaqJsonLd } from "@/lib/seo/article-faq";
 import { firstText } from "@/lib/seo/text";
 import { outline } from "@/lib/content/blocks";
 import { resourcePath } from "@/lib/content/resources";
 import { learnMetadata } from "@/lib/content/seo";
+import { stitchGuide } from "@/lib/content/stitch-guides";
 import { entityIds, siteConfig } from "@/lib/config";
 import { safeJsonLd } from "@/lib/json-ld";
-import { getArticleRelations, getPublishedArticle } from "@/lib/queries/articles";
+import { getArticleRelations, getPublishedArticle, getPublishedArticleSlugs } from "@/lib/queries/articles";
 
 /**
  * One article.
@@ -57,7 +59,12 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
   const article = await getPublishedArticle(slug);
   if (!article) notFound();
 
-  const related = await getArticleRelations(article);
+  // A stitch guide has its own layout; every other article keeps the plain one.
+  const guide = stitchGuide(article.slug);
+  const [related, live] = await Promise.all([
+    getArticleRelations(article),
+    guide ? getPublishedArticleSlugs() : Promise.resolve([]),
+  ]);
   const sections = outline(article.body);
   const url = `${siteConfig.url}/blog/${article.slug}`;
 
@@ -87,6 +94,82 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
 
   const faqJsonLd = articleFaqJsonLd(article.body, url);
 
+  const heading = (
+    <>
+      <Breadcrumbs
+        variant="plum"
+        items={[
+          { label: "Learn", href: "/learn" },
+          { label: "Articles", href: "/blog" },
+          { label: article.title },
+        ]}
+      />
+      {article.topic && (
+        <Link
+          href={`/blog/topic/${article.topic.slug}`}
+          className="pl-eyebrow pl-focus rounded-sm hover:underline"
+        >
+          {article.topic.name}
+        </Link>
+      )}
+      <h1 className="pl-display pl-h1">{article.title}</h1>
+      <p className="flex flex-wrap items-center gap-2 text-sm leading-[22px] text-pl-muted">
+        <span className="font-bold text-pl-text">{siteConfig.name}</span>
+        <span aria-hidden>·</span>
+        <time dateTime={article.publishedAt.toISOString()}>
+          {article.publishedAt.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+        </time>
+        <span aria-hidden>·</span>
+        <span>{article.readingMinutes} min read</span>
+      </p>
+    </>
+  );
+
+  const furtherReading = (
+    <>
+      {related.resources.length > 0 && (
+        <PlumLinkList
+          id="related-resources"
+          title="Keep these to hand"
+          Icon={BookOpen}
+          items={related.resources.map((resource) => ({
+            key: resource.slug,
+            href: resourcePath(resource.slug),
+            title: resource.title,
+            blurb: resource.description,
+          }))}
+        />
+      )}
+
+      {related.tutorials.length > 0 && (
+        <PlumLinkList
+          id="related-tutorials"
+          title="Try it step by step"
+          Icon={GraduationCap}
+          items={related.tutorials.map((tutorial) => ({
+            key: tutorial.slug,
+            href: `/tutorials/${tutorial.slug}`,
+            title: tutorial.title,
+            blurb: tutorial.excerpt,
+          }))}
+        />
+      )}
+
+      <RelatedPatterns products={related.products} />
+
+      <p>
+        <Link href="/blog" className={plumButtonClass({ style: "secondary", size: "md" })}>
+          All articles
+          <ArrowRight className="size-5" aria-hidden />
+        </Link>
+      </p>
+    </>
+  );
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
@@ -108,113 +191,65 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
         moved into the second column by grid placement rather than rendered
         twice.
       */}
-      <PlumGround>
+      {/* The section links of a guide reach the edges of the window. */}
+      <PlumGround className={guide ? "overflow-x-clip" : undefined}>
         <PlumColumn className="pt-6 pb-16 lg:pt-8">
-          <article className="grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,720px)_minmax(0,1fr)]">
-            <header className="flex flex-col items-start gap-5 lg:col-start-1">
-              <Breadcrumbs
-                variant="plum"
-                items={[
-                  { label: "Learn", href: "/learn" },
-                  { label: "Articles", href: "/blog" },
-                  { label: article.title },
-                ]}
+          {guide ? (
+            <article className="flex flex-col gap-14">
+              <GuideView
+                guide={guide}
+                body={article.body}
+                published={live.map((entry) => entry.slug)}
+                head={
+                  <>
+                    {heading}
+                    <p className="pl-lead">{article.excerpt}</p>
+                  </>
+                }
               />
-              {article.topic && (
-                <Link
-                  href={`/blog/topic/${article.topic.slug}`}
-                  className="pl-eyebrow pl-focus rounded-sm hover:underline"
-                >
-                  {article.topic.name}
-                </Link>
+              <div className="flex max-w-[760px] flex-col gap-12">{furtherReading}</div>
+            </article>
+          ) : (
+            <article className="grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,720px)_minmax(0,1fr)]">
+              <header className="flex flex-col items-start gap-5 lg:col-start-1">{heading}</header>
+
+              {article.coverImageUrl && (
+                <figure className="overflow-hidden rounded-[20px] bg-pl-tint-crochet lg:col-start-1">
+                  <Image
+                    src={article.coverImageUrl}
+                    alt={article.coverImageAlt ?? ""}
+                    width={1200}
+                    height={675}
+                    sizes="(min-width: 1024px) 45rem, 100vw"
+                    className="h-auto w-full object-cover"
+                    priority
+                  />
+                </figure>
               )}
-              <h1 className="pl-display pl-h1">{article.title}</h1>
-              <p className="flex flex-wrap items-center gap-2 text-sm leading-[22px] text-pl-muted">
-                <span className="font-bold text-pl-text">{siteConfig.name}</span>
-                <span aria-hidden>·</span>
-                <time dateTime={article.publishedAt.toISOString()}>
-                  {article.publishedAt.toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </time>
-                <span aria-hidden>·</span>
-                <span>{article.readingMinutes} min read</span>
-              </p>
-            </header>
 
-            {article.coverImageUrl && (
-              <figure className="overflow-hidden rounded-[20px] bg-pl-tint-crochet lg:col-start-1">
-                <Image
-                  src={article.coverImageUrl}
-                  alt={article.coverImageAlt ?? ""}
-                  width={1200}
-                  height={675}
-                  sizes="(min-width: 1024px) 45rem, 100vw"
-                  className="h-auto w-full object-cover"
-                  priority
-                />
-              </figure>
-            )}
+              {sections.length > 2 && (
+                <div className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start">
+                  <PlumToc
+                    label="On this page"
+                    items={sections.map((section) => ({
+                      key: section.id,
+                      href: `#${section.id}`,
+                      text: section.text,
+                    }))}
+                  />
+                </div>
+              )}
 
-            {sections.length > 2 && (
-              <div className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start">
-                <PlumToc
-                  label="On this page"
-                  items={sections.map((section) => ({
-                    key: section.id,
-                    href: `#${section.id}`,
-                    text: section.text,
-                  }))}
-                />
+              <div className="flex flex-col gap-12 lg:col-start-1">
+                <div className="flex flex-col gap-5">
+                  <p className="pl-lead !text-pl-text">{article.excerpt}</p>
+                  <ContentBlocks blocks={article.body} />
+                </div>
+
+                {furtherReading}
               </div>
-            )}
-
-            <div className="flex flex-col gap-12 lg:col-start-1">
-              <div className="flex flex-col gap-5">
-                <p className="pl-lead !text-pl-text">{article.excerpt}</p>
-                <ContentBlocks blocks={article.body} />
-              </div>
-
-              {related.resources.length > 0 && (
-                <PlumLinkList
-                  id="related-resources"
-                  title="Keep these to hand"
-                  Icon={BookOpen}
-                  items={related.resources.map((resource) => ({
-                    key: resource.slug,
-                    href: resourcePath(resource.slug),
-                    title: resource.title,
-                    blurb: resource.description,
-                  }))}
-                />
-              )}
-
-              {related.tutorials.length > 0 && (
-                <PlumLinkList
-                  id="related-tutorials"
-                  title="Try it step by step"
-                  Icon={GraduationCap}
-                  items={related.tutorials.map((tutorial) => ({
-                    key: tutorial.slug,
-                    href: `/tutorials/${tutorial.slug}`,
-                    title: tutorial.title,
-                    blurb: tutorial.excerpt,
-                  }))}
-                />
-              )}
-
-              <RelatedPatterns products={related.products} />
-
-              <p>
-                <Link href="/blog" className={plumButtonClass({ style: "secondary", size: "md" })}>
-                  All articles
-                  <ArrowRight className="size-5" aria-hidden />
-                </Link>
-              </p>
-            </div>
-          </article>
+            </article>
+          )}
         </PlumColumn>
 
         {related.articles.length > 0 && (
