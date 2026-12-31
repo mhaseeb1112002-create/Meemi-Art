@@ -2,18 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import {
-  PlumColumn,
-  PlumGround,
-  PlumHero,
-  PlumSectionHead,
-  PlumTabTrack,
-} from "@/components/content/plum";
+import { Breadcrumbs } from "@/components/brand/breadcrumbs";
+import { PlumColumn, PlumGround, PlumSectionHead } from "@/components/content/plum";
+import styles from "@/components/guides/guides.module.css";
+import { LearnPath } from "@/components/guides/learn-path";
+import { LearnSearch, type SearchEntry } from "@/components/guides/learn-search";
+import { StitchGrid } from "@/components/guides/stitch-grid";
 import { plumButtonClass } from "@/components/ui/plum-button";
 import { liveGuides } from "@/lib/content/crochet-top-guides";
 import { RESOURCES, resourcePath } from "@/lib/content/resources";
 import { learnMetadata } from "@/lib/content/seo";
-import { recentArticles } from "@/lib/queries/articles";
+import { FIRST_FIVE, PROBLEMS, STITCH_GUIDES, stitchGuide } from "@/lib/content/stitch-guides";
+import { getPublishedArticleSlugs, recentArticles } from "@/lib/queries/articles";
 import { recentTutorials } from "@/lib/queries/tutorials";
 import { ArticleCardLink } from "@/components/content/article-card";
 import { TutorialCardLink } from "@/components/content/tutorial-card";
@@ -26,18 +26,16 @@ export const metadata = learnMetadata({
 });
 
 /**
- * The way into everything written rather than sold — Plum Studio "Learn"
- * (21:1782): a page head with tabs, then a three-column grid of cards.
+ * The way into everything written rather than sold.
  *
- * The design's tabs filter guides by category (Crochet basics, Projects,
- * Templates, Selling). This section's real divisions are articles, tutorials
- * and references, each with its own page, so the track links to those instead
- * of inventing categories.
+ * Someone arrives here for one of three reasons: they are new, something went
+ * wrong, or they need one stitch. So the page offers a first path, pictures of
+ * common problems and a wall of stitches, with a search across all of it.
  *
- * Deliberately a short page: its job is to send a reader to the right
- * reference in one click, not to restate what each one says. Every card links
- * to a page that exists and is finished — nothing here is a promise of content
- * to come.
+ * Every card links to a page that is live. The stitch guides are listed in
+ * `lib/content/stitch-guides.ts` and appear by themselves when their article is
+ * published; a group with too few live guides is left out rather than shown
+ * half empty.
  */
 /** The reference's own drawing, shared with the homepage's guide tiles. */
 function GuidePicture({ name }: { name: string }) {
@@ -57,42 +55,148 @@ function GuidePicture({ name }: { name: string }) {
   );
 }
 
+/** Fewer live guides than this and a group is not worth its own heading. */
+const ENOUGH = 3;
+
 export default async function LearnPage() {
-  // Articles and tutorials appear here only once something is published — an
-  // empty section would be a promise rather than a page.
-  const [articles, tutorials] = await Promise.all([
-    recentArticles(3),
+  const [recent, tutorials, live] = await Promise.all([
+    recentArticles(24),
     recentTutorials(3),
+    getPublishedArticleSlugs(),
   ]);
+  const published = new Set(live.map((article) => article.slug));
+
+  const guides = STITCH_GUIDES.filter((guide) => published.has(guide.slug));
+  const stitches = guides.filter((guide) => guide.group === "Basic" || guide.group === "Texture");
+  const problems = PROBLEMS.filter((problem) => published.has(problem.slug));
+  const path = FIRST_FIVE.flatMap((slug) => {
+    const guide = published.has(slug) ? stitchGuide(slug) : undefined;
+    return guide ? [{ slug, name: guide.name, line: guide.line, picture: guide.picture }] : [];
+  });
+
+  const showPath = path.length >= ENOUGH;
+  const showProblems = problems.length >= ENOUGH;
+  const showStitches = stitches.length >= ENOUGH;
+  // Articles that already have a card above are not listed a second time.
+  const shown = new Set([
+    ...(showPath ? path.map((step) => step.slug) : []),
+    ...(showProblems ? problems.map((problem) => problem.slug as string) : []),
+    ...(showStitches ? stitches.map((guide) => guide.slug) : []),
+  ]);
+  const articles = recent
+    .filter((article) => !shown.has(article.slug))
+    .slice(0, 3);
+
+  const search: SearchEntry[] = [
+    ...problems.map((problem) => ({
+      href: `/blog/${problem.slug}`,
+      title: problem.title,
+      line: problem.line,
+      words: problem.words,
+      picture: problem.picture,
+    })),
+    ...guides.map((guide) => ({
+      href: `/blog/${guide.slug}`,
+      title: guide.name,
+      line: guide.line,
+      words: `${guide.words} ${guide.short ?? ""}`,
+      picture: guide.picture,
+    })),
+    ...RESOURCES.map((resource) => ({
+      href: resourcePath(resource.slug),
+      title: resource.shortTitle,
+      line: resource.title,
+      words: resource.description,
+      picture: `/learn/guides/${resource.slug}.svg`,
+    })),
+  ];
+  const ideas = [
+    ...(showProblems ? [{ label: "Edges lean", search: "lean" }, { label: "Circle curls", search: "circle" }] : []),
+    { label: "Hook sizes", search: "hook" },
+    ...(showProblems ? [] : [{ label: "Abbreviations", search: "abbreviation" }]),
+  ];
 
   return (
     <PlumGround>
-      <PlumHero
-        crumbs={[{ label: "Learn" }]}
-        eyebrow="Learn"
-        title="Free crochet guides"
-        lead="Stuck halfway through a pattern? Look up a stitch, a hook size or a yarn weight. Every guide is free, with no account needed."
-      >
-        {/* The three kinds of thing in this section, always reachable. The
-            recent-article and recent-tutorial strips further down appear only
-            once something is published. */}
-        <PlumTabTrack
-          label="Browse the learning section"
-          items={[
-            { key: "all", label: "All guides", href: "/learn", current: true },
-            { key: "articles", label: "Articles", href: "/blog" },
-            // Offered once there is a tutorial to read.
-            ...(tutorials.length > 0
-              ? [{ key: "tutorials", label: "Tutorials", href: "/tutorials" }]
-              : []),
-            { key: "references", label: "References", href: "#references" },
-          ]}
+      <div className={styles.hero}>
+        <Image
+          src="/learn/guide-pages/hero.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={styles.heroPicture}
         />
-      </PlumHero>
+        <PlumColumn>
+          <div className={styles.heroText}>
+            <Breadcrumbs items={[{ label: "Learn" }]} variant="plum" />
+            <h1 className="pl-display pl-h1">Free crochet guides</h1>
+            <p>Learn a stitch, fix a mistake, or look something up. Every guide is free, with no account needed.</p>
+            <LearnSearch entries={search} ideas={ideas} />
+          </div>
+        </PlumColumn>
+      </div>
 
-      <PlumColumn className="flex flex-col gap-14 py-10 lg:py-14">
+      {showPath && (
+        <section aria-labelledby="start-here" className="bg-pl-tint-crochet">
+          <PlumColumn className="py-12 lg:py-16">
+            <h2 id="start-here" className="pl-display pl-h2">
+              New to crochet? Start here
+            </h2>
+            <p className="pl-body mt-2 mb-5 max-w-xl text-pl-muted">
+              Short guides, in order. Tick each one off when you can do it.
+            </p>
+            <LearnPath steps={path} />
+          </PlumColumn>
+        </section>
+      )}
+
+      <PlumColumn className="flex flex-col gap-14 py-12 lg:gap-20 lg:py-16">
+        {showProblems && (
+          <section aria-labelledby="problems">
+            <h2 id="problems" className="pl-display pl-h2">
+              Does yours look like this?
+            </h2>
+            <p className="pl-body mt-2 text-pl-muted">
+              Pick the picture that looks like your work. Pink shows you where to look.
+            </p>
+            <ul className={styles.problems}>
+              {problems.map((problem) => (
+                <li key={problem.title}>
+                  <Link href={`/blog/${problem.slug}`} className="pl-focus">
+                    <span className={styles.problemPicture}>
+                      <Image src={problem.picture} alt={problem.alt} fill sizes="(min-width: 1024px) 38rem, 50vw" />
+                      {problem.good && <span className={styles.good}>What you want</span>}
+                    </span>
+                    <span className="pl-h3">{problem.title}</span>
+                    <span className={styles.problemLine}>{problem.line}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {showStitches && (
+          <section aria-labelledby="stitches">
+            <h2 id="stitches" className="pl-display pl-h2 mb-5">
+              Learn a stitch
+            </h2>
+            <StitchGrid
+              guides={stitches.map(({ slug, name, short, line, group, picture }) => ({
+                slug,
+                name,
+                short,
+                line,
+                group,
+                picture,
+              }))}
+            />
+          </section>
+        )}
+
         <section aria-labelledby="references" className="scroll-mt-24">
-          <PlumSectionHead id="references" title="References" />
+          <PlumSectionHead id="references" title="Keep these to hand" />
 
           <ul className="mt-6 grid gap-4 sm:gap-6 lg:grid-cols-2">
             {RESOURCES.map((resource) => (
@@ -163,7 +267,7 @@ export default async function LearnPage() {
           <section aria-labelledby="recent-articles">
             <PlumSectionHead
               id="recent-articles"
-              title="Latest articles"
+              title={showStitches ? "More to read" : "Latest articles"}
               href="/blog"
               hrefLabel="All articles"
             />

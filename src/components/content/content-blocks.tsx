@@ -27,7 +27,7 @@ const CALLOUT_STYLE: Record<CalloutTone, { icon: typeof Info; className: string;
   warning: { icon: TriangleAlert, className: "border-transparent bg-pl-tint-templates", label: "Watch out" },
 };
 
-function InlineText({ nodes }: { nodes: Inline[] }) {
+export function InlineText({ nodes }: { nodes: Inline[] }) {
   return (
     <>
       {nodes.map((node, index) => {
@@ -183,7 +183,7 @@ function BlockView({ block }: { block: Block }) {
       // element — this is craft notation, not source code.
       return (
         <figure className="overflow-x-auto rounded-[12px] bg-pl-sunken px-4 py-4">
-          <pre className="font-mono text-[0.8125rem] leading-relaxed text-pl-text">
+          <pre className="font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap text-pl-text">
             {block.lines.join("\n")}
           </pre>
           {block.caption && (

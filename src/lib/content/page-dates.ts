@@ -31,7 +31,7 @@ const page = (route: string) => `src/app/(storefront)/${route}page.tsx`;
 
 export const PAGE_DATES = {
   home: { published: "2026-08-28", updated: "2026-12-03", file: page("") },
-  learn: { published: "2026-09-27", updated: "2026-12-03", file: page("learn/") },
+  learn: { published: "2026-09-27", updated: "2026-12-31", file: page("learn/") },
   about: { published: "2026-08-28", updated: "2026-12-03", file: page("about/") },
   contact: { published: "2026-08-28", updated: "2026-12-03", file: page("contact/") },
   faq: { published: "2026-08-28", updated: "2026-09-28", file: page("faq/") },
