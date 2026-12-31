@@ -51,6 +51,9 @@ export function learnMetadata({
     title,
     description,
     alternates: { canonical: canonicalOverride ?? path },
+    // Lets search results show the full-size cover and a snippet of any length.
+    // A page that must stay out of search sets its own `robots` after this.
+    robots: { "max-image-preview": "large", "max-snippet": -1 },
     openGraph: {
       type,
       siteName: siteConfig.name,

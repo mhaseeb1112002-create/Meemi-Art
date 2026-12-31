@@ -158,7 +158,8 @@ check(
 );
 check("a live page would be indexable", (() => {
   const live = { ...CROCHET_TOP_PAGES[0], status: "live" as const };
-  return crochetTopMetadata(live).robots === undefined;
+  const robots = crochetTopMetadata(live).robots as { index?: boolean } | undefined;
+  return robots?.index !== false;
 })());
 check("no page is in the learn registry", CROCHET_TOP_PAGES.every((p) => !RESOURCES.some((r) => p.path.endsWith(r.slug))));
 check(

@@ -244,7 +244,7 @@ export async function getArticleRelations(article: PublishedArticle, now: Date =
 export async function getPublishedArticleSlugs(now: Date = new Date()) {
   return prisma.article.findMany({
     where: publishedArticleWhere(now),
-    select: { slug: true, updatedAt: true },
+    select: { slug: true, updatedAt: true, coverImageUrl: true },
     orderBy: { publishedAt: "desc" },
   });
 }
