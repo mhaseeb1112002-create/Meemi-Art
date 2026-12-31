@@ -15,6 +15,7 @@ import {
 import { plumButtonClass } from "@/components/ui/plum-button";
 import { ContentBlocks } from "@/components/content/content-blocks";
 import { RelatedPatterns } from "@/components/content/related-patterns";
+import { articleFaqJsonLd } from "@/lib/seo/article-faq";
 import { firstText } from "@/lib/seo/text";
 import { outline } from "@/lib/content/blocks";
 import { resourcePath } from "@/lib/content/resources";
@@ -79,14 +80,19 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
     author: { "@id": entityIds.organization },
     publisher: { "@id": entityIds.organization },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    ...(article.coverImageUrl ? { image: [article.coverImageUrl] } : {}),
+    ...(article.coverImageUrl ? { image: [new URL(article.coverImageUrl, siteConfig.url).href] } : {}),
     ...(article.topic ? { articleSection: article.topic.name } : {}),
     ...(article.tags.length > 0 ? { keywords: article.tags.join(", ") } : {}),
   };
 
+  const faqJsonLd = articleFaqJsonLd(article.body, url);
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+      {faqJsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }} />
+      )}
 
       {/*
         Article — Plum Studio "Article" (27:2732): a 720px reading column and a

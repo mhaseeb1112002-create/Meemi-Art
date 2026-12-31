@@ -88,6 +88,8 @@ async function main() {
   const seeds = await import("../src/content/seed/articles");
   const tutorials = await import("../src/lib/queries/tutorials");
   const tutorialSeeds = await import("../src/content/seed/tutorials");
+  const guideSeeds = await import("../src/content/seed/guides");
+  const articleFaq = await import("../src/lib/seo/article-faq");
   const diagrams = await import("../src/components/content/diagrams");
 
   const createdProducts: string[] = [];
@@ -973,7 +975,7 @@ async function main() {
 
     // ------------------------------------------------------------ seed quality
     console.log("\nThe articles that ship with it");
-    for (const seed of seeds.SEED_ARTICLES) {
+    for (const seed of [...seeds.SEED_ARTICLES, ...guideSeeds.SEED_GUIDES]) {
       const body = authoring.parseAuthoringText(seed.body);
       const words = blocks.countWords(body);
       const sections = blocks.outline(body).length;
@@ -987,7 +989,40 @@ async function main() {
       check(seed.slug + ": opens without filler", !/(in todays world|in this day and age|without further ado)/i.test(plain.replace(/[^a-zA-Z ]/g, "")));
       check(seed.slug + ": has a real SEO description", (seed.seoDescription || "").length >= 80);
     }
-    check("seed slugs are unique", new Set(seeds.SEED_ARTICLES.map((a) => a.slug)).size === seeds.SEED_ARTICLES.length);
+    const allSeeds = [...seeds.SEED_ARTICLES, ...guideSeeds.SEED_GUIDES];
+    check("seed slugs are unique", new Set(allSeeds.map((a) => a.slug)).size === allSeeds.length);
+
+    // -------------------------------------------------------- stitch guides
+    console.log("\nThe stitch guides");
+    const liveBlogPages = ["how-to-crochet-magic-ring", "how-to-read-a-crochet-pattern"];
+    guideSeeds.SEED_GUIDES.forEach((guide, index) => {
+      const group = Math.floor(index / guideSeeds.GUIDE_GROUP_SIZE);
+      const reachable = new Set([
+        ...liveBlogPages,
+        ...guideSeeds.SEED_GUIDES.slice(0, (group + 1) * guideSeeds.GUIDE_GROUP_SIZE).map((g) => g.slug),
+      ]);
+      const hrefs = [...guide.body.matchAll(/\]\((\/[a-z0-9/-]+)\)/g)].map((match) => match[1]);
+      const dead = hrefs.filter((href) =>
+        href.startsWith("/blog/")
+          ? !reachable.has(href.slice("/blog/".length))
+          : !(href.startsWith("/resources/") && resources.resourceBySlug(href.slice("/resources/".length))),
+      );
+      check(`${guide.slug}: links only to pages that are live when it is`, dead.length === 0, dead.join(", "));
+      const guideBlocks = authoring.parseAuthoringText(guide.body);
+      const faq = articleFaq.articleFaqJsonLd(guideBlocks, `https://www.meemiart.com/blog/${guide.slug}`);
+      const asked = guide.body.split("## Questions people ask")[1]?.split("\n").filter((line) => line.startsWith("### ")).length ?? 0;
+      check(`${guide.slug}: every question on the page is in the FAQ data`, asked >= 3 && faq?.mainEntity.length === asked);
+      check(`${guide.slug}: does not link to itself`, !hrefs.includes(`/blog/${guide.slug}`));
+      const images = authoring.parseAuthoringText(guide.body).flatMap((block) => (block.type === "image" ? [block.url] : []));
+      const written = guide.body.split("\n").filter((line) => line.startsWith(":: image")).length;
+      check(`${guide.slug}: every picture has alt text and a file`, images.length === written && images.every((url) => existsSync(path.join(process.cwd(), "public", url))));
+      check(
+        `${guide.slug}: has a cover file and alt text`,
+        Boolean(guide.coverImageAlt) && existsSync(path.join(process.cwd(), "public", guide.coverImageUrl ?? "missing")),
+      );
+      check(`${guide.slug}: the SEO title leaves the brand to the template`, !/meemi/i.test(guide.seoTitle ?? "") && (guide.seoTitle ?? "").length <= 60);
+      check(`${guide.slug}: the SEO description fits a search result`, (guide.seoDescription ?? "").length <= 160);
+    });
     const seedScript = read("scripts/seed-content.ts");
     const publishedMentions = seedScript.split("\n").filter((line) => line.includes('status: "PUBLISHED"'));
     check("the seed script writes drafts only, never publishes", seedScript.includes('status: "DRAFT"') && publishedMentions.every((line) => line.includes("count(")), publishedMentions.join(" | "));

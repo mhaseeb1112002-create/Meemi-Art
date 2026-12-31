@@ -217,6 +217,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: article.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+      // The cover, so image search can find it.
+      ...(article.coverImageUrl ? { images: [new URL(article.coverImageUrl, base).href] } : {}),
     })),
     // Published tutorials only, by the same rule. The `?topic=` filters are
     // faceted URLs and are left out for the same reason the shop's are.

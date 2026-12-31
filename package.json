@@ -44,7 +44,8 @@
     "seo:copy": "tsx scripts/seo-phase1-copy.ts",
     "test:seo": "cross-env NODE_OPTIONS=--conditions=react-server tsx scripts/test-seo.ts",
     "test:content": "cross-env NODE_OPTIONS=--conditions=react-server tsx scripts/test-content.ts",
-    "seed:content": "cross-env NODE_OPTIONS=--conditions=react-server tsx scripts/seed-content.ts"
+    "seed:content": "cross-env NODE_OPTIONS=--conditions=react-server tsx scripts/seed-content.ts",
+    "seed:guides": "cross-env NODE_OPTIONS=--conditions=react-server tsx scripts/seed-guides.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",

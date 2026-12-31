@@ -49,6 +49,9 @@ export type SeedArticle = {
   tags: string[];
   seoTitle?: string;
   seoDescription?: string;
+  /** A 1200 x 630 cover in `public/`, and what it shows. Always set together. */
+  coverImageUrl?: string;
+  coverImageAlt?: string;
   body: string;
 };
 
